@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Data dictionary</title>
+<link rel="icon" href="assets/icon.svg">
+<style>@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:block;size-adjust:94%}
+@font-face{font-family:'LT Superior Mono';src:url('assets/fonts/LTSuperiorMono-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;ascent-override:80%;descent-override:20%}
+/* Adapted for this research edition from Unborrow app/system.css,
+   app/layout.tsx and the two palettes in docs/assets/market-fit.svg. */
+:root{
+ --paper:#111b2b;--panel:#19263a;--line:#465d7a;--ink:#eef5ff;
+ --muted:#b3c5dc;--blue:#91bcff;--ok:#63deb2;color-scheme:dark;
+ --font-text:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --font-mono:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace;
+ --guide:radial-gradient(circle at center,var(--line) 1px,transparent 1.4px);
+ --full:var(--ok);--part:var(--blue);
+ --gutter:clamp(20px,6vw,104px);
+ --frame:min(1120px,100% - var(--gutter)*2);
+ --ease:cubic-bezier(.22,1,.36,1)
+}
+:root[data-theme=light]{
+ --paper:#f5f8fe;--panel:#fff;--line:#b8c9e2;--ink:#10233e;
+ --muted:#445b79;--blue:#2155ca;--ok:#047454;color-scheme:light
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scrollbar-gutter:stable;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:400 18px/1.42 var(--font-text);font-variant-numeric:tabular-nums lining-nums;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,figure,ol{margin:0}
+h1,h2,h3,b,strong,th{font-weight:500}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,3.8vw,48px);letter-spacing:-.036em}
+h2{font-size:clamp(25px,2.4vw,31px)}
+h3{font-size:22px}
+p{color:var(--muted);text-wrap:pretty}
+p strong{color:var(--ink)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:.2em}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button,select,td,dd,time{font-variant-numeric:lining-nums tabular-nums}
+svg{vertical-align:middle;flex-shrink:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:var(--blue);color:var(--paper)}
+code,pre,.micro{font-family:var(--font-mono);font-size:.84em}
+.micro{font-size:14px;letter-spacing:.055em;text-transform:uppercase;color:var(--blue);line-height:1.45}
+.frame{width:var(--frame);margin-inline:auto}
+.row,.spread,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.links{gap:4px 20px;font-size:17px}
+.links a{display:inline-flex;align-items:center;min-height:40px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.brand{font-size:26px;font-weight:500;letter-spacing:-.035em;color:var(--ink);display:flex;align-items:center;gap:6px;margin-left:-4px}
+.brand:hover{text-decoration:none}
+.brand svg{color:var(--blue)}
+.brandnav{display:flex;gap:24px;align-items:center;font-size:17px}
+.brandnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.brandnav a:hover{color:var(--blue)}
+#theme{width:44px;height:44px;display:grid;place-items:center;border-radius:100%;margin-inline:-8px;color:var(--blue)}
+#theme:hover{background:var(--panel)}
+:root[data-theme=dark] .moon,:root[data-theme=light] .sun{display:none}
+.rule{background:var(--guide) left bottom / 7px 3px repeat-x}
+.toprule{background:var(--guide) left top / 7px 3px repeat-x}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)}
+.green{color:var(--ok)}
+.skip{position:absolute;top:10px;left:8px;z-index:5;padding:10px;background:var(--panel)}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
+[hidden]{display:none!important}
+footer{padding-block:22px 40px;color:var(--muted);font-size:16px}
+footer .links{font-size:16px}
+@media(max-width:700px){
+ .mast{min-height:60px}.brand{font-size:23px;gap:4px}.brand svg{width:26px}
+ .brandnav{gap:14px;font-size:16px}.micro{font-size:12px}.brandnav .long{display:none}
+ .links a{min-height:44px}.links{column-gap:16px}
+}
+@media(max-width:460px){
+ :root{--gutter:18px}.brandnav .optional{display:none}
+ .brandnav{gap:10px}.brandnav a{font-size:15px}
+}
+@media(max-width:355px){:root{--gutter:14px}}
+.frame{width:min(980px,100% - var(--gutter)*2)}
+article{padding:42px 0 62px;overflow-wrap:anywhere;line-height:1.55}
+article>p,article>ul,article>ol,article>pre,article>h1,article>h2,article>h3,article>details{max-width:800px;margin-inline:auto}
+article>h1{margin-bottom:20px}
+article>p{margin-top:14px;color:var(--ink);font-size:19px}
+article>h2{font-size:31px;padding-top:33px;margin-block:36px 15px;background:var(--guide) left top/7px 3px repeat-x}
+article>h3{margin-block:28px 12px;color:var(--blue)}
+article>ol,article>ul{margin-top:18px;padding-left:23px}
+li{margin-block:10px}
+li::marker{color:var(--blue)}
+strong{font-weight:500;color:var(--ink)}
+code{color:var(--blue);font-size:.84em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+details{margin-top:22px;border-radius:12px;border:1px solid var(--line);padding:4px 16px}
+summary{cursor:pointer;line-height:44px;color:var(--blue);font-weight:500}
+details nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding:0 0 12px}
+details a{display:flex;align-items:center;font-size:17px;min-height:40px}
+.scroll{overflow:auto;margin-block:24px;padding:10px 20px 14px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:17px;line-height:1.32}
+tr:not(:last-child),thead{background:var(--guide) left bottom/7px 3px repeat-x}
+th,td{text-align:left;vertical-align:top;padding:13px 10px}
+th{color:var(--blue);font-weight:500;vertical-align:bottom;overflow-wrap:normal}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.number{text-align:right}td.number{white-space:nowrap}
+.words td:first-child{width:27%}
+figure{max-width:920px;margin:32px auto}
+figure a{display:block}
+figure span{display:block}
+figure .compact{display:none}
+figure svg.research{display:block;width:100%;height:auto}
+@media(max-width:800px){
+ article{padding:23px 0 40px;line-height:1.45;font-size:17px}
+ article>p{font-size:17px}
+ article>h2{font-size:25px;padding-top:22px;margin-top:22px}
+ article>h3{font-size:21px}
+ .scroll{padding:4px 14px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{padding:12px 0}
+ td{display:flex;align-items:baseline;gap:14px;justify-content:space-between;font-size:16px;padding:5px 0}
+ td::before{content:attr(data-label);color:var(--muted);font-size:15px;text-align:left;white-space:normal;flex:1}
+ td:first-child{font-size:17px;display:block;font-weight:500;color:var(--blue);text-align:left}
+ td:first-child::before,.words td::before{display:none}
+ .words td{display:block}.words td:first-child{width:100%}
+ details nav{display:block}details a{min-height:44px}
+}
+@media(max-width:700px){figure .wide{display:none}figure .compact{display:block}figure{max-width:465px;margin-block:25px}}
+</style>
+</head>
+<body>
+<header class="frame"><div class="mast rule"><a href="index.html" class="brand"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></svg>Unborrow</a>
+<div class="brandnav"><a href="index.html">Dashboard</a><button id="theme" type="button" aria-label="Switch to light theme">
+    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+   </button></div></div></header>
+<main class="frame"><article>
+<h1 id="s1">Data dictionary</h1>
+<p><a href="report.html">Report</a> / <a href="methodology.html">Methods</a> / <a href="README.md">Reproduction</a></p>
+<p>All CSVs are UTF-8 with commas between fields, decimal points and UTC times. Blank means inapplicable or insufficient observations. Zero means an observed absence or zero result. Preserve blanks and use decimal arithmetic for tokens. In Excel, import shares and indices as text to avoid rounding.</p>
+<details><summary>Contents</summary><nav><a href="#s7">Where to start</a><a href="#s19">Units and categories</a><a href="#s29">Debt, settlement and funding</a><a href="#s45">Sizes, repeats and timing</a><a href="#s59">Exit feasibility</a><a href="#s74">Historical controls and coverage</a><a href="#s89">Independent market checks</a><a href="#s102">Historical exit analysis</a></nav></details>
+<h2 id="s7">Where to start</h2>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">Question</th><th scope="col" class="text">Table and filter</th></tr></thead><tbody><tr><td data-label="Question" class="text">How many repayments and how much?</td><td data-label="Table and filter" class="text"><a href="data/summary.csv">summary</a>, <code>scope=prior_debt</code> with <code>outcome=all/full/partial</code>. <code>paid_xlm</code>, <code>paid_usdc</code> and <code>paid_eurc</code> are tokens. <code>paid_usd</code> uses prices just before execution.</td></tr><tr><td data-label="Question" class="text">How do events map to actions?</td><td data-label="Table and filter" class="text"><a href="data/repay_event_bridge.csv">repay_event_bridge</a> assigns each <code>repay</code> to its reserve outcome. <a href="data/repay_action_bridge.csv">repay_action_bridge</a> assigns every event in an action to its position outcome.</td></tr><tr><td data-label="Question" class="text">Can a close involve a flash loan?</td><td data-label="Table and filter" class="text"><a href="data/result_by_flash.csv">result_by_flash</a> cross-tabulates all-reserve debt outcomes with a separate flash marker. <a href="data/outcome_funding.csv">outcome_funding</a> adds liquidation role and sample.</td></tr><tr><td data-label="Question" class="text">How much was repaid in one asset?</td><td data-label="Table and filter" class="text"><a href="data/amounts.csv">amounts</a>, <code>category=real</code>, field <code>prior_payment_tokens</code>. Raw turnover <code>event_tokens</code> and payoff change <code>debt_decrease_tokens</code> are controls.</td></tr><tr><td data-label="Question" class="text">What is a typical loan size?</td><td data-label="Table and filter" class="text"><a href="data/loan_size_summary.csv">loan_size_summary</a>, <code>borrow_draw</code> for a draw or <code>opening_debt</code> at opening. <a href="data/loan_size_bins.csv">loan_size_bins</a> gives ranges, counts, volume and positions.</td></tr><tr><td data-label="Question" class="text">How often does collateral come out?</td><td data-label="Table and filter" class="text"><a href="data/closure_windows.csv">closure_windows</a>, <code>cohort=pool</code> for all or <code>cohort=pair_G</code> for the Unborrow structure. Use <code>matched / denominator</code> for the close share. <code>position_pct</code> counts positions matching at least once. <code>volume_pct</code> weights final payments in USD (<code>matched_usd / eligible_usd</code>).</td></tr><tr><td data-label="Question" class="text">Which scenarios fit Unborrow?</td><td data-label="Table and filter" class="text"><a href="data/scenario_screen.csv">scenario_screen</a> describes payments. <a href="data/historical_screen.csv">historical_screen</a> adds earlier wallet liquidity. <a href="data/first_observed_pair.csv">first_observed_pair</a> starts with open positions regardless of later behavior.</td></tr></tbody></table></div>
+<h2 id="s19">Units and categories</h2>
+<ul><li><code>raw_repay_events</code> and <code>repay_events</code> count events. One invocation can emit several. <code>reserve_legs</code> counts position-transaction-asset groups. <code>position_actions</code> counts position-transaction groups. <code>transactions</code> counts distinct transactions. <code>unique_positions</code> counts distinct pool keys in that row. A position is a pool and an account or contract key. Reborrowing reuses that key.</li><li><code>debt_episodes</code> counts continuous nonzero debt intervals. <code>repeat_positions</code> counts keys observed more than once in the group. <code>g_positions</code> and <code>contract_positions</code> distinguish classic accounts from contracts. Neither identifies a person or automation.</li><li><code>raw</code> covers all events. <code>real</code> and <code>prior_debt</code> mean confirmed full or partial reduction of existing debt. <code>all_repay</code> includes every action with <code>repay</code>. <code>any_usdc</code> requires a USDC reduction. <code>pair</code> requires USDC-only debt, XLM-only collateral and no other deposit before the action. <code>pair_G</code> adds an ordinary G account. <code>borrow_origin</code> restricts the history to ordinary draw episodes without acquiring liquidation debt through payment time.</li><li><code>full</code> ends at zero across all reserves. <code>partial</code> leaves debt with no increase elsewhere. <code>rotation</code> combines increases and decreases in different reserves. <code>zero_zero</code> has zero debt at both boundaries. <code>flash_no_reduction</code> and <code>liquidation</code> capture settlements without confirmed prior-debt repayment. <code>unclassified</code> indicates insufficient evidence.</li><li><code>pool_same_position</code> and <code>pool_other_position</code> place the pool flash loan on the same or another position. <code>other_contract_in_tx</code> denotes an external marker with no flash in this pool. <code>no_observed_flash</code> means no marker was observed. On a reserve, <code>same_position_asset</code> and <code>same_position_other_asset</code> distinguish the flash asset. Simultaneous execution alone cannot establish an economic link.</li><li>Tokens have seven decimals. <code>*_shares</code>, <code>d_supply</code>, <code>b_supply</code> and both share tables use integer dToken or bToken units before dividing by <code>10⁷</code>. Indices <code>d_rate</code> and <code>b_rate</code> use scale <code>10¹²</code>. Combine currencies only after valuation. <code>*_pct</code> is percent, <code>*_bp</code> is basis points. APY levels and utilization are fractions.</li><li>Snapshots, alternative filters, horizons, <code>all</code> rows, different levels of detail and distinct-position counts <strong>cannot be added together</strong>. Some aggregates cover very few positions. Consider combining rare categories before any public release.</li></ul>
+<h2 id="s29">Debt, settlement and funding</h2>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">File</th><th scope="col" class="text">Row and interpretation</th></tr></thead><tbody><tr><td data-label="File" class="text"><a href="data/debt_share_supply.csv">debt_share_supply</a></td><td data-label="Row and interpretation" class="text">Per reserve. Ordinary and flash issuance, inbound and outbound transfers, dToken burns and ending shares. Transfers balance.</td></tr><tr><td data-label="File" class="text"><a href="data/debt_share_changes.csv">debt_share_changes</a></td><td data-label="Row and interpretation" class="text">Reserve, payment outcome and flash marker. Includes every affected or open reserve on positions with <code>repay</code>. <code>sum_pre</code> and <code>sum_post</code> repeatedly measure outstanding debt at each action. Use <code>end_state</code> for ending stock.</td></tr><tr><td data-label="File" class="text"><a href="data/asset_funding.csv">asset_funding</a></td><td data-label="Row and interpretation" class="text">Asset, reserve and position outcomes, flash markers and liquidation role. <code>external_flash_tx</code> preserves an external marker even with a pool flash loan.</td></tr><tr><td data-label="File" class="text"><a href="data/payments_by_origin.csv">payments_by_origin</a></td><td data-label="Row and interpretation" class="text">Episode origin. Ordinary draw, residual flash debt, transferred debt and mixed origin are separate from later funding.</td></tr><tr><td data-label="File" class="text"><a href="data/mixed_flash.csv">mixed_flash</a></td><td data-label="Row and interpretation" class="text">Prior-debt reductions alongside flash loans. Only prior debt contributes value. A swap marker cannot verify a route.</td></tr><tr><td data-label="File" class="text"><a href="data/payment_routes.csv">payment_routes</a></td><td data-label="Row and interpretation" class="text">Sender category and whether the position received tokens anywhere in the transaction. Ultimate funding remains unknown.</td></tr><tr><td data-label="File" class="text"><a href="data/payment_balances.csv">payment_balances</a></td><td data-label="Row and interpretation" class="text">Asset, outcome and prior coverage. <code>transferred_to_pool</code> is the actual transfer from the position. <code>incoming_before_transfer</code> is the same-token inflow before its first payment. <code>other_withdraw_emitter</code> checks whether the sender emitted <code>withdraw</code>.</td></tr><tr><td data-label="File" class="text"><a href="data/funding_indicators.csv">funding_indicators</a></td><td data-label="Row and interpretation" class="text">Action-level signals may overlap. <code>no_prior_inflow_all_covered</code> requires coverage for all paid reserves with no earlier inflow in that transaction.</td></tr><tr><td data-label="File" class="text"><a href="data/flash_issuance.csv">flash_issuance</a></td><td data-label="Row and interpretation" class="text">Flash asset, debt outcome, <code>repay</code> presence and actual reduction. Includes issues without <code>repay</code>. Issuance turnover remains separate.</td></tr><tr><td data-label="File" class="text"><a href="data/auction_types.csv">auction_types</a></td><td data-label="Row and interpretation" class="text">Types 0, 1 and 2 mean user liquidation, bad debt and interest. Creation, fills, cancellation and distinct targets and fillers are counted separately.</td></tr><tr><td data-label="File" class="text"><a href="data/liquidation_amounts.csv">liquidation_amounts</a></td><td data-label="Row and interpretation" class="text">dToken and bToken transfers per asset. <code>face_at_fill</code> values debt at the fill-time index. This amount stays outside repayments.</td></tr></tbody></table></div>
+<h2 id="s45">Sizes, repeats and timing</h2>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">File</th><th scope="col" class="text">Row and interpretation</th></tr></thead><tbody><tr><td data-label="File" class="text"><a href="data/loan_episodes.csv">loan_episodes</a></td><td data-label="Row and interpretation" class="text">Episode starts, endings and open intervals by group. Duration uses closed intervals only.</td></tr><tr><td data-label="File" class="text"><a href="data/series.csv">series</a></td><td data-label="Row and interpretation" class="text">Calendar month or week starting Monday. Edge periods are partial. <code>payments_usd</code> and <code>closures_usd</code> reconcile to pool totals at each time grain.</td></tr><tr><td data-label="File" class="text"><a href="data/closure_windows.csv">closure_windows</a></td><td data-label="Row and interpretation" class="text">Window and cohort. <code>censored</code> means incomplete observation. <code>matched_to_cutoff</code> includes every match visible by cutoff. <code>matched</code> requires a complete window. <code>same_tx_net</code> additionally requires a bToken decrease.</td></tr><tr><td data-label="File" class="text"><a href="data/closure_age.csv">closure_age</a></td><td data-label="Row and interpretation" class="text">Age at closing. The upper endpoint is included. The final group exceeds 30 days.</td></tr><tr><td data-label="File" class="text"><a href="data/closure_sensitivity.csv">closure_sensitivity</a></td><td data-label="Row and interpretation" class="text">Alternative filters for age, final payment size, account type and auction history. <code>age_gt_5m_at_least_1usd</code> is a descriptive sensitivity check.</td></tr><tr><td data-label="File" class="text"><a href="data/closure_patterns.csv">closure_patterns</a></td><td data-label="Row and interpretation" class="text">Withdrawal, earlier partial repayment, closing and flash combinations. Temporal order cannot establish causality.</td></tr><tr><td data-label="File" class="text"><a href="data/concentration.csv">concentration</a></td><td data-label="Row and interpretation" class="text">Shares of the largest and three largest positions by count and USD, ranked independently. Includes value excluding the largest USD position.</td></tr></tbody></table></div>
+<p>In <code>loan_size_*</code>, amounts and quantiles use the reserve asset. <code>borrow_draw</code> is an individual draw. <code>opening_debt</code> is the balance after opening with a regular draw. <code>cumulative_draws_per_episode</code> totals ordinary draws of that asset within such an episode. <code>prepayment_debt</code> is debt in the reserve before each payment. <code>payment</code> is the credited amount. <code>full_payoff</code> is the obligation immediately before a full close. <code>opening_pair_G</code> and <code>full_pair_G</code> apply the pair filter at different instants and can cover different groups. Lower bounds are inclusive. <code>band_order</code> specifies numeric order.</p>
+<h2 id="s59">Exit feasibility</h2>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">File</th><th scope="col" class="text">Row and interpretation</th></tr></thead><tbody><tr><td data-label="File" class="text"><a href="data/prefunding.csv">prefunding</a></td><td data-label="Row and interpretation" class="text">Single-pair accounts at payment, observed at transaction start and 5 or 60 minutes earlier. Separates unopened episodes, changed composition, unknown states, balance coverage and constraints combined with zero USDC.</td></tr><tr><td data-label="File" class="text"><a href="data/wallet_states.csv">wallet_states</a></td><td data-label="Row and interpretation" class="text">USDC trustline at each snapshot. <code>covers</code> uses full payoff at payment time. A missing line differs from a zero balance.</td></tr><tr><td data-label="File" class="text"><a href="data/prefunding_routes.csv">prefunding_routes</a></td><td data-label="Row and interpretation" class="text">Observed types of USDC trustline increases over 5 or 60 minutes. <code>payment_usdc</code> refers to the subsequent payment.</td></tr><tr><td data-label="File" class="text"><a href="data/historical_screen.csv">historical_screen</a></td><td data-label="Row and interpretation" class="text"><code>threshold_and_fee</code> requires formal signing capacity and a fee reserve. <code>below_oracle_with_wallet</code> indicates a gap even with free XLM. <code>stable_both_horizons</code> requires both horizons with no position changes. <code>stable_both_status_1</code> also requires Active status. Both lookbacks may describe the same actions.</td></tr><tr><td data-label="File" class="text"><a href="data/open_midnights.csv">open_midnights</a></td><td data-label="Row and interpretation" class="text">At 00:00 UTC each day, count all open positions, USDC positions, single-pair G accounts and structural constraints. <code>new_positions</code> counts first appearances in the pair at these snapshots.</td></tr><tr><td data-label="File" class="text"><a href="data/first_observed_pair.csv">first_observed_pair</a></td><td data-label="Row and interpretation" class="text">First qualifying midnight per key. <code>entry</code> is set then. At <code>horizon_days</code> the exclusive outcomes are full repayment, partial only, another zero-debt exit or open debt without payment. Liquidation and flash flags can overlap. <code>full_still_pair</code> requires the same closing structure. <code>full_pair_with_visible_out_5m</code> includes a subsequent withdrawal with sufficient follow-up.</td></tr></tbody></table></div>
+<p>The first four tables here and <code>scenario_screen</code> select on payment. The last two start from open positions. External wallet balances were outside that alternative denominator. It cannot establish a funding shortfall or demand.</p>
+<p><a href="data/price_sensitivity.csv">price_sensitivity</a> counts unchanged full-close positions still short if available XLM sold for 0, 25, 100, 500, 1,000 or 2,000 bp more USDC per XLM than the oracle rate. Both lookbacks are tested together. This hypothetical check leaves collateral values unchanged and executes no trade.</p>
+<h2 id="s74">Historical controls and coverage</h2>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">File</th><th scope="col" class="text">Purpose</th></tr></thead><tbody><tr><td data-label="File" class="text"><a href="data/activation.csv">activation</a>, <a href="data/status.csv">status</a></td><td data-label="Purpose" class="text">Launch milestones and transaction-ordered status periods, including setup before borrowing.</td></tr><tr><td data-label="File" class="text"><a href="data/staging_model.csv">staging_model</a></td><td data-label="Purpose" class="text">Modeled staged repayment. <code>blocked_unchanged</code> requires a constrained G close with unchanged position since the snapshot. <code>short_both</code> is the narrower two-horizon group. <code>zero_in_model</code> and sale counts belong only to the model.</td></tr><tr><td data-label="File" class="text"><a href="data/event_catalog.csv">event_catalog</a>, <a href="data/coverage_daily.csv">coverage_daily</a></td><td data-label="Purpose" class="text">Indexed and XDR-verified events by type and day after activation.</td></tr><tr><td data-label="File" class="text"><a href="data/event_profile.csv">event_profile</a></td><td data-label="Purpose" class="text">Daily Dune control including setup. <code>source_rows</code> retains identical events in the same transaction. <code>distinct_xdr_in_tx</code> counts distinct transaction-payload combinations. No external keys are exported.</td></tr><tr><td data-label="File" class="text"><a href="data/rpc_coverage.csv">rpc_coverage</a></td><td data-label="Purpose" class="text">RPC against XDR events. Exclude <code>end_exclusive</code>. <code>discovery_source</code> names the discovery source. <code>indexed_ledgers</code> counts archive ledgers with pool events. <code>mismatched_or_only_index</code> checks time, type, transaction and multiplicity. Later replays may lack this file after retention expires.</td></tr><tr><td data-label="File" class="text"><a href="data/transfer_check.csv">transfer_check</a></td><td data-label="Purpose" class="text">Compares declared flows, actual token transfers and pool cash changes.</td></tr><tr><td data-label="File" class="text"><a href="data/end_state.csv">end_state</a></td><td data-label="Purpose" class="text">Final position and reserve dToken and bToken totals. Includes the independent cutoff check for the last 29 December ledger when available.</td></tr><tr><td data-label="File" class="text"><a href="data/state_links.csv">state_links</a></td><td data-label="Purpose" class="text">Consecutive changes to a given record. <code>indexed_writes</code> includes initialization. <code>scope_writes</code> starts at activation. <code>direct_links</code> plus <code>extra_links</code> equals <code>prestate_comparisons</code>. Several unchanged writes can bridge one extra link.</td></tr><tr><td data-label="File" class="text"><a href="data/market_fit_windows.csv">market_fit_windows</a>, <a href="data/market_fit_reconciliation.csv">market_fit_reconciliation</a></td><td data-label="Purpose" class="text">Original inclusive ledger windows. Prior measures, replay and differences. <code>activation_delta</code> isolates the interval between possible start times.</td></tr><tr><td data-label="File" class="text"><a href="data/snapshot_comparison.csv">snapshot_comparison</a>, <a href="data/reserve_checkpoints.csv">reserve_checkpoints</a></td><td data-label="Purpose" class="text">V2.1 snapshots on 24 and 26 December. <code>prior_screen_wallet_*</code> comes from published aggregates. <code>later_*</code> stays within the same episode. Value and utilization use that ledger.</td></tr></tbody></table></div>
+<h2 id="s89">Independent market checks</h2>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">File</th><th scope="col" class="text">Purpose</th></tr></thead><tbody><tr><td data-label="File" class="text"><a href="data/lendwise_availability.csv">lendwise_availability</a></td><td data-label="Purpose" class="text">Lendwise catalogue intervals by side and asset. Blend permission statuses are separate.</td></tr><tr><td data-label="File" class="text"><a href="data/lendwise_daily.csv">lendwise_daily</a></td><td data-label="Purpose" class="text">Date and reserve, external APY components, utilization, supply, debt and the USD difference. <code>observed</code> requires both sides.</td></tr><tr><td data-label="File" class="text"><a href="data/lendwise_launch_check.csv">lendwise_launch_check</a></td><td data-label="Purpose" class="text">Opening hour and asset in the published 6–8 October Lendwise archive. End-of-hour comparison of token units, utilization and rates.</td></tr><tr><td data-label="File" class="text"><a href="data/lendwise_hourly_check.csv">lendwise_hourly_check</a></td><td data-label="Purpose" class="text">Selected GraphQL hours versus the mean of six samples. <code>local_liquidity_proxy_usd</code> is supply less debt. It cannot establish execution capacity.</td></tr><tr><td data-label="File" class="text"><a href="data/market_daily_check.csv">market_daily_check</a></td><td data-label="Purpose" class="text">Reserve and day. <code>paired_full_day</code> requires 144 local points, 24 hours on each Lendwise side and a full listing day. <code>comparison</code> explains exclusion or shows <code>paired</code>. Amounts use reserve tokens. <code>diff_liquidity_pct</code> divides the gap by external supply less debt. <code>blend_weekly_supply_apy</code> compares compounding methods.</td></tr><tr><td data-label="File" class="text"><a href="data/rate_spikes.csv">rate_spikes</a></td><td data-label="Purpose" class="text">USDC days missed by the initial high-rate filter. Counts points with utilization above 95% and reports the peak. These observations are already included in the daily series.</td></tr></tbody></table></div>
+<p><a href="src/verify.py">verify.py</a> checks consistency. <a href="checks/coverage.json">coverage.json</a> records boundaries, counts and outcomes. <a href="checks/sql.json">sql.json</a> captures the local SQL run. Additional controls cover <a href="checks/activation.json">activation</a>, <a href="checks/reserves.json">reserves</a> and the <a href="checks/oracle.json">oracle</a>.</p>
+<h2 id="s102">Historical exit analysis</h2>
+<p><a href="strict/metrics.json">Observed totals</a>, <a href="strict/scenarios.csv">nine scenarios</a> and <a href="strict/dealer.csv">ten dealer assumptions</a> use the same two closes. The <a href="strict/method.html">method</a> defines the common endpoint. Rows are alternatives. Never sum them or add them to historical repayment volume. Signs in <code>over_stage_xlm</code> and <code>over_self_xlm</code> are from the borrower&#x27;s perspective. Positive means more free XLM than the comparator.</p>
+</article></main>
+<footer class="frame toprule spread"><div class="links"><a href="report.html">Report</a><a href="methodology.html">Methods</a><a href="strict/method.html">Historical exit analysis</a><a href="sources.html">Sources</a></div><a href="DATA.md">Markdown</a></footer>
+<script>
+document.getElementById('theme').onclick=function(){
+ const root=document.documentElement;
+ const dark=root.dataset.theme==='dark';
+ root.dataset.theme=dark?'light':'dark';
+ this.setAttribute('aria-label',dark?'Switch to dark theme':'Switch to light theme');
+};
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+ "name": "unborrow-blend-repayment-audit",
+ "version": "1.0.0",
+ "private": true,
+ "description": "Read-only, aggregate-only replay for one Stellar Mainnet pool.",
+ "engines": { "node": ">=22.18.0" },
+ "scripts": { "test": "node --test tests/*.test.cjs" },
+ "dependencies": { "@stellar/stellar-sdk": "17.5.0" }
+}

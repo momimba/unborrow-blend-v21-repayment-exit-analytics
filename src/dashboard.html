@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Stellar Mainnet, Blend Fixed V2.1. Historical debt reductions, collateral withdrawals and exit routes from 6 October through 29 December 2026.">
+<title>Unborrow: Blend V2.1 Repayment &amp; Exit Analytics</title>
+<link rel="icon" href="__ICON__">
+<style>
+__FONTS__
+__PALETTE__
+__DASHBOARD_CSS__
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to analytics</a>
+<header class="frame">
+ <div class="mast rule">
+  <a class="brand" href="#overview" aria-label="Unborrow overview">__MARK__Unborrow</a>
+  <div class="brandnav">
+   <a href="report.html">Report</a>
+   <a class="optional" href="methodology.html">Methods</a>
+   <a class="long" href="data.html">Data</a>
+   <button id="theme" type="button" aria-label="Switch to light theme">
+    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+   </button>
+  </div>
+ </div>
+ <div class="heading spread">
+  <h1>Repayment &amp; Exit Analytics</h1>
+  <div class="meta"><div class="micro">Blend Fixed V2.1 <span>Stellar Mainnet</span></div><div id="when"></div><span class="sr" id="state"></span></div>
+ </div>
+</header>
+<main id="main" class="frame" tabindex="-1">
+ <noscript>Interactive charts require JavaScript. <a href="report.html">Read the report</a>.</noscript>
+ <nav class="tabs rule" aria-label="Research views">
+  <a href="#overview" aria-current="page">Overview</a><a href="#size">Loan sizes</a><a href="#exit">Collateral</a><a href="#product">Exit feasibility</a><a href="#rates">Rates</a><a href="#checks">Checks</a>
+ </nav>
+ <div id="overview" class="view">
+  <section class="kpis rule" aria-label="Repayment totals">
+   <div><strong id="total" class="blue"></strong><h2>Repayments</h2><p id="denom"></p></div>
+   <div><strong id="position-count"></strong><h2>Unique positions</h2><p id="repeat"></p></div>
+   <div><strong id="volume" class="green"></strong><h2>Repaid in USD</h2><p>Historical oracle prices</p></div>
+  </section>
+  <div class="overview-grid">
+   <section id="trend">
+    <div class="spread section-head">
+     <h2>Weekly repayments</h2>
+     <label class="picker"><span class="sr">Weekly unit</span><select id="week-mode"><option value="count">Count</option><option value="usd">USD (K)</option></select></label>
+    </div>
+    <div class="legend"><span class="swatch">Full</span><span class="swatch part">Partial</span><span id="week-unit"></span></div>
+    <figure>
+     <div id="week-chart"></div>
+     <figcaption class="fine" id="week-caption" aria-live="polite"></figcaption>
+    </figure>
+    <details><summary>Weekly figures</summary><div id="week-table" class="table"></div><p id="fast" class="fine"></p></details>
+   </section>
+   <aside>
+    <section id="outcomes" class="inset">
+     <h2>Debt outcomes</h2>
+     <div id="outcome-table"></div>
+     <div class="segbar" id="debt-share" aria-hidden="true"></div>
+     <p id="concentration" class="fine"></p>
+     <p id="flash-insight" class="fine"></p>
+    </section>
+    <a class="exit-card" href="#exit">
+     <div class="spread"><h3>Collateral withdrawn</h3><span aria-hidden="true">→</span></div>
+     <div class="dotstat"><div id="wd-matrix" aria-hidden="true"></div><div><strong class="green" id="wd-pct"></strong><span id="wd-fraction"></span></div></div>
+     <span class="fine">Same transaction as full repayment</span>
+    </a>
+   </aside>
+  </div>
+  <section id="debt" class="toprule block">
+   <div class="spread section-head"><h2>From events to repayments</h2><a class="csv" href="data/repay_action_bridge.csv" download>CSV ↓</a></div>
+   <div class="flow" id="flow"></div>
+   <p class="fine">One action per position per transaction. A full close clears debt shares in every reserve.</p>
+   <details><summary>Debt changes and flash loans</summary>
+    <div class="two">
+     <div><h3>Repay actions</h3><div class="table" id="bridge"></div><p class="fine" id="bridge-note"></p></div>
+     <div><h3>Flash markers</h3><div class="table" id="matrix"></div><p class="fine">“Same” marks a flash loan on this position. “Other” includes a different position or pool.</p></div>
+    </div>
+    <p class="fine" id="relevance"></p><p class="fine">A position is one pool key. One borrower may control several keys.</p>
+   </details>
+   <details><summary>Funding and liquidations</summary>
+    <p id="liq"></p><p id="routes"></p><p id="funding"></p>
+    <div class="links"><a href="data/auction_types.csv">Auctions</a><a href="data/asset_funding.csv">Reserve funding</a><a href="data/payment_routes.csv">Transfers</a><a href="data/funding_indicators.csv">Balances</a></div>
+   </details>
+  </section>
+ </div>
+ <section id="size" class="view" hidden>
+  <div class="spread section-head">
+   <h2>Loan sizes</h2>
+   <div class="tools">
+    <label class="picker"><span class="sr">Asset</span><select id="token"><option>USDC</option><option>XLM</option><option>EURC</option></select></label>
+    <label class="picker"><span class="sr">Measure</span><select id="metric"><option value="borrow_draw">Borrow draw</option><option value="opening_debt">Opening debt</option><option value="cumulative_draws_per_episode">Draws per episode</option><option value="prepayment_debt">Debt before payment</option><option value="payment">Payment</option><option value="full_payoff">Final payment</option></select></label>
+   </div>
+  </div>
+  <div class="two">
+   <div><h3 id="hist-title"></h3><div id="hist" aria-live="polite"></div><p class="fine">Counts by size. Upper bounds excluded.</p></div>
+   <div class="inset"><h3>Size and concentration</h3><div id="distribution"></div><p class="fine" id="hist-note"></p></div>
+  </div>
+  <div class="block toprule">
+   <div class="spread section-head"><h2>Repayments by reserve</h2><a class="csv" href="data/amounts.csv" download>CSV ↓</a></div>
+   <div class="table" id="amounts"></div><p class="fine">Full and partial amounts are in the reserve token. One action can cover several reserves.</p>
+  </div>
+ </section>
+ <section id="exit" class="view" hidden>
+  <div class="spread section-head">
+   <h2>Collateral withdrawals</h2>
+   <label class="picker"><span class="sr">Closure cohort</span><select id="cohort"><option value="pool">All closes</option><option value="borrow_origin">Borrow origin</option><option value="usdc_among_debts">USDC debt present</option><option value="pair_G">XLM / USDC accounts</option><option value="pair_G_constrained">Constrained XLM / USDC</option></select></label>
+  </div>
+  <div class="two">
+   <div><h3>Time from full repayment</h3><div id="window-bars" aria-live="polite"></div><p class="fine" id="window-note"></p></div>
+   <div class="inset"><h3>All closes by age and final payment</h3><div id="sensitivity" class="table"></div><p class="fine">Pool-wide filters overlap. The cohort selector applies to the timing chart.</p></div>
+  </div>
+  <div class="callout" id="exit-note"></div>
+  <div class="links"><a href="data/closure_windows.csv">Withdrawal windows</a><a href="data/closure_sensitivity.csv">Age and size filters</a></div>
+ </section>
+ <section id="product" class="view" hidden>
+  <div class="spread section-head"><h2>XLM collateral, USDC debt</h2>
+   <label class="picker"><span class="sr">Lookback before repayment</span><select id="lookback"><option value="5">5 min before</option><option value="60">60 min before</option></select></label></div>
+  <div class="two">
+   <div><h3>Full closes screened</h3><div id="steps"></div><p class="fine" id="step-note"></p></div>
+   <div class="inset"><div class="spread"><h3>Strict matches</h3><span class="micro">5 and 60 min</span></div><div id="signal" aria-live="polite"></div></div>
+  </div>
+  <div class="callout" id="counterfactual">
+   <p><strong>Observed</strong> <span id="observed-exits"></span></p>
+   <p><strong>Modeled</strong> <span id="staged-exits"></span></p>
+   <p><strong>Dealers</strong> Matching staged cost implied a dealer loss in <a href="report.html#dealer-economics">60/60 direct Classic comparisons</a> (10 separate snapshots, <span style="white-space:nowrap">29–30 Dec</span>).</p>
+   <p><strong>Timing</strong> At a 5 bp opening premium, 0/234 scenarios combined borrower savings and dealer profit.</p>
+   <p><strong>Mainnet</strong> Test whether cheaper hedges allow both savings and profit. Verify Guard fees and demand for a price lock. <a href="https://github.com/momimba/unborrow-dealer-economics" aria-label="Dealer Economics on GitHub" style="white-space:nowrap">Dealer Economics ↗</a></p>
+  </div>
+  <details><summary>Modeled exit costs</summary>
+   <p>Free XLM left across both closes. Each route clears the debt, releases collateral and restores any upfront USDC.</p>
+   <div class="table" id="strict-table"></div>
+   <p class="fine">Historical model. The dealer row assumes zero extra cost and no margin. No dealer quote was observed.</p>
+   <div class="links"><a href="strict/method.html">Historical exit analysis</a><a href="strict/scenarios.csv">Scenarios</a><a href="strict/dealer.csv">Dealer sensitivity</a></div>
+  </details>
+  <details><summary>Pool status, Guard and pricing</summary>
+   <p id="status-note"></p><p id="price-test"></p>
+   <div class="links"><a href="data/historical_screen.csv">Screen</a><a href="data/prefunding.csv">Funding</a><a href="data/closure_patterns.csv">Patterns</a><a href="data/price_sensitivity.csv">Price sensitivity</a><a href="data/staging_model.csv">Staged exit model</a></div>
+  </details>
+  <div class="block toprule">
+   <div class="spread section-head"><h2>First open positions at midnight UTC</h2>
+   <label class="picker"><span class="sr">Observation window</span><select id="horizon"><option value="1">1 day</option><option value="7" selected>7 days</option><option value="30">30 days</option></select></label></div>
+   <div class="table" id="followup"></div><p class="fine" id="cohort-note" aria-live="polite"></p>
+   <div class="links"><a href="charts/07-open-positions.svg">Open positions</a><a href="data/first_observed_pair.csv">All horizons</a></div>
+  </div>
+ </section>
+ <section id="rates" class="view" hidden>
+  <div class="spread section-head"><h2>Rates and liquidity</h2>
+   <label class="picker"><span class="sr">Reserve</span><select id="rate-asset"><option>USDC</option><option>XLM</option><option>EURC</option></select></label>
+  </div>
+  <div class="two rates">
+   <figure><h3>Utilization (%)</h3><div id="util"></div></figure>
+   <figure><h3>Base borrow APY (%)</h3><div id="apy"></div></figure>
+  </div>
+  <p id="rate-note" class="callout" aria-live="polite"></p>
+  <div class="two">
+   <div><h3 id="liquidity-title">Supply less debt</h3><div id="liquidity-note"></div></div>
+   <div><h3>Largest daily gaps</h3><div id="daily-gap" class="table"></div><p id="daily-check-note" class="fine"></p></div>
+  </div>
+  <details><summary>Hourly comparison, XDR / Lendwise</summary><div class="table" id="hourly"></div></details>
+  <div class="links"><a href="data/market_daily_check.csv">Daily checks</a><a href="data/lendwise_launch_check.csv">First 70 hours</a><a href="data/lendwise_daily.csv">Lendwise daily</a></div>
+ </section>
+ <section id="checks" class="view" hidden>
+  <div class="spread section-head"><h2>Reconciliation</h2><span class="micro">Stellar Mainnet</span></div>
+  <div id="audit" class="inset"></div>
+  <details id="market-fit"><summary>Previous market-fit study</summary><div class="table" id="history"></div>
+  <p class="fine" id="history-note"></p><div class="links"><a href="data/market_fit_windows.csv">Comparison CSV</a></div></details>
+  <div class="links"><a href="checks/coverage.json">XDR coverage</a><a href="checks/sql.json">Local SQL checks</a><a href="sources.html">Sources</a><a href="assets/fonts/OFL.txt">Font licenses</a></div>
+ </section>
+</main>
+<footer class="frame toprule spread">
+ <span>Unborrow Research</span>
+ <div class="links"><a href="report.html">Report</a><a href="methodology.html">Methods</a><a href="data.html">Data</a><a href="strict/method.html">Historical exit analysis</a><a href="sources.html">Sources</a></div>
+</footer>
+<script id="data" type="application/json">__STUDY_JSON__</script>
+<script>__DASHBOARD_JS__</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+scope,outcome,position_actions,transactions,unique_positions,with_debit,earlier_inflow,earlier_inflow_initially_short,earlier_inflow_initially_enough,withdrawal_sender,exchange_marker,withdrawal_offset,unknown_initial_balance,with_flash,no_prior_inflow_all_covered
+all,full,168,168,34,167,69,41,28,69,0,1,0,0,98
+all,partial,219,219,36,218,51,50,1,29,22,1,0,16,167
+account_G,full,125,125,32,124,28,0,28,28,0,1,0,0,96
+account_G,partial,194,194,31,194,28,28,0,28,0,0,0,0,166
+contract_C,full,43,43,2,43,41,41,0,41,0,0,0,0,2
+contract_C,partial,25,25,5,24,23,22,1,1,22,1,0,16,1
+pair_G,full,10,10,9,10,0,0,0,0,0,0,0,0,10
+pair_G,partial,27,27,11,27,0,0,0,0,0,0,0,0,27

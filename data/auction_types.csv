@@ -1,0 +1,4 @@
+kind,name,created,deleted,fills,fill_transactions,unique_targets,unique_fillers,fill_tx_with_repay,fill_tx_with_flash,debtor_no_debt_after
+0,user_liquidation,11,0,13,13,9,7,11,8,0
+1,bad_debt,0,0,0,0,0,0,0,0,
+2,interest,58,0,58,58,1,7,0,14,

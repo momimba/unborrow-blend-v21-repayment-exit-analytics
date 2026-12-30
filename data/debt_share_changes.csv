@@ -1,0 +1,17 @@
+asset,payment_result,flash_evidence,position_actions,transactions,unique_positions,nonzero_before,nonzero_after,this_reserve_reduced,this_reserve_cleared,other_debt_still_open,sum_pre,ordinary_mint,flash_mint,incoming_auction,outgoing_auction,burned,sum_post,mismatch_count
+XLM,flash_no_reduction,pool_same_position,5679,5679,28,0,1,0,0,0,0,6846667816,17682577728664,0,0,17682577728663,6846667817,0
+XLM,full,no_observed_flash,132,132,12,132,0,132,132,0,30102295332857,0,0,0,0,30102295332857,0,0
+XLM,liquidation,other_contract_in_tx,4,4,3,0,0,0,0,0,0,0,0,24592121484,0,24592121484,0,0
+XLM,partial,no_observed_flash,86,86,12,86,80,69,6,6,34043002237111,0,0,0,0,16106308637442,17936693599669,0
+XLM,partial,pool_same_position,16,16,2,13,13,13,0,0,17683284435,0,450378697,0,0,3654450578,14479212554,0
+USDC,flash_no_reduction,pool_same_position,5509,5509,16,0,0,0,0,0,0,0,4576039087269,0,0,4576039087269,0,0
+USDC,full,no_observed_flash,24,24,18,24,0,24,24,0,544038091591,0,0,0,0,544038091591,0,0
+USDC,liquidation,no_observed_flash,3,3,3,0,2,0,0,0,0,0,0,2676832836,0,2136199376,540633460,0
+USDC,liquidation,other_contract_in_tx,4,4,3,0,0,0,0,0,0,0,0,30503627421,0,30503627421,0,0
+USDC,partial,no_observed_flash,132,132,27,132,125,103,7,7,7953065611108,0,0,0,0,1571264377267,6381801233841,0
+USDC,partial,pool_same_position,16,16,2,3,3,3,0,0,201161083,0,383775654,0,0,431279368,153657369,0
+EURC,flash_no_reduction,pool_same_position,544,544,3,0,0,0,0,0,0,0,159079327613,0,0,159079327613,0,0
+EURC,full,no_observed_flash,12,12,11,12,0,12,12,0,74788526215,0,0,0,0,74788526215,0,0
+EURC,liquidation,no_observed_flash,1,1,1,0,1,0,0,0,0,0,0,1574570427,0,18167361,1556403066,0
+EURC,liquidation,other_contract_in_tx,2,2,1,0,0,0,0,0,0,0,0,7221008051,0,7221008051,0,0
+EURC,partial,no_observed_flash,114,114,13,114,114,31,0,0,6824638966773,0,0,0,0,616939428232,6207699538541,0

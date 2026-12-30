@@ -1,0 +1,4 @@
+asset,fills_with_asset,liquidated_positions,debt_shares_raw,face_at_fill,same_tx_repay_by_filler,collateral_shares_raw
+XLM,4,3,24592121484,2460.4382219,4,529363831055
+USDC,9,6,50138148848,5090.9238009,7,1064478580
+EURC,3,2,8795578478,885.0744319,3,0

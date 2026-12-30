@@ -1,0 +1,13 @@
+scope,minutes_before,price_haircut_bps,position_actions,transactions,unique_positions,zero_in_model,two_sales,three_sales,four_to_twelve_sales,no_progress,invalid_state,limit_reached
+blocked_unchanged,5,0,5,5,5,5,2,2,1,0,0,0
+blocked_unchanged,5,100,5,5,5,5,2,2,1,0,0,0
+blocked_unchanged,5,500,5,5,5,5,1,2,2,0,0,0
+short_both,5,0,2,2,2,2,0,2,0,0,0,0
+short_both,5,100,2,2,2,2,0,2,0,0,0,0
+short_both,5,500,2,2,2,2,0,1,1,0,0,0
+blocked_unchanged,60,0,5,5,5,5,2,1,2,0,0,0
+blocked_unchanged,60,100,5,5,5,5,2,1,2,0,0,0
+blocked_unchanged,60,500,5,5,5,5,1,2,2,0,0,0
+short_both,60,0,2,2,2,2,0,1,1,0,0,0
+short_both,60,100,2,2,2,2,0,1,1,0,0,0
+short_both,60,500,2,2,2,2,0,1,1,0,0,0

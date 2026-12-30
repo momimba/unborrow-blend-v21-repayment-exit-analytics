@@ -1,0 +1,98 @@
+{
+  "engine": "DuckDB 2.0.1",
+  "transpiler": "SQLGlot 30.41.0",
+  "synthetic_only": {
+    "actions": 10,
+    "full_with_pool_marker": 2,
+    "partial_despite_zero_in_one_reserve": 1,
+    "mixed_volume_requires_rate": 1,
+    "failed_excluded": 1,
+    "mismatches": 0
+  },
+  "retained_identical_events": 14,
+  "deposit_state_mismatches": 0,
+  "focus": false,
+  "execution": "local only, reconstructed ETL JSON",
+  "cutoff_exclusive": "2026-12-30T00:00:00Z",
+  "queries": {
+    "00_dune_audit.sql": {
+      "rows": 595
+    },
+    "01_dune_legs.sql": {
+      "rows": 19
+    },
+    "02_dune_positions.sql": {
+      "rows": 7
+    },
+    "03_dune_weekly.sql": {
+      "rows": 13
+    },
+    "04_dune_draws.sql": {
+      "rows": 23
+    },
+    "05_dune_withdrawals.sql": {
+      "rows": 1
+    },
+    "06_dune_episodes.sql": {
+      "rows": 6
+    },
+    "07_dune_auctions.sql": {
+      "rows": 2
+    },
+    "08_dune_market_fit.sql": {
+      "rows": 4
+    },
+    "09_dune_balances.sql": {
+      "rows": 4
+    },
+    "10_dune_exit_windows.sql": {
+      "rows": 1
+    },
+    "11_dune_payment_origin.sql": {
+      "rows": 4
+    },
+    "12_dune_single_pair.sql": {
+      "rows": 3
+    },
+    "13_dune_asset_check.sql": {
+      "rows": 1
+    },
+    "14_dune_open_pairs.sql": {
+      "rows": 84
+    },
+    "15_dune_followup.sql": {
+      "rows": 3
+    },
+    "16_dune_debt_share_supply.sql": {
+      "rows": 3
+    },
+    "17_dune_external_flash.sql": {
+      "rows": 8
+    },
+    "18_dune_pair_withdrawals.sql": {
+      "rows": 4
+    },
+    "19_dune_headline.sql": {
+      "rows": 1
+    },
+    "20_dune_quantiles.sql": {
+      "rows": 6
+    }
+  },
+  "fallback": {
+    "hubble_audit.sql": "bigquery parsed locally only",
+    "allium_fallback.sql": "snowflake parsed locally only"
+  },
+  "position_actions": 12130,
+  "missing": 0,
+  "state_mismatches": 0,
+  "classification_mismatches": 0,
+  "same_tx_mismatches": 0,
+  "source_json_check": {
+    "auction_fills": 71,
+    "events": 80467,
+    "mismatches": 0,
+    "scvals": 333718,
+    "stellar_xdr": "30.0.0"
+  }
+}

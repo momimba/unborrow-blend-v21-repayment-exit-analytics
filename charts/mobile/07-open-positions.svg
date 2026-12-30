@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="research" width="400" height="711" viewBox="0 0 400 711" role="img" aria-labelledby="name detail" lang="en">
+<title id="name">Open XLM / USDC positions</title><desc id="detail">Single-pair G accounts open at midnight UTC and outcomes after first entry. 6 Oct – 29 Dec 2026 UTC</desc><style>svg.research{--bg:#111b2b;--ink:#eef5ff;--muted:#b3c5dc;--grid:#465d7a;--faint:#19263a;--full:#63deb2;--part:#91bcff}
+@media (prefers-color-scheme:light){svg.research:root{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}}
+:root[data-theme=light] svg.research{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}
+svg.research text{font-family:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+svg.research text.mono{font-family:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace}
+svg.research path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0.00" y="0.00" width="400.00" height="711.00" rx="16" fill="var(--bg)"/>
+<g transform="translate(15 18) scale(0.917)" fill="var(--part)"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></g>
+<text x="46.00" y="35.00" fill="var(--ink)" font-size="20" font-weight="650" text-anchor="start">Open XLM / USDC positions</text>
+<text x="382.00" y="34.00" fill="var(--part)" font-size="14" font-weight="580" text-anchor="end" class="mono" letter-spacing=".55">07</text>
+<path d="M18.00 51.00 L382.00 51.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="18.00" y="72.00" width="13.00" height="13.00" rx="3" fill="var(--full)"/>
+<text x="38.00" y="84.00" fill="var(--ink)" font-size="15" font-weight="420" text-anchor="start">All positions</text>
+<rect x="161.00" y="72.00" width="13.00" height="13.00" rx="3" fill="var(--part)"/>
+<text x="181.00" y="84.00" fill="var(--ink)" font-size="15" font-weight="420" text-anchor="start">Constrained subset</text>
+<path d="M49.00 275.00 L368.00 275.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="39.00" y="281.00" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="end">0</text>
+<path d="M49.00 235.75 L368.00 235.75" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="39.00" y="241.75" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="end">4</text>
+<path d="M49.00 196.50 L368.00 196.50" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="39.00" y="202.50" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="end">8</text>
+<path d="M49.00 157.25 L368.00 157.25" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="39.00" y="163.25" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="end">12</text>
+<path d="M49.00 118.00 L368.00 118.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="39.00" y="124.00" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="end">16</text>
+<text x="49.00" y="303.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="middle">7 Oct</text>
+<text x="156.61" y="303.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="middle">4 Nov</text>
+<text x="264.23" y="303.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="middle">2 Dec</text>
+<text x="368.00" y="303.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="end">29 Dec</text>
+<path d="M49.00 275.00 L52.84 275.00 L56.69 265.19 L60.53 265.19 L64.37 255.38 L68.22 255.38 L72.06 255.38 L75.90 245.56 L79.75 245.56 L83.59 235.75 L87.43 206.31 L91.28 196.50 L95.12 196.50 L98.96 196.50 L102.81 196.50 L106.65 186.69 L110.49 186.69 L114.34 186.69 L118.18 176.88 L122.02 176.88 L125.87 186.69 L129.71 186.69 L133.55 176.88 L137.40 176.88 L141.24 176.88 L145.08 176.88 L148.93 167.06 L152.77 167.06 L156.61 167.06 L160.46 176.88 L164.30 186.69 L168.14 196.50 L171.99 196.50 L175.83 206.31 L179.67 206.31 L183.52 206.31 L187.36 206.31 L191.20 206.31 L195.05 186.69 L198.89 186.69 L202.73 186.69 L206.58 176.88 L210.42 176.88 L214.27 176.88 L218.11 167.06 L221.95 176.88 L225.80 176.88 L229.64 176.88 L233.48 176.88 L237.33 176.88 L241.17 157.25 L245.01 157.25 L248.86 157.25 L252.70 157.25 L256.54 157.25 L260.39 157.25 L264.23 157.25 L268.07 157.25 L271.92 167.06 L275.76 157.25 L279.60 147.44 L283.45 147.44 L287.29 147.44 L291.13 147.44 L294.98 147.44 L298.82 147.44 L302.66 157.25 L306.51 157.25 L310.35 157.25 L314.19 157.25 L318.04 147.44 L321.88 157.25 L325.72 167.06 L329.57 167.06 L333.41 167.06 L337.25 167.06 L341.10 167.06 L344.94 167.06 L348.78 167.06 L352.63 176.88 L356.47 176.88 L360.31 176.88 L364.16 167.06 L368.00 167.06" fill="none" stroke="var(--full)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M49.00 275.00 L52.84 275.00 L56.69 265.19 L60.53 265.19 L64.37 265.19 L68.22 255.38 L72.06 255.38 L75.90 255.38 L79.75 255.38 L83.59 255.38 L87.43 225.94 L91.28 225.94 L95.12 225.94 L98.96 225.94 L102.81 225.94 L106.65 206.31 L110.49 196.50 L114.34 196.50 L118.18 196.50 L122.02 196.50 L125.87 206.31 L129.71 206.31 L133.55 196.50 L137.40 196.50 L141.24 196.50 L145.08 196.50 L148.93 196.50 L152.77 196.50 L156.61 186.69 L160.46 206.31 L164.30 196.50 L168.14 206.31 L171.99 206.31 L175.83 216.12 L179.67 216.12 L183.52 216.12 L187.36 216.12 L191.20 225.94 L195.05 216.12 L198.89 206.31 L202.73 216.12 L206.58 216.12 L210.42 216.12 L214.27 216.12 L218.11 186.69 L221.95 196.50 L225.80 206.31 L229.64 206.31 L233.48 206.31 L237.33 206.31 L241.17 196.50 L245.01 196.50 L248.86 196.50 L252.70 206.31 L256.54 196.50 L260.39 206.31 L264.23 216.12 L268.07 216.12 L271.92 225.94 L275.76 176.88 L279.60 206.31 L283.45 206.31 L287.29 216.12 L291.13 206.31 L294.98 186.69 L298.82 186.69 L302.66 196.50 L306.51 196.50 L310.35 196.50 L314.19 196.50 L318.04 186.69 L321.88 196.50 L325.72 216.12 L329.57 216.12 L333.41 216.12 L337.25 216.12 L341.10 216.12 L344.94 216.12 L348.78 216.12 L352.63 216.12 L356.47 216.12 L360.31 216.12 L364.16 216.12 L368.00 216.12" fill="none" stroke="var(--part)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 4"/>
+<text x="18.00" y="348.00" fill="var(--ink)" font-size="19" font-weight="650" text-anchor="start">After first entry</text>
+<text x="382.00" y="348.00" fill="var(--full)" font-size="17" font-weight="650" text-anchor="end">24 positions</text>
+<text x="18.00" y="384.00" fill="var(--part)" font-size="15" font-weight="550" text-anchor="start">Follow-up</text>
+<text x="239.00" y="384.00" fill="var(--part)" font-size="15" font-weight="550" text-anchor="end">1 day</text>
+<text x="306.00" y="384.00" fill="var(--part)" font-size="15" font-weight="550" text-anchor="end">7 days</text>
+<text x="382.00" y="384.00" fill="var(--part)" font-size="15" font-weight="550" text-anchor="end">30 days</text>
+<path d="M18.00 398.00 L382.00 398.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="425.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="start">Full window</text>
+<text x="239.00" y="425.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">24</text>
+<text x="306.00" y="425.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">23</text>
+<text x="382.00" y="425.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">20</text>
+<path d="M18.00 440.00 L382.00 440.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="467.00" fill="var(--full)" font-size="16" font-weight="550" text-anchor="start">Closed by payment</text>
+<text x="239.00" y="467.00" fill="var(--full)" font-size="16" font-weight="550" text-anchor="end">1</text>
+<text x="306.00" y="467.00" fill="var(--full)" font-size="16" font-weight="550" text-anchor="end">1</text>
+<text x="382.00" y="467.00" fill="var(--full)" font-size="16" font-weight="550" text-anchor="end">4</text>
+<path d="M18.00 482.00 L382.00 482.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="509.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="start">Partial only</text>
+<text x="239.00" y="509.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">1</text>
+<text x="306.00" y="509.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">3</text>
+<text x="382.00" y="509.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">10</text>
+<path d="M18.00 524.00 L382.00 524.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="551.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="start">Open, unpaid</text>
+<text x="239.00" y="551.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">22</text>
+<text x="306.00" y="551.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">19</text>
+<text x="382.00" y="551.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">6</text>
+<path d="M18.00 566.00 L382.00 566.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="593.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="start">Other exit</text>
+<text x="239.00" y="593.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">0</text>
+<text x="306.00" y="593.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">0</text>
+<text x="382.00" y="593.00" fill="var(--ink)" font-size="16" font-weight="550" text-anchor="end">0</text>
+<path d="M18.00 622.00 L382.00 622.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="646.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">Midnight UTC. Each position enters once.</text>
+<text x="18.00" y="666.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">Only complete follow-up windows are counted.</text>
+<text x="18.00" y="695.00" fill="var(--part)" font-size="13" font-weight="420" text-anchor="start">Stellar XDR / open_midnights.csv, first_observed_pair.csv</text>
+</svg>

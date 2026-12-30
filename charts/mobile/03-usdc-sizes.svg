@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="research" width="400" height="687" viewBox="0 0 400 687" role="img" aria-labelledby="name detail" lang="en">
+<title id="name">USDC draws and payments</title><desc id="detail">Counts of borrow tranches and prior-debt payments by token size. 6 Oct – 29 Dec 2026 UTC</desc><style>svg.research{--bg:#111b2b;--ink:#eef5ff;--muted:#b3c5dc;--grid:#465d7a;--faint:#19263a;--full:#63deb2;--part:#91bcff}
+@media (prefers-color-scheme:light){svg.research:root{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}}
+:root[data-theme=light] svg.research{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}
+svg.research text{font-family:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+svg.research text.mono{font-family:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace}
+svg.research path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0.00" y="0.00" width="400.00" height="687.00" rx="16" fill="var(--bg)"/>
+<g transform="translate(15 18) scale(0.917)" fill="var(--part)"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></g>
+<text x="46.00" y="35.00" fill="var(--ink)" font-size="20" font-weight="650" text-anchor="start">USDC draws and payments</text>
+<text x="382.00" y="34.00" fill="var(--part)" font-size="14" font-weight="580" text-anchor="end" class="mono" letter-spacing=".55">03</text>
+<path d="M18.00 51.00 L382.00 51.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="18.00" y="71.00" width="13.00" height="13.00" rx="3" fill="var(--part)"/>
+<text x="38.00" y="83.00" fill="var(--ink)" font-size="15" font-weight="420" text-anchor="start">Draws</text>
+<rect x="132.00" y="71.00" width="13.00" height="13.00" rx="3" fill="var(--full)"/>
+<text x="152.00" y="83.00" fill="var(--ink)" font-size="15" font-weight="420" text-anchor="start">Payments</text>
+<text x="18.00" y="112.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">Medians   200.00 / 100.00 USDC</text>
+<text x="18.00" y="162.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">&lt; 10</text>
+<path d="M18.00 181.00 L382.00 181.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="139.00" width="135.00" height="12.00" rx="2" fill="var(--part)"/>
+<text x="273.00" y="151.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">36</text>
+<rect x="130.00" y="157.00" width="146.25" height="12.00" rx="2" fill="var(--full)"/>
+<text x="284.25" y="169.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">39</text>
+<text x="18.00" y="212.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">10 – &lt; 100</text>
+<path d="M18.00 231.00 L382.00 231.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="189.00" width="210.00" height="12.00" rx="2" fill="var(--part)"/>
+<text x="348.00" y="201.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">56</text>
+<rect x="130.00" y="207.00" width="78.75" height="12.00" rx="2" fill="var(--full)"/>
+<text x="216.75" y="219.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">21</text>
+<text x="18.00" y="262.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">100 – &lt; 500</text>
+<path d="M18.00 281.00 L382.00 281.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="239.00" width="172.50" height="12.00" rx="2" fill="var(--part)"/>
+<text x="310.50" y="251.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">46</text>
+<rect x="130.00" y="257.00" width="105.00" height="12.00" rx="2" fill="var(--full)"/>
+<text x="243.00" y="269.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">28</text>
+<text x="18.00" y="312.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">500 – &lt; 1K</text>
+<path d="M18.00 331.00 L382.00 331.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="289.00" width="67.50" height="12.00" rx="2" fill="var(--part)"/>
+<text x="205.50" y="301.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">18</text>
+<rect x="130.00" y="307.00" width="37.50" height="12.00" rx="2" fill="var(--full)"/>
+<text x="175.50" y="319.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">10</text>
+<text x="18.00" y="362.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">1K – &lt; 5K</text>
+<path d="M18.00 381.00 L382.00 381.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="339.00" width="165.00" height="12.00" rx="2" fill="var(--part)"/>
+<text x="303.00" y="351.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">44</text>
+<rect x="130.00" y="357.00" width="71.25" height="12.00" rx="2" fill="var(--full)"/>
+<text x="209.25" y="369.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">19</text>
+<text x="18.00" y="412.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">5K – &lt; 10K</text>
+<path d="M18.00 431.00 L382.00 431.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="389.00" width="52.50" height="12.00" rx="2" fill="var(--part)"/>
+<text x="190.50" y="401.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">14</text>
+<rect x="130.00" y="407.00" width="26.25" height="12.00" rx="2" fill="var(--full)"/>
+<text x="164.25" y="419.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">7</text>
+<text x="18.00" y="462.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">10K – &lt; 100K</text>
+<path d="M18.00 481.00 L382.00 481.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="439.00" width="22.50" height="12.00" rx="2" fill="var(--part)"/>
+<text x="160.50" y="451.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">6</text>
+<rect x="130.00" y="457.00" width="22.50" height="12.00" rx="2" fill="var(--full)"/>
+<text x="160.50" y="469.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">6</text>
+<text x="18.00" y="512.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">100K – &lt; 1M</text>
+<path d="M18.00 531.00 L382.00 531.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="130.00" y="489.00" width="15.00" height="12.00" rx="2" fill="var(--part)"/>
+<text x="153.00" y="501.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">4</text>
+<text x="138.00" y="519.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">0</text>
+<text x="18.00" y="562.00" fill="var(--ink)" font-size="14" font-weight="420" text-anchor="start">≥ 1M</text>
+<rect x="130.00" y="539.00" width="18.75" height="12.00" rx="2" fill="var(--part)"/>
+<text x="156.75" y="551.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">5</text>
+<text x="138.00" y="569.00" fill="var(--full)" font-size="14" font-weight="610" text-anchor="start">0</text>
+<path d="M18.00 598.00 L382.00 598.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="622.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">A position may draw or repay repeatedly.</text>
+<text x="18.00" y="642.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">Each size band excludes its upper bound.</text>
+<text x="18.00" y="671.00" fill="var(--part)" font-size="13" font-weight="420" text-anchor="start">Stellar XDR / loan_size_bins.csv</text>
+</svg>

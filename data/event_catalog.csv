@@ -1,0 +1,14 @@
+event,index_count,xdr_count,required_for_replay
+borrow,489,489,1
+claim,4,4,1
+fill_auction,71,71,1
+flash_loan,11863,11863,1
+gulp_emissions,38,38,1
+new_auction,69,69,1
+repay,12168,12168,1
+reserve_emission_update,114,114,1
+set_status,7,7,1
+supply,39985,39985,1
+supply_collateral,1469,1469,1
+withdraw,13721,13721,1
+withdraw_collateral,693,693,1

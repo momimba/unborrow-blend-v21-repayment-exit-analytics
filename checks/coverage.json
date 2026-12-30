@@ -1,0 +1,162 @@
+{
+  "description": "Fixed v2.1 / Stellar Mainnet · aggregate-only verification",
+  "cut": {
+    "complete": true,
+    "exclusive": "2026-12-30T00:00:00Z",
+    "last_ledger": 66259458,
+    "last_utc": "2026-12-29T23:59:56Z",
+    "next_ledger": 66259459,
+    "next_utc": "2026-12-30T00:00:01Z",
+    "last_header": "558ca7e01a7b5d57e0f1da591557a8af92e4a9a614e4ccfdbf5c4e40a3f0ec5e",
+    "next_header": "1e68eefd9659dcf5d066826807ac92040d33071175c396c029406b9e7bc8dc97",
+    "adjacent_hash_link": true,
+    "pool_entry_check": {
+      "observed_ledger": 66264861,
+      "through_ledger": 66259458,
+      "reserves": [
+        {
+          "asset": "XLM",
+          "modified_ledger": 66258813,
+          "first_write_after": 66259460,
+          "updates_back": 2,
+          "shares_raw": "6639498097241",
+          "deposit_shares_raw": "7000576230559474",
+          "stored_time": "2026-12-29T22:56:35Z",
+          "stored_state_hash": "48699645269e343d90ee27bb746a2a251b1ee277ad0d1d858dbfa9a20078edc3"
+        },
+        {
+          "asset": "USDC",
+          "modified_ledger": 66259452,
+          "first_write_after": 66259459,
+          "updates_back": 1,
+          "shares_raw": "232698592767328",
+          "deposit_shares_raw": "278138220628575",
+          "stored_time": "2026-12-29T23:59:26Z",
+          "stored_state_hash": "84a8b142d03d8d5a87e166f3ea0c3df42cc32250d4bf09e3a3a84b8af321734d"
+        },
+        {
+          "asset": "EURC",
+          "modified_ledger": 66258698,
+          "first_write_after": 66262434,
+          "updates_back": 1,
+          "shares_raw": "393018287348",
+          "deposit_shares_raw": "483217703220",
+          "stored_time": "2026-12-29T22:56:35Z",
+          "stored_state_hash": "5f8b3c6b48cdd889e3fcad0fe132623189da5815131d398dc7fe1bf34b3e1630"
+        }
+      ]
+    },
+    "supplementary_ledger_count": 2,
+    "terminal_links": {
+      "table": "ResData at cutoff",
+      "asset": "all",
+      "extra_links": 0,
+      "additional_unchanged_writes": 0
+    }
+  },
+  "pool_activation_ledger": 64792948,
+  "activation_utc": "2026-10-06T01:35:22Z",
+  "discovery": {
+    "segments": [
+      {
+        "provider": "stellar_index",
+        "asOf": "2026-12-29T08:34:10.247062714Z",
+        "pages": 158,
+        "ledgers": 42108,
+        "activeLedgers": 42108,
+        "events": 78674,
+        "stale": 0,
+        "duplicates": 0,
+        "nonContract": 0,
+        "first_inclusive": 64698893,
+        "end_exclusive": 66248351
+      },
+      {
+        "provider": "stellar_rpc",
+        "first_inclusive": 66248351,
+        "end_exclusive": 66252829,
+        "pages": 4,
+        "limit": 900,
+        "ledgers": 496,
+        "events": 561,
+        "queried": "2026-12-29T14:47:39.434Z"
+      },
+      {
+        "provider": "stellar_rpc",
+        "first_inclusive": 66252829,
+        "end_exclusive": 66259459,
+        "pages": 6,
+        "limit": 900,
+        "ledgers": 1223,
+        "events": 1464,
+        "queried": "2026-12-30T07:28:21.164Z"
+      }
+    ],
+    "ledgers": 43827,
+    "events": 80699,
+    "post_cutoff_ledgers": 0,
+    "first_utc": "2026-09-30T14:57:27Z",
+    "last_event_utc": "2026-12-29T23:59:26Z"
+  },
+  "ledgers_checked": 43827,
+  "scope_ledger_dates": 85,
+  "tx_checked_in_period": 68220,
+  "ledger_proof_sha256": "736f6d39a6665afda8e11afc5097416a71072f2e4be83f04c8b1d67afa9fdd98",
+  "missing_required": 0,
+  "xdr_repay_count": 12168,
+  "allocated_events": 12168,
+  "position_actions": 12130,
+  "full_debt_zeros_in_repay_tx": 168,
+  "full_after_repayment": 168,
+  "prior_debt_reductions": 387,
+  "positions_reducing": 50,
+  "usd_priced": 387,
+  "full_without_repay": 0,
+  "opened_episodes": 195,
+  "open_at_cut": 27,
+  "status_events": 8,
+  "funding_check": {
+    "rows": 37,
+    "ledgers": 98,
+    "unmatched": 0,
+    "capped": 0,
+    "accounts": {
+      "actions": 17,
+      "ledgers": 70,
+      "unmatched": 0,
+      "capped": 0,
+      "levels": 31
+    }
+  },
+  "screened": 37,
+  "market_inputs_missing": 0,
+  "market_gaps_remaining": 0,
+  "reserve_lookup": {
+    "uncertain": 0,
+    "carried": 23,
+    "observed": 37779,
+    "cash_observed": 189,
+    "cash_unknown": 0
+  },
+  "shares": [
+    "6639498097241",
+    "232698592767328",
+    "393018287348"
+  ],
+  "unknown": 0,
+  "continuity": 0,
+  "metaDiff": 0,
+  "reserveChecks": 68635,
+  "projectionChecks": 68521,
+  "diffs": 0,
+  "all_pool_ledgers": true,
+  "depositChecks": 68116,
+  "depositEventDiff": 0,
+  "depositContinuity": 0,
+  "depositReserveDiff": 0,
+  "direct_balance_mismatches": 0,
+  "position_balance_mismatches": 0,
+  "disagreements_prior": 0,
+  "transfer_mismatches": 0,
+  "rpc_disagreements": 0
+}

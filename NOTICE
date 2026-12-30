@@ -1,0 +1,29 @@
+Unborrow: Blend V2.1 Repayment & Exit Analytics
+Stellar Mainnet, 6 October through 29 December 2026 UTC
+
+Original research text, original chart and dashboard work, arrangement
+of aggregate results, SQL and original verification and replay utilities
+are offered under the Apache License, Version 2.0. See LICENSE.
+
+This edition draws on Unborrow's Apache-2.0 source at revision
+85ad55bf9b03f30ab95841b7238f48d0aac426c6 for interface styles and font
+metrics. The presentation adapts the research palette and user-provided
+Unborrow mark. The icon in assets/icon.svg is unchanged. The main
+application, prior research and raw evidence are not redistributed.
+
+Overused Grotesk 0.600 (Light, Regular, Medium) by Bao Nguyen
+(RandomMaerks) and LT Superior Mono 2.001 (Regular) by LyonsType are
+distributed unchanged as WOFF2 assets and embedded in the offline
+dashboard. They remain under the SIL Open Font License, Version 1.1.
+LT Superior Mono is a Reserved Font Name. The copyright notices and
+complete license are in assets/fonts/OFL.txt.
+
+Underlying public records, market data, referenced services, linked
+materials and third-party software retain their respective terms.
+This notice grants no rights to project names, logos or trademarks.
+Stellar is a trademark of the Stellar Development Foundation.
+Unborrow, Stellar, Blend and other names identify their respective
+projects. No endorsement is implied. SOURCES.md documents the inputs.
+
+This is a historical review. The modeled exits do not establish demand,
+executable prices, dealer profitability or Mainnet readiness.

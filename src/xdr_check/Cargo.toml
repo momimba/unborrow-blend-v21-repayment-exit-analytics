@@ -1,0 +1,9 @@
+[package]
+name = "xdr-shape-check"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+stellar-xdr = {version = "=30.0.0", features = ["serde_json", "base64"]}
+serde_json = "=1.0.157"

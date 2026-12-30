@@ -1,0 +1,12 @@
+asset,outcome,observed_transfer,position_actions,transactions,unique_positions,prior_payment_tokens,with_any_flash
+EURC,full,position_address,12,12,11,7493.9923860,0
+EURC,partial,position_address,31,31,8,61815.1223852,0
+USDC,full,position_address,23,23,18,54271.3672770,0
+USDC,full,same_asset_withdrawal_no_inbound,1,1,1,631.1380685,0
+USDC,partial,position_address,102,102,24,158578.6732663,0
+USDC,partial,position_with_inflow,3,3,1,4.8097750,3
+USDC,partial,same_asset_withdrawal_no_inbound,1,1,1,0.4745734,0
+XLM,full,position_address,63,63,11,920123.9616551,0
+XLM,full,position_with_inflow,69,69,2,2091809.0000220,0
+XLM,partial,position_address,34,34,9,473038.1736406,0
+XLM,partial,position_with_inflow,48,48,4,1138707.8203809,13

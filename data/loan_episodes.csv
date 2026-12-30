@@ -1,0 +1,8 @@
+scope,opened,unique_positions,closed_by_prior_payment,zero_other,still_open,had_auction,received_liquidated_debt,repeated_draws,closed_after_partial,median_hours_among_payment_closes,p90_hours_among_payment_closes
+all,195,58,168,0,27,10,4,39,51,0.044,71.792
+borrow,188,53,163,0,25,9,0,38,48,0.033,53.807
+borrow_no_filler,188,53,163,0,25,9,0,38,48,0.033,53.807
+flash_remainder,2,2,0,0,2,0,0,0,0,,
+mixed,1,1,1,0,0,1,0,1,1,0.683,0.683
+liquidation,4,2,4,0,0,0,4,0,2,0.343,71.792
+pair_G_at_open,27,25,11,0,16,4,0,19,5,377.806,958.418

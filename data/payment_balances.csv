@@ -1,0 +1,14 @@
+asset,outcome,mode,position_actions,transactions,unique_positions,account_G,contract_C,prior_payment_tokens,transferred_to_pool,incoming_before_transfer,other_withdraw_emitter,exchange_marker,flash_marker,verified_balance_change,unverified_balance_change,balance_transfer_disagreements
+EURC,full,enough_no_prior_inflow,12,12,11,12,0,7493.9923860,7531.3807096,0.0000000,0,0,0,12,0,0
+EURC,partial,enough_no_prior_inflow,31,31,8,31,0,61815.1223852,61815.1223852,0.0000000,0,0,0,31,0,0
+USDC,full,enough_no_prior_inflow,23,23,18,23,0,54271.3672770,54489.5560428,0.0000000,0,0,0,23,0,0
+USDC,full,withdrawal_offset,1,1,1,1,0,631.1380685,0.0000000,0.0000000,0,0,0,1,0,0
+USDC,partial,enough_no_prior_inflow,102,102,24,102,0,158578.6732663,158740.0281586,0.0000000,0,0,0,102,0,0
+USDC,partial,inflow_initially_short,3,3,1,0,3,4.8097750,4.8097750,5.9490009,0,3,3,3,0,0
+USDC,partial,withdrawal_offset,1,1,1,0,1,0.4745734,0.0000000,0.0000000,0,0,0,1,0,0
+XLM,full,enough_no_prior_inflow,63,63,11,61,2,920123.9616551,921296.8784708,0.0000000,0,0,0,63,0,0
+XLM,full,inflow_initially_enough,28,28,1,28,0,0.0000179,56.4945537,56.4945537,28,0,0,28,0,0
+XLM,full,inflow_initially_short,41,41,1,0,41,2091809.0000041,2096088.9581697,2091898.9790882,41,0,0,41,0,0
+XLM,partial,enough_no_prior_inflow,34,34,9,33,1,473038.1736406,473048.3128758,0.0000000,0,0,0,34,0,0
+XLM,partial,inflow_initially_enough,1,1,1,0,1,9.9999999,9.9999999,9.9999999,1,0,0,1,0,0
+XLM,partial,inflow_initially_short,47,47,3,28,19,1138697.8203810,1138697.8203810,1138666.8550831,28,19,13,47,0,0

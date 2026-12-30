@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 234" fill="none" stroke="url(#ink-dots)" stroke-linecap="round">
+  <title>Unborrow</title>
+  <style>
+    svg { --tip: #397cff; --blue: #2155ca; }
+    @media (prefers-color-scheme: dark) {
+      svg { --tip: #cae2ff; --blue: #83afff; }
+    }
+    .compact { display: none; }
+    @media (max-width: 56px) {
+      .full { display: none; }
+      .compact { display: inline; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ink-dots" x2=".8" y2="1">
+      <stop stop-color="var(--tip)"/>
+      <stop offset=".8" stop-color="var(--blue)"/>
+    </linearGradient>
+  </defs>
+  <!-- Keep the dots distinct at browser tab sizes. -->
+  <path class="compact" transform="scale(13)" stroke-width="1.7" stroke-dasharray="0.01 1.99"
+    d="M2 2h2.1M14 2h2.1
+       M2 4h2.1M14 4h2.1
+       M2 6h2.1M14 6h2.1
+       M2 8h2.1M14 8h2.1
+       M2 10h2.1M14 10h2.1
+       M2 12h2.1M14 12h2.1
+       M2 14h8.1M14 14h2.1
+       M2 16h6.1M12 16h4.1"/>
+  <path class="full" transform="translate(13.5 18)" stroke-width="7.02" stroke-dasharray="0.01 8.99"
+    d="M0 0h45.1M162 0h45.1
+       M0 9h45.1M162 9h45.1
+       M0 18h45.1M162 18h45.1
+       M0 27h45.1M162 27h45.1
+       M0 36h45.1M162 36h45.1
+       M0 45h45.1M162 45h45.1
+       M0 54h45.1M162 54h45.1
+       M0 63h45.1M162 63h45.1
+       M0 72h45.1M162 72h45.1
+       M0 81h45.1M162 81h45.1
+       M0 90h45.1M162 90h45.1
+       M0 99h45.1M162 99h45.1
+       M0 108h45.1M162 108h45.1
+       M0 117h45.1M162 117h45.1
+       M0 126h45.1M162 126h45.1
+       M0 135h45.1M162 135h45.1
+       M0 144h45.1M162 144h45.1
+       M0 153h126.1M162 153h45.1
+       M0 162h126.1M162 162h45.1
+       M0 171h117.1M153 171h54.1
+       M0 180h108.1M144 180h63.1
+       M0 189h99.1M144 189h63.1
+       M9 198h90.1M135 198h63.1"/>
+</svg>

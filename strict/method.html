@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Two XLM / USDC closes totaling 3,707.53 USDC</title>
+<link rel="icon" href="../assets/icon.svg">
+<style>@font-face{font-family:'Overused Grotesk';src:url('../assets/fonts/OverusedGrotesk-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('../assets/fonts/OverusedGrotesk-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('../assets/fonts/OverusedGrotesk-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:block;size-adjust:94%}
+@font-face{font-family:'LT Superior Mono';src:url('../assets/fonts/LTSuperiorMono-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;ascent-override:80%;descent-override:20%}
+/* Adapted for this research edition from Unborrow app/system.css,
+   app/layout.tsx and the two palettes in docs/assets/market-fit.svg. */
+:root{
+ --paper:#111b2b;--panel:#19263a;--line:#465d7a;--ink:#eef5ff;
+ --muted:#b3c5dc;--blue:#91bcff;--ok:#63deb2;color-scheme:dark;
+ --font-text:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --font-mono:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace;
+ --guide:radial-gradient(circle at center,var(--line) 1px,transparent 1.4px);
+ --full:var(--ok);--part:var(--blue);
+ --gutter:clamp(20px,6vw,104px);
+ --frame:min(1120px,100% - var(--gutter)*2);
+ --ease:cubic-bezier(.22,1,.36,1)
+}
+:root[data-theme=light]{
+ --paper:#f5f8fe;--panel:#fff;--line:#b8c9e2;--ink:#10233e;
+ --muted:#445b79;--blue:#2155ca;--ok:#047454;color-scheme:light
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scrollbar-gutter:stable;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:400 18px/1.42 var(--font-text);font-variant-numeric:tabular-nums lining-nums;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,figure,ol{margin:0}
+h1,h2,h3,b,strong,th{font-weight:500}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,3.8vw,48px);letter-spacing:-.036em}
+h2{font-size:clamp(25px,2.4vw,31px)}
+h3{font-size:22px}
+p{color:var(--muted);text-wrap:pretty}
+p strong{color:var(--ink)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:.2em}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button,select,td,dd,time{font-variant-numeric:lining-nums tabular-nums}
+svg{vertical-align:middle;flex-shrink:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:var(--blue);color:var(--paper)}
+code,pre,.micro{font-family:var(--font-mono);font-size:.84em}
+.micro{font-size:14px;letter-spacing:.055em;text-transform:uppercase;color:var(--blue);line-height:1.45}
+.frame{width:var(--frame);margin-inline:auto}
+.row,.spread,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.links{gap:4px 20px;font-size:17px}
+.links a{display:inline-flex;align-items:center;min-height:40px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.brand{font-size:26px;font-weight:500;letter-spacing:-.035em;color:var(--ink);display:flex;align-items:center;gap:6px;margin-left:-4px}
+.brand:hover{text-decoration:none}
+.brand svg{color:var(--blue)}
+.brandnav{display:flex;gap:24px;align-items:center;font-size:17px}
+.brandnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.brandnav a:hover{color:var(--blue)}
+#theme{width:44px;height:44px;display:grid;place-items:center;border-radius:100%;margin-inline:-8px;color:var(--blue)}
+#theme:hover{background:var(--panel)}
+:root[data-theme=dark] .moon,:root[data-theme=light] .sun{display:none}
+.rule{background:var(--guide) left bottom / 7px 3px repeat-x}
+.toprule{background:var(--guide) left top / 7px 3px repeat-x}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)}
+.green{color:var(--ok)}
+.skip{position:absolute;top:10px;left:8px;z-index:5;padding:10px;background:var(--panel)}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
+[hidden]{display:none!important}
+footer{padding-block:22px 40px;color:var(--muted);font-size:16px}
+footer .links{font-size:16px}
+@media(max-width:700px){
+ .mast{min-height:60px}.brand{font-size:23px;gap:4px}.brand svg{width:26px}
+ .brandnav{gap:14px;font-size:16px}.micro{font-size:12px}.brandnav .long{display:none}
+ .links a{min-height:44px}.links{column-gap:16px}
+}
+@media(max-width:460px){
+ :root{--gutter:18px}.brandnav .optional{display:none}
+ .brandnav{gap:10px}.brandnav a{font-size:15px}
+}
+@media(max-width:355px){:root{--gutter:14px}}
+.frame{width:min(980px,100% - var(--gutter)*2)}
+article{padding:42px 0 62px;overflow-wrap:anywhere;line-height:1.55}
+article>p,article>ul,article>ol,article>pre,article>h1,article>h2,article>h3,article>details{max-width:800px;margin-inline:auto}
+article>h1{margin-bottom:20px}
+article>p{margin-top:14px;color:var(--ink);font-size:19px}
+article>h2{font-size:31px;padding-top:33px;margin-block:36px 15px;background:var(--guide) left top/7px 3px repeat-x}
+article>h3{margin-block:28px 12px;color:var(--blue)}
+article>ol,article>ul{margin-top:18px;padding-left:23px}
+li{margin-block:10px}
+li::marker{color:var(--blue)}
+strong{font-weight:500;color:var(--ink)}
+code{color:var(--blue);font-size:.84em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+details{margin-top:22px;border-radius:12px;border:1px solid var(--line);padding:4px 16px}
+summary{cursor:pointer;line-height:44px;color:var(--blue);font-weight:500}
+details nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding:0 0 12px}
+details a{display:flex;align-items:center;font-size:17px;min-height:40px}
+.scroll{overflow:auto;margin-block:24px;padding:10px 20px 14px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:17px;line-height:1.32}
+tr:not(:last-child),thead{background:var(--guide) left bottom/7px 3px repeat-x}
+th,td{text-align:left;vertical-align:top;padding:13px 10px}
+th{color:var(--blue);font-weight:500;vertical-align:bottom;overflow-wrap:normal}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.number{text-align:right}td.number{white-space:nowrap}
+.words td:first-child{width:27%}
+figure{max-width:920px;margin:32px auto}
+figure a{display:block}
+figure span{display:block}
+figure .compact{display:none}
+figure svg.research{display:block;width:100%;height:auto}
+@media(max-width:800px){
+ article{padding:23px 0 40px;line-height:1.45;font-size:17px}
+ article>p{font-size:17px}
+ article>h2{font-size:25px;padding-top:22px;margin-top:22px}
+ article>h3{font-size:21px}
+ .scroll{padding:4px 14px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{padding:12px 0}
+ td{display:flex;align-items:baseline;gap:14px;justify-content:space-between;font-size:16px;padding:5px 0}
+ td::before{content:attr(data-label);color:var(--muted);font-size:15px;text-align:left;white-space:normal;flex:1}
+ td:first-child{font-size:17px;display:block;font-weight:500;color:var(--blue);text-align:left}
+ td:first-child::before,.words td::before{display:none}
+ .words td{display:block}.words td:first-child{width:100%}
+ details nav{display:block}details a{min-height:44px}
+}
+@media(max-width:700px){figure .wide{display:none}figure .compact{display:block}figure{max-width:465px;margin-block:25px}}
+</style>
+</head>
+<body>
+<header class="frame"><div class="mast rule"><a href="../index.html" class="brand"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></svg>Unborrow</a>
+<div class="brandnav"><a href="../index.html">Dashboard</a><button id="theme" type="button" aria-label="Switch to light theme">
+    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+   </button></div></div></header>
+<main class="frame"><article>
+<h1 id="s1">Two XLM / USDC closes totaling 3,707.53 USDC</h1>
+<p><a href="../report.html">Report</a> / <a href="metrics.json">Exact amounts</a> / <a href="scenarios.csv">Scenarios</a> / <a href="dealer.csv">Dealer spreads</a></p>
+<p><strong>Neither close establishes a price advantage for Unborrow.</strong> With equal exchange access and zero dealer profit, the modeled staged exit left 0.0338 XLM more across both positions. The more relevant question is what it would cost to lock in the collateral spend in advance.</p>
+<details><summary>Contents</summary><nav><a href="#s7">Observed funding and withdrawal</a><a href="#s13">A common endpoint</a><a href="#s47">Historical liquidity</a><a href="#s57">Dealer break-even</a><a href="#s74">Pool status and Guard scope</a><a href="#s81">Verification</a></nav></details>
+<h2 id="s7">Observed funding and withdrawal</h2>
+<p>Both accounts held zero USDC at 60 and 5 minutes before repayment. Selling free XLM and the permitted collateral withdrawal in one step at the oracle price would have fallen short. During the last five minutes, ordinary Stellar Classic payments brought in <strong>3,746.4290673 USDC</strong>. The accounts repaid <strong>3,707.5321698 USDC</strong> and retained <strong>38.8968975 USDC</strong>. Both had enough at payment time. The combined debt five minutes earlier was 3,707.4634911 USDC, matching the <a href="../data/historical_screen.csv">original screen</a>. Debt shares fell to zero in every reserve.</p>
+<p>Within five minutes after repayment, borrowers withdrew <strong>52,230.7463891 XLM</strong>. Net <a href="https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/events">network fees</a> after refunds were 0.0190946 XLM for repayment and 0.0046013 XLM for withdrawals. Other fee payers paid 0.0000500 XLM on incoming transfers. Borrowers received 52,230.7226932 XLM after their own fees and used 3,707.5321698 USDC of outside funding. Its ultimate source, purchase price, off-chain fees, duration and realized slippage are unknown.</p>
+<h2 id="s13">A common endpoint</h2>
+<p>Each calculation starts with one position and its own market just before repayment. It ends with zero debt, no collateral left in Blend, all remaining XLM free and spent outside USDC restored. We measure the increase in free XLM from collateral after fees. The initial wallet and unspent USDC surplus sit outside the comparison. The two positions never share one liquidity snapshot.</p>
+<p>Collateral at payment-time pool indices was 52,230.7463700 XLM. The actual later withdrawals returned another 0.0000191 XLM. The model fixes prices and indices within each case and consumes available depth only once. Before repayment the accounts could withdraw 8,890.8259051 XLM in total. Neither could raise enough USDC in one step this way.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Route</th><th scope="col" class="number">Collateral cost (XLM)</th><th scope="col" class="number">Borrower network fees (XLM)</th><th scope="col" class="number">Free balance (XLM)</th></tr></thead><tbody><tr><td data-label="Route" class="text">Repurchase the USDC spent after withdrawing XLM</td><td data-label="Collateral cost (XLM)" class="number">30,817.1315</td><td data-label="Borrower network fees (XLM)" class="number">0.02391</td><td data-label="Free balance (XLM)" class="number">21,413.5909</td></tr><tr><td data-label="Route" class="text">Release and sell XLM in stages</td><td data-label="Collateral cost (XLM)" class="number">30,817.1315</td><td data-label="Borrower network fees (XLM)" class="number">0.07000</td><td data-label="Free balance (XLM)" class="number">21,413.5448</td></tr><tr><td data-label="Route" class="text">Flash borrow XLM and swap directly on Soroban</td><td data-label="Collateral cost (XLM)" class="number">30,901.1293</td><td data-label="Borrower network fees (XLM)" class="number">Unknown</td><td data-label="Free balance (XLM)" class="number">≤ 21,329.6171</td></tr><tr><td data-label="Route" class="text">Unborrow with zero extra dealer cost</td><td data-label="Collateral cost (XLM)" class="number">30,817.1317</td><td data-label="Borrower network fees (XLM)" class="number">0.10362</td><td data-label="Free balance (XLM)" class="number">21,413.5110</td></tr><tr><td data-label="Route" class="text">Unborrow with extra dealer cost of 10 bp of debt</td><td data-label="Collateral cost (XLM)" class="number">30,847.9775</td><td data-label="Borrower network fees (XLM)" class="number">0.10362</td><td data-label="Free balance (XLM)" class="number">21,382.6653</td></tr></tbody></table></div>
+<h3 id="s27">Prefunding</h3>
+<p>USDC receipts and collateral withdrawals were observed. Buying back the spent USDC at historical market prices is a modeling step for comparability. The cost of the temporary capital is set to zero. No extra transfer of the remainder is assumed.</p>
+<h3 id="s31">Staging</h3>
+<p>Sell withdrawable XLM for the most USDC that can repay a whole number of debt-share units. After each repayment, recalculate shares, withdrawal capacity, minimum collateral, XLM availability and <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/submit.rs#L164-L196">position health</a>. Starting with zero USDC, both positions required three sales each. Every step has a separate withdrawal, sale and repayment, followed by a final withdrawal of the remainder. Using only 80% of permitted withdrawal capacity raised total sales from six to seven.</p>
+<h3 id="s35">Flash route</h3>
+<p>Under <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/submit.rs#L70-L150">Blend rules</a>, status and utilization allowed an XLM flash loan of this size. The model sells the temporary XLM for USDC, repays the old debt and offsets the XLM return against withdrawal. The pool charges no separate premium. Rounding adds 0.0000002 XLM.</p>
+<p>A direct constant-product Soroban pool takes a 10 bp input fee (30.9011 XLM). Size impact adds 61.1678 XLM, or 19.85 bp against the pre-trade price. Even before network fees, the balance is 83.93 XLM below staging. Execution would need a compatible contract, permission to debit USDC and an available route. <a href="https://docs.untangled.finance/docs/Loop/How-it-works/">Untangled Loop</a> describes a similar mechanism. Support for these two ordinary account positions at the time is unverified. Other Soroban routes have unknown historical prices and depth. Refinancing into a new loan would leave debt outstanding.</p>
+<h3 id="s41">Fee assumptions</h3>
+<p>For each position we use its net repayment fee, average withdrawal fee and median fee on single-operation Classic Strict Receive swaps before the snapshot (625 observations in total). Unborrow repays the debt and pays XLM to the dealer atomically. The borrower then withdraws the remainder separately.</p>
+<p>The Guard fee proxy is the median of 15 controlled V2.1 closes in <code>docs/evidence/rfq-v21.json</code>, 0.0502973 XLM per position, plus the residual withdrawal. This is a Testnet reference. Mainnet Guard cost is unknown. Using the highest fee in the series, 0.2957751 XLM, widens the gap behind staging to 0.5248 XLM. Unborrow protocol fees and dealer profit are set to zero.</p>
+<h2 id="s47">Historical liquidity</h2>
+<p>We used <a href="https://stellar.org/blog/developers/rpc-now-with-infinite-scroll">archived Stellar records</a> from two short windows and confirmed prior reserves from the first subsequent change. The market state is taken at the beginning of each repayment ledger. No present-day quotes enter the comparison.</p>
+<p>For the <a href="https://developers.stellar.org/docs/build/guides/transactions/path-payments">direct Classic route</a>, we recovered the pool reserves and <strong>part of the order book</strong>. Prior state confirms 75 XLM bids existed before the relevant ledger. We used the old values at the first change in the following five minutes, excluding later arrivals. Twelve bids across the two cases were enough. Restricting the evidence window to one minute produced the same result. Unchanged offers may be invisible.</p>
+<p>Following <a href="https://github.com/stellar/stellar-protocol/blob/master/core/cap-0038.md">CAP-0038</a>, each step compared the book with the native pool including its 30 bp fee. Book and pool depth were kept separate. The book won every base-case step and had no separate exchange fee. Unlimited size at the best visible prices would cost 30,802.6809 XLM. Accounting for depth cost 30,817.1315 XLM. <strong>Modeled slippage was 14.4506 XLM, or 4.69 bp.</strong> The native pool alone would require 30,963.2813 XLM.</p>
+<p>For the direct Soroban pool we checked 138 swaps under the constant-product formula with an input fee. All amounts matched an exact-in or exact-out calculation. Concentrated liquidity, other pairs, centralized exchanges and historical dealer quotes could not be fully recovered. Actual execution at the modeled prices remains unproven.</p>
+<h2 id="s57">Dealer break-even</h2>
+<p>For each debt <code>D</code>, the dealer&#x27;s minimum payout in XLM is <code>Q(D + K) + g</code>. The conversion function <code>Q</code> uses depth. <code>K</code> covers capital, transfers, risk and rebalancing in USDC. <code>g</code> is the swap network fee in XLM. Any unused repayment allowance returns to the dealer. Actual risk charges and required profit are unknown.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="number">Cost K (bp of debt)</th><th scope="col" class="number">Minimum payout (XLM)</th><th scope="col" class="number">Premium over depth-adjusted cost (bp)</th><th scope="col" class="number">Borrower balance vs staging (XLM)</th></tr></thead><tbody><tr><td data-label="Cost K (bp of debt)" class="number">0</td><td data-label="Minimum payout (XLM)" class="number">30,817.1317</td><td data-label="Premium over depth-adjusted cost (bp)" class="number">0.00007</td><td data-label="Borrower balance vs staging (XLM)" class="number">−0.0338</td></tr><tr><td data-label="Cost K (bp of debt)" class="number">1</td><td data-label="Minimum payout (XLM)" class="number">30,820.2163</td><td data-label="Premium over depth-adjusted cost (bp)" class="number">1.001</td><td data-label="Borrower balance vs staging (XLM)" class="number">−3.1184</td></tr><tr><td data-label="Cost K (bp of debt)" class="number">10</td><td data-label="Minimum payout (XLM)" class="number">30,847.9775</td><td data-label="Premium over depth-adjusted cost (bp)" class="number">10.009</td><td data-label="Borrower balance vs staging (XLM)" class="number">−30.8795</td></tr><tr><td data-label="Cost K (bp of debt)" class="number">25</td><td data-label="Minimum payout (XLM)" class="number">30,894.2460</td><td data-label="Premium over depth-adjusted cost (bp)" class="number">25.023</td><td data-label="Borrower balance vs staging (XLM)" class="number">−77.1481</td></tr></tbody></table></div>
+<p>At zero <code>K</code> the payout includes 0.0002100 XLM of dealer network costs. We calculated the thresholds independently and then summed them. The floor is <strong>+4.69 bp</strong> against the best visible price and <strong>−20.16 bp</strong> against the prior oracle (30,879.3845 XLM). An oracle difference alone says nothing about profit.</p>
+<p>The aggregate payout ceiling for parity with staging is 30,817.0979 XLM. A break-even dealer could match or improve on staging in one case out of two, and could match both alternatives in neither. With <code>K = 10 bp</code> and an assumed 11 bp dealer hedge-price advantage, both comparisons pass on both positions. That advantage is hypothetical.</p>
+<p><strong>Timing matters.</strong> If the borrower&#x27;s rate worsens by 25 bp after the first sale, a locked zero-cost dealer payout leaves 54.92 XLM more than staging. A 25 bp improvement leaves 54.71 XLM less. In a separate calculation five minutes earlier, holding prices fixed within that snapshot, staging led by 9.97 XLM. The earlier run recomputes debt, collateral and the historical market while keeping network fee estimates fixed. One of six sales uses the native pool. The dealer sells XLM in one block here. Splitting that sale might also affect the ranking. None of these sensitivities measures realized savings.</p>
+<h2 id="s74">Pool status and Guard scope</h2>
+<ul><li>Both closes occurred under <a href="https://docs.blend.capital/pool-creators/tutorial-setting-up-a-pool">Admin Active (0)</a>, which permitted borrowing. On Ice restrictions did not apply.</li><li>One episode had a completed liquidation before closing. No auction was active at the tested snapshots. Previously transferred collateral is outside the exit cost. Excluding that episode leaves a single close. These observations cannot establish liquidation prevention.</li><li>In the reviewed Unborrow revision <code>2d80c66</code>, the V2.1 interface targets Testnet and requires status 1, zero USDC, an eligible position, signatures and fee coverage. Prefunding also breaks the zero-USDC condition. The deployed Guard checks authority, market binding, expiry, expected shares, the cap, exact payout and clearance of the specified debt reserve. It does not independently validate pool status at execution or check all other reserves. This study checks all reserves. The separate research Guard Active accepts 0 and 1. No evidence shows that such a Mainnet service was available for these closes.</li><li>Relevant files are <code>lib/exit/market.ts</code>, <code>lib/exit/position.ts</code> and <code>contracts/close_quote_guard/src/lib.rs</code>. The Testnet USDC index is 3. The historical Mainnet index is 1. The Testnet instance cannot be reused unchanged.</li></ul>
+<h2 id="s81">Verification</h2>
+<p>Run <code>python3 -B src/strict_checks.py</code> from the package root for offline aggregate checks. With the <a href="../README.md">replay prerequisites</a>, <code>node strict/replay.cjs --network</code> performs a targeted public read. It uses the original aggregates, a bounded scan of pool index pages, archive share checks and the five-minute debt control. A stale index or pages beyond the search bound stop the replay. It skips a new full-period collection. The hour lookback and earlier liquidation marker come from the original aggregates. Only grouped outcomes are included.</p>
+</article></main>
+<footer class="frame toprule spread"><div class="links"><a href="../report.html">Report</a><a href="../methodology.html">Methods</a><a href="../data.html">Data</a><a href="../sources.html">Sources</a></div><a href="METHOD.md">Markdown</a></footer>
+<script>
+document.getElementById('theme').onclick=function(){
+ const root=document.documentElement;
+ const dark=root.dataset.theme==='dark';
+ root.dataset.theme=dark?'light':'dark';
+ this.setAttribute('aria-label',dark?'Switch to dark theme':'Switch to light theme');
+};
+</script>
+</body></html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Repayment methodology</title>
+<link rel="icon" href="assets/icon.svg">
+<style>@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:block;size-adjust:94%}
+@font-face{font-family:'LT Superior Mono';src:url('assets/fonts/LTSuperiorMono-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;ascent-override:80%;descent-override:20%}
+/* Adapted for this research edition from Unborrow app/system.css,
+   app/layout.tsx and the two palettes in docs/assets/market-fit.svg. */
+:root{
+ --paper:#111b2b;--panel:#19263a;--line:#465d7a;--ink:#eef5ff;
+ --muted:#b3c5dc;--blue:#91bcff;--ok:#63deb2;color-scheme:dark;
+ --font-text:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --font-mono:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace;
+ --guide:radial-gradient(circle at center,var(--line) 1px,transparent 1.4px);
+ --full:var(--ok);--part:var(--blue);
+ --gutter:clamp(20px,6vw,104px);
+ --frame:min(1120px,100% - var(--gutter)*2);
+ --ease:cubic-bezier(.22,1,.36,1)
+}
+:root[data-theme=light]{
+ --paper:#f5f8fe;--panel:#fff;--line:#b8c9e2;--ink:#10233e;
+ --muted:#445b79;--blue:#2155ca;--ok:#047454;color-scheme:light
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scrollbar-gutter:stable;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:400 18px/1.42 var(--font-text);font-variant-numeric:tabular-nums lining-nums;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,figure,ol{margin:0}
+h1,h2,h3,b,strong,th{font-weight:500}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,3.8vw,48px);letter-spacing:-.036em}
+h2{font-size:clamp(25px,2.4vw,31px)}
+h3{font-size:22px}
+p{color:var(--muted);text-wrap:pretty}
+p strong{color:var(--ink)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:.2em}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button,select,td,dd,time{font-variant-numeric:lining-nums tabular-nums}
+svg{vertical-align:middle;flex-shrink:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:var(--blue);color:var(--paper)}
+code,pre,.micro{font-family:var(--font-mono);font-size:.84em}
+.micro{font-size:14px;letter-spacing:.055em;text-transform:uppercase;color:var(--blue);line-height:1.45}
+.frame{width:var(--frame);margin-inline:auto}
+.row,.spread,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.links{gap:4px 20px;font-size:17px}
+.links a{display:inline-flex;align-items:center;min-height:40px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.brand{font-size:26px;font-weight:500;letter-spacing:-.035em;color:var(--ink);display:flex;align-items:center;gap:6px;margin-left:-4px}
+.brand:hover{text-decoration:none}
+.brand svg{color:var(--blue)}
+.brandnav{display:flex;gap:24px;align-items:center;font-size:17px}
+.brandnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.brandnav a:hover{color:var(--blue)}
+#theme{width:44px;height:44px;display:grid;place-items:center;border-radius:100%;margin-inline:-8px;color:var(--blue)}
+#theme:hover{background:var(--panel)}
+:root[data-theme=dark] .moon,:root[data-theme=light] .sun{display:none}
+.rule{background:var(--guide) left bottom / 7px 3px repeat-x}
+.toprule{background:var(--guide) left top / 7px 3px repeat-x}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)}
+.green{color:var(--ok)}
+.skip{position:absolute;top:10px;left:8px;z-index:5;padding:10px;background:var(--panel)}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
+[hidden]{display:none!important}
+footer{padding-block:22px 40px;color:var(--muted);font-size:16px}
+footer .links{font-size:16px}
+@media(max-width:700px){
+ .mast{min-height:60px}.brand{font-size:23px;gap:4px}.brand svg{width:26px}
+ .brandnav{gap:14px;font-size:16px}.micro{font-size:12px}.brandnav .long{display:none}
+ .links a{min-height:44px}.links{column-gap:16px}
+}
+@media(max-width:460px){
+ :root{--gutter:18px}.brandnav .optional{display:none}
+ .brandnav{gap:10px}.brandnav a{font-size:15px}
+}
+@media(max-width:355px){:root{--gutter:14px}}
+.frame{width:min(980px,100% - var(--gutter)*2)}
+article{padding:42px 0 62px;overflow-wrap:anywhere;line-height:1.55}
+article>p,article>ul,article>ol,article>pre,article>h1,article>h2,article>h3,article>details{max-width:800px;margin-inline:auto}
+article>h1{margin-bottom:20px}
+article>p{margin-top:14px;color:var(--ink);font-size:19px}
+article>h2{font-size:31px;padding-top:33px;margin-block:36px 15px;background:var(--guide) left top/7px 3px repeat-x}
+article>h3{margin-block:28px 12px;color:var(--blue)}
+article>ol,article>ul{margin-top:18px;padding-left:23px}
+li{margin-block:10px}
+li::marker{color:var(--blue)}
+strong{font-weight:500;color:var(--ink)}
+code{color:var(--blue);font-size:.84em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+details{margin-top:22px;border-radius:12px;border:1px solid var(--line);padding:4px 16px}
+summary{cursor:pointer;line-height:44px;color:var(--blue);font-weight:500}
+details nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding:0 0 12px}
+details a{display:flex;align-items:center;font-size:17px;min-height:40px}
+.scroll{overflow:auto;margin-block:24px;padding:10px 20px 14px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:17px;line-height:1.32}
+tr:not(:last-child),thead{background:var(--guide) left bottom/7px 3px repeat-x}
+th,td{text-align:left;vertical-align:top;padding:13px 10px}
+th{color:var(--blue);font-weight:500;vertical-align:bottom;overflow-wrap:normal}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.number{text-align:right}td.number{white-space:nowrap}
+.words td:first-child{width:27%}
+figure{max-width:920px;margin:32px auto}
+figure a{display:block}
+figure span{display:block}
+figure .compact{display:none}
+figure svg.research{display:block;width:100%;height:auto}
+@media(max-width:800px){
+ article{padding:23px 0 40px;line-height:1.45;font-size:17px}
+ article>p{font-size:17px}
+ article>h2{font-size:25px;padding-top:22px;margin-top:22px}
+ article>h3{font-size:21px}
+ .scroll{padding:4px 14px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{padding:12px 0}
+ td{display:flex;align-items:baseline;gap:14px;justify-content:space-between;font-size:16px;padding:5px 0}
+ td::before{content:attr(data-label);color:var(--muted);font-size:15px;text-align:left;white-space:normal;flex:1}
+ td:first-child{font-size:17px;display:block;font-weight:500;color:var(--blue);text-align:left}
+ td:first-child::before,.words td::before{display:none}
+ .words td{display:block}.words td:first-child{width:100%}
+ details nav{display:block}details a{min-height:44px}
+}
+@media(max-width:700px){figure .wide{display:none}figure .compact{display:block}figure{max-width:465px;margin-block:25px}}
+</style>
+</head>
+<body>
+<header class="frame"><div class="mast rule"><a href="index.html" class="brand"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></svg>Unborrow</a>
+<div class="brandnav"><a href="index.html">Dashboard</a><button id="theme" type="button" aria-label="Switch to light theme">
+    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+   </button></div></div></header>
+<main class="frame"><article>
+<h1 id="s1">Repayment methodology</h1>
+<p><a href="report.html">Report</a> / <a href="sources.html">Sources and versions</a> / <a href="data.html">CSV definitions</a> / <a href="README.md">Reproduction</a></p>
+<details><summary>Contents</summary><nav><a href="#s5">1. Scope and units</a><a href="#s23">2. Collection and completeness</a><a href="#s37">3. Debt and funding</a><a href="#s73">4. Amounts, prices and sizes</a><a href="#s83">5. Withdrawal definitions</a><a href="#s93">6. Testing the Unborrow scenario</a><a href="#s155">7. Independent market checks</a><a href="#s169">8. Comparability and limitations</a></nav></details>
+<h2 id="s5">1. Scope and units</h2>
+<p><strong>Stellar Mainnet.</strong> The study covers Blend Fixed V2.1, contract <code>CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO</code>. No other pool contributes volume. External contracts supply context only in transactions already selected.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="number">Reserve index</th><th scope="col" class="text">Asset</th><th scope="col" class="text">Mainnet contract</th></tr></thead><tbody><tr><td data-label="Reserve index" class="number">0</td><td data-label="Asset" class="text">XLM</td><td data-label="Mainnet contract" class="text"><code>CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA</code></td></tr><tr><td data-label="Reserve index" class="number">1</td><td data-label="Asset" class="text">USDC</td><td data-label="Mainnet contract" class="text"><code>CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</code></td></tr><tr><td data-label="Reserve index" class="number">2</td><td data-label="Asset" class="text">EURC</td><td data-label="Mainnet contract" class="text"><code>CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV</code></td></tr></tbody></table></div>
+<p><code>set_reserve</code> and <code>ResConfig</code> establish the indices and seven decimal places for each reserve. The <a href="checks/reserves.json">configuration</a> is Mainnet-specific. Testnet contracts and reserve mappings are excluded.</p>
+<ul><li><strong>Start.</strong> The first successful <code>set_status</code> enabling lending occurred at <a href="https://horizon.stellar.org/ledgers/64792948">ledger 64792948</a>, 6 October 2026 at 01:35:22 UTC. We checked the event, pre/post <code>Config.status</code> and first <code>borrow</code>. History from the first pool event on 30 September showed no prior draws, repayments, flash loans or auction fills.</li><li><strong>End.</strong> The exclusive boundary is <code>2026-12-30T00:00:00Z</code>, including every 29 December UTC ledger. In <a href="checks/coverage.json">coverage</a>, <code>cut.complete</code> distinguishes a full cut from a provisional one. At completion we retain timestamps and the hash link of adjacent ledgers straddling midnight. The last pool event alone would miss idle hours.</li><li><strong>Execution order.</strong> Use <code>(ledgerSequence, index in txProcessing)</code>. Neither timestamps nor a lexical hash sort resolve intraledger order. SQL uses <code>transaction_id</code> in Stellar TOID order. A new draw in a later transaction of the same ledger starts a new episode if the previous transaction ended at zero.</li><li><strong>Position.</strong> A pool and a <code>Positions</code> key, either an ordinary account (G) or a contract (C). Several keys may belong to one person. One contract may represent many. An <strong>action</strong> is a transaction and a position. A <strong>reserve leg</strong> adds the asset. An <strong>event</strong> is a single log entry. Unique positions are deduplicated within each group. They cannot be added across assets, months or outcomes.</li><li><strong>Debt episode.</strong> An episode begins when outstanding debt changes from zero to positive across a transaction and ends when every liability reaches zero. Internal calls do not split the episode. A transaction starting and ending at zero creates no episode. Closed duration is the difference in ledger close times in seconds. Zero seconds means different transactions in one ledger.</li></ul>
+<h2 id="s23">2. Collection and completeness</h2>
+<ol start="1"><li>We first inspected Dune&#x27;s <a href="https://docs.dune.com/data-catalog/stellar/history_contract_events">Stellar event schema</a> and <a href="https://docs.dune.com/data-catalog/stellar/contract_data">contract data</a>. A complete event history permits a share replay. The documented state table alone cannot supply two transaction-bound <code>Positions</code> entries for every action. Verification requires execution metadata.</li><li><a href="https://docs.stellarindex.io/stellar-index.v1.yaml">Stellar Index</a> locates contract events by page. Use <code>GET /v1/contracts/{pool}?limit=500</code> with opaque <code>next_cursor</code> and unique key <code>(ledger, tx_hash, op_index, event_index)</code>. The private per-ledger index retains only time, counts by event type and a checksum of the sorted multiset of <code>tx_hash:topic_0</code>. Incremental ranges are disjoint. Check stale flags, duplicates and the number of active ledgers. The checksum tests presence and types. XDR provides values and addresses. This release&#x27;s index segment ends at ledger 66248350. A later refresh returned a page marked <code>stale</code>, which was discarded.</li><li>The <a href="https://stellar.org/blog/developers/rpc-now-with-infinite-scroll">AWS Open Data archive for Stellar</a> serves <code>LedgerCloseMetaBatch</code>. We decoded each indexed pool ledger through the cutoff, including ordinary <code>supply</code>, <code>withdraw</code> and <code>claim</code>. This also lets us check the absence of non-collateral deposits. All successful transactions with pool events are included, including fee bumps. Extra ledgers establish the cutoff, activation, prices and balances without adding payments. Check <a href="data/event_catalog.csv">event types</a> and <a href="data/coverage_daily.csv">daily coverage</a>.</li><li>For each selected ledger we verify sequence, time, SHA-256 of the header, <code>TransactionResultSet</code> hash and adjacent header links where available. For each pool operation we verify the hash of <code>InvokeHostFunctionSuccessPreImage</code> built from events and the return value. Compare index checksums and type counts. <code>ledger_proof_sha256</code> binds the ordered verified headers and checksums. These internal consistency checks cannot establish archive completeness or independently validate consensus.</li><li><a href="https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents">RPC getEvents</a> supplies a third comparison with the index and archive over ledgers 66128275–66248350. From 66248351, RPC discovers new ledgers and is checked directly against the archive. From 66248427 the Reflector schedule also continues by RPC. Both segments start immediately after their prior range. End bounds are exclusive. When a page fills, the next request repeats the last ledger and we discard its incomplete portion from the prior page. Compare timestamps and event multisets again against decoded XDR. Each event enters repayments once. See <a href="data/rpc_coverage.csv">RPC ranges</a>. After retention expires a fresh replay can use complete Stellar Index history. The ledger and event checksum must still match.</li><li>For every position, compare <code>liabilities</code>, <code>collateral</code> and <code>supply</code> transitions. Check aggregate shares against <code>ResData.d_supply</code> and <code>ResData.b_supply</code> on both sides. <a href="data/debt_share_supply.csv">dToken changes</a> and <a href="data/debt_share_changes.csv">action totals</a> provide separate controls. For an independent cutoff, find the <a href="src/terminal.cjs">first later write per reserve</a>. Live <code>getLedgerEntries</code> cannot return past state on demand. Starting with an RPC entry beyond midnight, follow <code>lastModifiedLedgerSeq</code> back through XDR to the first write after midnight. For that ledger&#x27;s first write, the previous change was at or before 66259458. Its pre-state is the desired balance. See <a href="data/end_state.csv">ending totals</a>. Reproduction needs only the recorded ledger numbers and the public archive. Events on 30 December are excluded from the period.</li><li>Project the log for SQL in memory using temporary identifiers. A second decoder, <code>stellar-xdr</code>, checks the ScVal types used. Compute transaction TOID with integer arithmetic under <a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md">SEP-35</a> as ledger sequence × 2³² plus the one-based transaction ordinal × 2¹², counting failed attempts for numbering. Run <a href="tests/sql_edges.py">synthetic SQL cases</a> in a separate in-memory database. SQLGlot translates Trino SQL for local execution in DuckDB. For each <code>repay</code> action compare 18 share values (before and after for three maps and three reserves), debt outcome, payment class and event count. Also check volumes, weekly figures, prior windows, auctions, midnight samples and follow-up. The <a href="checks/sql.json">SQL record</a> cannot establish live ETL freshness, live Dune syntax or private-mode availability.</li><li>Multiple identical <code>withdraw</code> events can occur in one transaction. Each execution counts. The <a href="sql/00_dune_audit.sql">Dune audit</a> compares row counts and distinct payloads within transactions against the <a href="data/event_profile.csv">XDR profile</a>. A mismatch requires investigation before interpretation. Equality is determined locally from full XDR. No individual records are exported.</li><li>For each repeated indexed write to <code>Positions</code> or <code>ResData</code> compare the entire prior value and its last-modified ledger. If <code>lastModifiedLedgerSeq</code> points to an intermediate ledger, read it and trace back to the prior indexed write. In between, only rewrites with byte-identical ScVal values before and after and no pool event are allowed. A value change or broken chain aborts the run. The same check links final reserves to the independent snapshot when available. See <a href="data/state_links.csv">state links</a> and <a href="src/state_links.cjs">implementation</a>.</li></ol>
+<p>The recent RPC window covers only part of the study. A last-modified pointer identifies a ledger, not the individual events in it. An action could leave tracked fields unchanged. An entirely missed sequence could leave no later pointer. Coverage is specific to the available history of this contract.</p>
+<h2 id="s37">3. Debt and funding</h2>
+<h3 id="s39">Before and after execution</h3>
+<p>Select <code>ContractData</code> of the target pool keyed by <code>[Positions, address]</code> from <code>txApplyProcessing.v4.operations[0].changes</code>. Read the prior value from <code>ledgerEntryState</code> and the new one from <code>ledgerEntryUpdated</code>. A created entry starts at zero. A restored entry existed before the action and keeps its prior value. A removed entry ends at zero. Empty maps and missing indices in complete maps mean zero shares. A missing expected entry is unknown.</p>
+<p>For reserve <code>i</code> take nonnegative transaction-boundary shares <code>aᵢ</code> and <code>bᵢ</code> and check the integer identity.</p>
+<pre><code>bᵢ = aᵢ + mint_borrowᵢ + mint_flashᵢ + takenᵢ − burn_repayᵢ − givenᵢ
+retiredᵢ = max(0, aᵢ − bᵢ − givenᵢ)</code></pre>
+<ul><li>Mint and burn quantities come from the second <code>data</code> element of the corresponding reserve events. <code>taken</code> and <code>given</code> are shares acquired and transferred through auctions.</li><li>Positive starting debt and zero debt across <strong>all</strong> ending reserves give a <code>full</code> outcome. A decline in at least one reserve, no increases elsewhere and positive ending debt give <code>partial</code>. Simultaneous increases and decreases across reserves give <code>rotation</code>. Other outcomes are <code>zero_zero</code>, <code>opened</code>, <code>increased</code> and <code>unchanged</code>.</li><li>Count only reconciled <code>full</code> and <code>partial</code> actions with a confirmed burn against prior debt and <code>retiredᵢ &gt; 0</code>. A liability transfer by itself does not repay debt. Transfers mixed with payment are separated as <code>mixed_transfer</code>. An unknown reserve, negative shares, a missing entry or a broken identity triggers review. Explicit <code>unclassified</code> counts and stop conditions prevent silent inclusion.</li><li>For actions containing <code>repay</code>, the classification order is unverified state, net reduction of prior debt, liquidation transfer, flash return without reduction, then another outcome. Funding, auction roles and debt outcome are retained separately. Several events for one asset give one amount and reserve leg. Several legs still give one position outcome.</li></ul>
+<h3 id="s55">Flash markers and inflows</h3>
+<p>Identify <code>flash_loan</code> in Fixed V2.1 by contract, transaction, position key and reserve. Flag a different asset on the same position, another position in this pool, and an external contract whose first topic symbol is <code>flash_loan</code> or <code>flashloan</code> separately. For an exclusive split, prioritize the same position, then another pool position, then the external contract. The <a href="data/asset_funding.csv">reserve breakdown</a> also has a separate external marker.</p>
+<p>A flash return in one reserve and repayment of previous debt in another belong to one action. A full close with flash funding would keep both labels. With no starting debt there can be no close. <a href="data/flash_issuance.csv">Flash issuance</a> includes cases without <code>repay</code>, including conversion into ongoing debt.</p>
+<p>Check <code>transfer</code> events from the relevant Stellar Asset Contracts (SAC). Identify payments from the position itself, a visible receipt by the position in the same transaction, other or multiple senders and withdrawals of the same asset without a separate inbound payment. For each transaction and reserve reconcile net pool flow, Blend actions and the SAC <code>Balance(pool)</code> delta. The <a href="data/transfer_check.csv">transfer check</a> reports separate mismatch counts for <code>repay</code> transactions.</p>
+<p>For reserves with prior-debt reductions, check actual transfer order. Count same-token inflows before the position&#x27;s first transfer to the pool. Flag senders that also emitted <code>withdraw</code> in that transaction. Other tokens could have arrived earlier too. We do not link them without a matching asset.</p>
+<p>Compare the starting spendable balance with the actual amount transferred from the position to the pool. For XLM, account for minimum balance, sponsorship and liabilities. For USDC and EURC use authorized trustlines net of selling liabilities. For contracts use SAC <code>Balance</code>. For delta checks use the full balance before reserve deductions. Track same-asset withdrawal offsets separately. <a href="data/payment_balances.csv">Balance checks</a> compare inflows and outflows with changes in the position&#x27;s asset. <a href="data/funding_indicators.csv">Funding indicators</a> can overlap within an action.</p>
+<p>A marker establishes co-occurrence only. Other financing agreements, cross-asset transfers, earlier top-ups and differently named events may be invisible. Absence of a marker cannot establish self-funding.</p>
+<h3 id="s69">Auctions</h3>
+<p>Count each <code>fill_auction</code> execution. For <code>kind=0</code>, <code>data[2].bid</code> moves dTokens from debtor to filler and <code>lot</code> transfers collateral bTokens. Check both participants&#x27; <code>Positions</code> records. One auction can have several partial fills. Track <code>new_auction</code> and <code>delete_auction</code> separately. Bad debt (<code>kind=1</code>) and interest sales (<code>kind=2</code>) remain separate from user liquidations. <a href="data/liquidation_amounts.csv">Transferred share notional</a> stays outside repayment volume. Acquired debt still outstanding at the transaction boundary can be repaid later. Count the later payment with its origin.</p>
+<h2 id="s73">4. Amounts, prices and sizes</h2>
+<p>Reserve units use <code>S = 10⁷</code> and rate indices use <code>R = 10¹²</code>. All token calculations use integer units before display. With transaction-time <code>D = d_rate</code>, redeeming <code>q</code> shares costs <code>ceil(q × D / R)</code>. Compare both share balances at <strong>one index</strong>. Interest accrual alone leaves share counts unchanged.</p>
+<ul><li>When <code>retiredᵢ = burn_repayᵢ &gt; 0</code>, take the credited <code>data[0]</code> amount for that reserve, including interest. Payment limits, returned excess and flash turnover do not inflate it.</li><li>When the same asset also has new debt minted and repaid, estimate the prior portion as <code>payoff(aᵢ) − payoff(aᵢ − retiredᵢ)</code>. <code>mixed_amount_legs</code> counts those cases. <code>debt_decrease_tokens</code> retains the payoff delta even for clean payments. Rounding at minimum units can produce a difference from the actual partial payment.</li><li>The <a href="checks/oracle.json">pool oracle</a> uses published 14-decimal Reflector rounds. Select the most recent available update before the action, respecting order within a ledger. Floor to seven decimals. Check age up to 900 seconds, the prior point and the configured change limit for XLM, USDC and EURC. Missing prices stay missing. Keep pricing coverage counts. Sum <code>amount_raw × price_raw / 10¹⁴</code> for USD without assuming stablecoin parity. These are marks, not swap executions.</li><li>Measure individual <code>borrow</code> draws, first balance of a borrow-origin episode, cumulative draws per such episode, debt before payment, credited payment and balance before closing separately. Repeated prepayment balances overlap and cannot be summed to size a market. Size bands exclude their upper bound. Quantiles use ascending rank <code>ceil(p × N)</code>. Concentration uses the position&#x27;s group total without publishing keys.</li><li>Sensitivity filters include separate opening and closing transactions in the same ledger, debt age up to five minutes, payments below $1 and threshold combinations. The main sample retains every confirmed prior-debt reduction.</li></ul>
+<h2 id="s83">5. Withdrawal definitions</h2>
+<p>The denominator counts confirmed full repayments. A match needs a positive <code>withdraw_collateral</code> for the same position and an asset already pledged before the close. Ordinary <code>withdraw</code> is excluded. Count each close at most once.</p>
+<ol start="1"><li>For the closing transaction check whether a withdrawal occurred. Additional tests require a net reduction in bTokens or an empty collateral map. Withdrawing any amount and withdrawing everything are separate measures.</li><li>Forward windows of 300, 3,600 and 86,400 seconds include later transactions in the same ledger. The asset must remain after repayment. Through the later net withdrawal there may be no new debt or repeat deposit of that asset from the close onward, including the closing transaction. This reduces matches to fresh collateral.</li><li>For window <code>w</code> require <code>time + w &lt; end_exclusive</code>. A match exactly at the window endpoint counts. <code>matched_to_cutoff</code> checks censoring. The main rate is <code>100 × matched / denominator</code>. An empty denominator gives no percentage.</li><li>A broader symmetric ±5 minute window allows other ordering and reborrowing. For <code>market-fit.md</code>, also preserve the original ledger boundaries, USDC/XLM pairing and event-pair counts.</li><li>A possible staged exit requires a partial payment, collateral withdrawal from then through closing and a close within one hour of the partial payment. This order cannot establish a swap or its financing. For partial-payment analysis, stop later withdrawal matching at the next draw, payment, transfer or episode change.</li></ol>
+<h2 id="s93">6. Testing the Unborrow scenario</h2>
+<h3 id="s95">Eligible structure and history</h3>
+<p>The single-pair group requires a G account with only XLM in <code>collateral[0]</code>, only USDC in <code>liabilities[1]</code> and empty <code>supply</code>. Structure at payment, at opening and in a historical snapshot are separate observations. The main exit question uses <code>outcome=full</code>. Partial actions provide a comparison.</p>
+<p>Construct the 5- and 60-minute snapshots independently. Check the continuous debt episode, the next <code>Positions</code> write and its <code>lastModifiedLedgerSeq</code>. Omit debt opened later from the denominator of existing positions. For a changing position reconstruct its actual state at the observation. The strict intersection requires both observations and an unchanged position through payment. Two snapshots cannot establish a continuous absence of funds between them.</p>
+<h3 id="s101">Reserves and collateral</h3>
+<p>Recover <code>ResData</code>, configuration and the XLM <code>Balance(pool)</code> entry at each instant. Use pre-state of a later write only after verifying its last modification. If the uncovered interval could contain a reserve action, walk backward by <code>last_time</code> or the balance&#x27;s last-modified ledger and read the corresponding ledgers. Apply Blend&#x27;s integer accrual rules through the observation. Compare indices and the rate modifier with actual reserve updates. <code>status.csv</code> includes a zero-activity pre-activation control. Check allowed repayment and withdrawal statuses, enabled reserves and absence of an active user auction.</p>
+<p>The collateral test follows the arithmetic in the local <code>docs/market-fit/model.mjs</code>. Let <code>pX</code> and <code>pU</code> denote XLM and USDC prices, <code>P</code> the USDC payoff, <code>B</code> the XLM bToken index and <code>b</code> collateral shares. Use <code>S = 10⁷</code>, <code>R = 10¹²</code>, <code>cf = 7,500,000</code> and <code>lf = 9,500,000</code>.</p>
+<pre><code>exit_xlm = ceil(P × pU / pX)
+liability = ceil(ceil(P × S / lf) × pU / S)
+shares_burned_on_withdrawal_x = ceil(x × R / B)
+remaining_xlm = floor((b − shares_burned_on_withdrawal_x) × B / R)
+effective_collateral = floor(floor(remaining_xlm × cf / S) × pX / S)
+health = floor(effective_collateral × S / liability)</code></pre>
+<p>Before repayment require <code>health ≥ 10,000,100</code> (1.0000100) and effective collateral of at least five base-currency units. A withdrawal cannot exceed available shares or pool XLM. With nonzero XLM debt, utilization must stay below 100% after rounding. Binary-search the maximum permitted amount in minimum units.</p>
+<p>A structural constraint requires a healthy starting position. A withdrawal large enough for full payoff would breach the health or minimum-collateral rule even though positive collateral would remain and the pool had sufficient liquidity. This hypothetical test places no order, simulates no network execution and makes no trade.</p>
+<h3 id="s120">Wallet balances and thresholds</h3>
+<p>The pre-payment USDC state comes from changes to the same account&#x27;s trustline. Both total and spendable balances net of selling liabilities must be zero and the line authorized. Missing or unknown lines never qualify as <code>zero</code>. Use last-modified links to recover interval boundaries, including earlier activity within the same ledger. Public reads send ledger numbers only, keeping borrower identifiers out of external API requests. A counter records any traversal reaching the 40-hop bound. For comparability at both horizons, <code>covers</code> in <a href="data/wallet_states.csv">wallet states</a> uses the full payoff at payment time. The zero-balance test is independent of that reference.</p>
+<p>For constrained positions with zero USDC also reconstruct G account entries. Inspect fee collection and changes before, during and after operations, including fee bumps. Starting from the pre-change value, walk back until the previous entry predates or equals the observation.</p>
+<ul><li>Free XLM is the positive part of the balance after subtracting the sponsorship-adjusted minimum <code>(2 + subentries + sponsoring − sponsored) × baseReserve</code> and selling liabilities.</li><li>The master weight must reach the maximum of 1, the low threshold and the medium threshold. A fee buffer of <code>0.0552216 XLM</code> comes from an earlier test case. It establishes neither Mainnet cost nor control of a key.</li><li>Mark a strict shortfall when free XLM <strong>plus</strong> the largest permitted initial withdrawal is less than the oracle equivalent of full payoff. This screen ignores fees and slippage. Book reconstruction is limited to the <a href="strict/method.html">two-case addendum</a>. There are no historical dealer quotes. Better prices, staging and outside funding remain possible.</li><li><a href="data/prefunding_routes.csv">Inflow type</a> uses the last trustline-changing operation in each balance-increasing transaction within the window. Distinguish Classic payments, Classic market actions, contract calls with or without a swap marker and mixed types. Multiple operations in one transaction can obscure earlier changes. A credit cannot establish the funding&#x27;s ultimate origin or purpose.</li></ul>
+<h3 id="s131">Status and Guard scope</h3>
+<p>Unborrow&#x27;s Testnet route has its own contract identifiers, reserve ordering, status policy and eligibility conditions. USDC is index 1 here and index 3 in the reviewed V2.1 Testnet setup. A separate variant requires Active (1) at both snapshots. The economic screen alone cannot establish technical product eligibility.</p>
+<p>The ordinary repayment and withdrawal analysis covers statuses 0 through 5. In the <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/pool.rs">pool logic</a>, statuses above 1 restrict new borrowing and auction cancellation. Above 3 they also restrict deposits. Assign status in ledger execution order. On Ice covers 2 and 3 only after activation. Pool flash issuance cannot measure other funding sources.</p>
+<h3 id="s137">Staging out of collateral</h3>
+<p>The <a href="src/staging.cjs">separate staged model</a> uses single-pair full-close states 5 and 60 minutes before payment. For unchanged positions with a constrained first withdrawal assume the wallet contributes neither XLM nor USDC. Hold collateral prices, indices and requirements fixed throughout each scenario. Apply a haircut of 0, 100 or 500 bp to the XLM sale price.</p>
+<p>Withdraw the lesser of the maximum permitted amount and what would cover the entire remaining debt. Round bToken burns up, USDC sale proceeds down and dToken burns down. Reduce reserve supply and available XLM. After payment, recalculate the withdrawal limit. Stop at zero debt, an invalid state, no progress or 12 sales. This procedure does not optimize the step count. Failure leaves open the possibility of another route. Trading limits, offers, fees, timing risk and signatures are outside the exercise. <a href="data/staging_model.csv">Modeled outcomes</a> are excluded from observed volumes.</p>
+<h3 id="s143">Exchange-price sensitivity</h3>
+<p>For unchanged single-pair G closes, test whether better XLM sale prices remove the gap. With an improvement of <code>k</code> basis points, the shortfall condition is <code>(free XLM + withdrawable XLM) × pX × (10,000 + k) &lt; P × pU × 10,000</code>. Hold state, collateral oracle and indices fixed at each observation. Both 5 and 60 minutes require a zero authorized line, a constraint, the formal thresholds and a shortfall. Zero improvement reproduces the main calculation. These are mathematical sensitivities. They do not predict prices or measure dealer spreads or market depth.</p>
+<h3 id="s147">Starting from open positions</h3>
+<p>Use all 84 midnights UTC from 7 October through 29 December. Take the state after the last ledger at or before each observation. A G position enters once at the first midnight when it holds only XLM collateral and USDC debt with no ordinary deposit. Entry is independent of future behavior, auction role and external wallet funding. At entry check status, auction, health, prices and whether the debt equivalent could be withdrawn. <code>blocked</code> means a structural barrier, <code>initial_withdrawal_possible</code> allows the required withdrawal, <code>other</code> captures other known limits and <code>unknown</code> a data gap.</p>
+<p>Follow the same episode for 1, 7 and 30 days from first observation. Exclude entry itself and include the deadline. Require the complete window through the study boundary even when payment occurs early. Outcomes are mutually exclusive. They comprise full repayment, another route to zero, partial payment only with debt still open, and debt still open without payment. Liquidation and financing are separate dimensions. Reborrowing preserves the old episode&#x27;s outcome.</p>
+<p>Midnight sampling misses short episodes, favors longer ones and allows composition to change after entry. <code>full_still_pair</code> requires the same structure just before closing but permits intermediate changes. Composition and average exposure differ across groups. This descriptive denominator is independent of later payment. It cannot establish the causal effect of a constraint. See <a href="data/open_midnights.csv">snapshots</a> and <a href="data/first_observed_pair.csv">outcomes</a>.</p>
+<h2 id="s155">7. Independent market checks</h2>
+<p>Use the free public <a href="https://lendwise.fi/docs/api/graphql">Lendwise GraphQL service</a> in read-only mode. Identify products by network, protocol, exact pool, asset and side. The lowercase key is <code>blend:v2.1:stellar:pool:&lt;pool&gt;:&lt;asset&gt;:&lt;borrow|supply&gt;</code>. Confirm response IDs and match row counts to the returned page. A duplicate frequency, time and product combination aborts the calculation.</p>
+<ul><li>Collect both sides of the daily series. Set <code>minTvlUsd=0</code> and <code>maxAbsNetApy=10000000</code> to retain small reserves and high rates. The first pass without the wide limit missed three USDC borrow days. Only those missing rows were added. A fresh replay uses the wide filter from the outset.</li><li>Listing dates describe the catalogue. History may be backfilled. Missing hours remain blank. A daily row cannot prove that the provider sampled 144 times.</li><li>Compare hours starting 6 October 02:00, 5 November 15:00, 24 December 22:00, 26 December 10:00 and 29 December 23:00 UTC. Include the last hour after it ends. The local grid has six observations at ten-minute intervals from each hour&#x27;s start. For USDC the spike checks on 22 October, 2 November and 3 December use 144 observations per day.</li><li>Utilization divides debt by supply with protocol rounding. Borrow APR uses a three-branch curve, reserve parameters and the current <code>ir_mod</code>. Following SDK <code>Reserve.accrue</code>, quote APR from stored parameters first, accrue to observation time, then take utilization and balances. Annual yield is <code>(1 + APR/n)^n − 1</code>. Compare both sides with Lendwise using <code>n=365</code>, <code>borrow.apy.base</code> and <code>supply.apy.base − supply.apy.fees</code>, excluding rewards. A separate column uses <code>n=52</code> for Blend interface supply compounding. See <a href="src/rates.cjs">rate logic</a> and <a href="https://github.com/lendwise-fi/lendwise/blob/65072b13db1792eecf3ae5330cf4dbc8ec1cb4bd/src/lib/protocols/blend/common/apy-history.ts">Lendwise decoding</a>.</li><li>Independently check the <a href="https://github.com/lendwise-fi/lendwise/tree/65072b13db1792eecf3ae5330cf4dbc8ec1cb4bd/docs/data/stellar-history">published Lendwise series</a> derived from Hubble. The <a href="data/lendwise_launch_check.csv">launch sample</a> covers 70 full hours from 02:00 on 6 October to 00:00 on 9 October UTC, for three reserves. Use the last record strictly before hour-end and accrue to hour-end. Keep this snapshot separate from missing GraphQL means. Compare to seven decimal places of tokens and seven decimal places of basis points for rates.</li><li>The <a href="data/market_daily_check.csv">daily check</a> uses 144 local observations every ten minutes from 00:00 UTC. Drop pre-activation points on the first partial day. Compare APY, utilization and supply less debt in asset units only for fully listed periods with daily data on both sides and 24 hours per side. Count hourly keys from 9 October, reusing control observations already collected. Coverage of 24 hours leaves the number of observations per hour unknown. Provider timing and gap handling may differ.</li><li>CSV rates and utilization are fractions. Multiply by 100 for display as percentages. A basis-point difference is local minus external, times 10,000. Hourly liquidity uses mean supply less debt in USD. Daily checks use reserve tokens. Independent XLM withdrawal checks use the actual SAC balance.</li><li>The daily utilization and APY plot takes P25 and P75 by rank <code>ceil(p × N)</code> over available observations. For an even-length market series, the median averages the two central values. Missing days are excluded.</li><li>Several matching hours do not establish full-series agreement. At extreme utilization, average annual rates depend on sample timing, accrual order, rounding and compounding. Multiplying a day&#x27;s APY by repayment volume would misstate the interest actually paid.</li></ul>
+<h2 id="s169">8. Comparability and limitations</h2>
+<p>Both ledger endpoints from <code>docs/market-fit/method.md</code> are inclusive. Consider USDC within the whole position and nearby XLM withdrawals. A counted full close still needs zero debt shares in every reserve. See <a href="data/market_fit_windows.csv">exact windows</a>.</p>
+<p>For 24 and 26 December we rechecked total debt shares, reconstructed position composition from events and state in the selected ledgers, and calculated reserve conditions and constraints. <code>last_observed</code> is the state after the last change by the snapshot. Original wallet-screen counts come from prior aggregates. We used no private files from that study. Follow-up stays within the same debt episode.</p>
+<p>All proportions are descriptive. Payment selection conditions on an action already taken and includes repeat positions and fast cycles. The midnight cohort adds open, unpaid positions. Neither sample observes an intention to close or willingness to pay a dealer. A closure share cannot establish conversion, independent demand, a causal price effect or guaranteed execution. Even small groups without identifiers require a separate publication decision.</p>
+</article></main>
+<footer class="frame toprule spread"><div class="links"><a href="report.html">Report</a><a href="data.html">Data</a><a href="strict/method.html">Historical exit analysis</a><a href="sources.html">Sources</a></div><a href="METHODOLOGY.md">Markdown</a></footer>
+<script>
+document.getElementById('theme').onclick=function(){
+ const root=document.documentElement;
+ const dark=root.dataset.theme==='dark';
+ root.dataset.theme=dark?'light':'dark';
+ this.setAttribute('aria-label',dark?'Switch to dark theme':'Switch to light theme');
+};
+</script>
+</body></html>

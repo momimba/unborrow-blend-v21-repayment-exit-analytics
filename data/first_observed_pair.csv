@@ -1,0 +1,16 @@
+horizon_days,entry,unique_positions,eligible,censored,full,partial_only,nonpayment_end,no_payment_open,full_pct,full_still_pair,full_pair_with_visible_out_5m,full_after_partial,ever_liquidated,payment_with_flash,admin_active_at_entry,active_at_entry
+1,all,24,24,0,1,1,0,22,4.1667,1,1,0,0,0,11,13
+1,blocked,14,14,0,1,1,0,12,7.1429,1,1,0,0,0,7,7
+1,initial_withdrawal_possible,10,10,0,0,0,0,10,0,0,0,0,0,0,4,6
+1,other,0,0,0,0,0,0,0,,0,0,0,0,0,0,0
+1,unknown,0,0,0,0,0,0,0,,0,0,0,0,0,0,0
+7,all,24,23,1,1,3,0,19,4.3478,1,1,0,1,0,10,13
+7,blocked,14,14,0,1,2,0,11,7.1429,1,1,0,1,0,7,7
+7,initial_withdrawal_possible,10,9,1,0,1,0,8,0,0,0,0,0,0,3,6
+7,other,0,0,0,0,0,0,0,,0,0,0,0,0,0,0
+7,unknown,0,0,0,0,0,0,0,,0,0,0,0,0,0,0
+30,all,24,20,4,4,10,0,6,20,4,4,2,3,0,7,13
+30,blocked,14,11,3,2,5,0,4,18.1818,2,2,1,2,0,4,7
+30,initial_withdrawal_possible,10,9,1,2,5,0,2,22.2222,2,2,1,1,0,3,6
+30,other,0,0,0,0,0,0,0,,0,0,0,0,0,0,0
+30,unknown,0,0,0,0,0,0,0,,0,0,0,0,0,0,0

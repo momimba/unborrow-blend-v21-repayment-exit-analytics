@@ -1,0 +1,6 @@
+sample,first_ledger,last_ledger,repay_events,repay_transactions,unique_positions,flash_same,flash_zero_zero,prior_reductions,prior_positions,full,partial,pair_closes,prior_usdc,xlm_withdrawals,matched_repay,matched_positions,matched_wd,pairs,before_only,after_only,both,same_tx,all_asset_borrows,all_asset_repay_events,all_asset_real
+original,66003353,66093352,263,263,13,240,240,23,6,3,20,2,28523.6164162,58,11,4,13,14,4,5,2,0,35,492,46
+previously_unknown,66003353,66079352,211,211,12,189,189,22,6,3,19,2,28516.3964162,58,11,4,13,14,4,5,2,0,32,429,43
+known_suffix,66079353,66093352,52,52,6,51,51,1,1,0,1,0,7.2200000,0,0,0,0,0,0,0,0,0,3,63,3
+later_sample,66107952,66197951,71,71,11,67,67,4,3,1,3,1,5014.7722650,13,3,2,2,3,1,2,0,0,34,314,34
+activation_delta,64792948,64793963,0,0,0,0,0,0,0,0,0,0,0.0000000,0,0,0,0,0,0,0,0,0,3,1,1

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="research" width="400" height="472" viewBox="0 0 400 472" role="img" aria-labelledby="name detail" lang="en">
+<title id="name">Debt and flash loans</title><desc id="detail">Repay actions across all reserves, by debt outcome and flash marker. 6 Oct – 29 Dec 2026 UTC</desc><style>svg.research{--bg:#111b2b;--ink:#eef5ff;--muted:#b3c5dc;--grid:#465d7a;--faint:#19263a;--full:#63deb2;--part:#91bcff}
+@media (prefers-color-scheme:light){svg.research:root{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}}
+:root[data-theme=light] svg.research{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}
+svg.research text{font-family:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+svg.research text.mono{font-family:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace}
+svg.research path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0.00" y="0.00" width="400.00" height="472.00" rx="16" fill="var(--bg)"/>
+<g transform="translate(15 18) scale(0.917)" fill="var(--part)"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></g>
+<text x="46.00" y="35.00" fill="var(--ink)" font-size="20" font-weight="650" text-anchor="start">Debt and flash loans</text>
+<text x="382.00" y="34.00" fill="var(--part)" font-size="14" font-weight="580" text-anchor="end" class="mono" letter-spacing=".55">01</text>
+<path d="M18.00 51.00 L382.00 51.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="84.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="start">Debt</text>
+<text x="195.00" y="84.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="end">Same</text>
+<text x="251.00" y="84.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="end">Other</text>
+<text x="318.00" y="84.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="end">None</text>
+<text x="382.00" y="84.00" fill="var(--part)" font-size="14" font-weight="610" text-anchor="end">Total</text>
+<path d="M18.00 97.00 L382.00 97.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="127.00" fill="var(--ink)" font-size="15" font-weight="620" text-anchor="start">Full repayment</text>
+<text x="195.00" y="127.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<text x="251.00" y="127.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<text x="318.00" y="127.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">168</text>
+<text x="382.00" y="127.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">168</text>
+<path d="M18.00 143.00 L382.00 143.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="173.00" fill="var(--ink)" font-size="15" font-weight="620" text-anchor="start">Partial payment</text>
+<text x="195.00" y="173.00" fill="var(--full)" font-size="15" font-weight="460" text-anchor="end">16</text>
+<text x="251.00" y="173.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<text x="318.00" y="173.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">203</text>
+<text x="382.00" y="173.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">219</text>
+<path d="M18.00 189.00 L382.00 189.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="219.00" fill="var(--ink)" font-size="15" font-weight="620" text-anchor="start">Zero to zero</text>
+<text x="195.00" y="219.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">11,731</text>
+<text x="251.00" y="219.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">8</text>
+<text x="318.00" y="219.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">1</text>
+<text x="382.00" y="219.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">11,740</text>
+<path d="M18.00 235.00 L382.00 235.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="265.00" fill="var(--ink)" font-size="15" font-weight="620" text-anchor="start">Debt opened</text>
+<text x="195.00" y="265.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">1</text>
+<text x="251.00" y="265.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<text x="318.00" y="265.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">2</text>
+<text x="382.00" y="265.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">3</text>
+<path d="M18.00 281.00 L382.00 281.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="311.00" fill="var(--ink)" font-size="15" font-weight="620" text-anchor="start">Other / unknown</text>
+<text x="195.00" y="311.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<text x="251.00" y="311.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<text x="318.00" y="311.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<text x="382.00" y="311.00" fill="var(--ink)" font-size="15" font-weight="460" text-anchor="end">0</text>
+<path d="M18.00 327.00 L382.00 327.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="357.00" fill="var(--full)" font-size="15" font-weight="620" text-anchor="start">All actions</text>
+<text x="195.00" y="357.00" fill="var(--full)" font-size="15" font-weight="620" text-anchor="end">11,748</text>
+<text x="251.00" y="357.00" fill="var(--full)" font-size="15" font-weight="620" text-anchor="end">8</text>
+<text x="318.00" y="357.00" fill="var(--full)" font-size="15" font-weight="620" text-anchor="end">374</text>
+<text x="382.00" y="357.00" fill="var(--full)" font-size="15" font-weight="620" text-anchor="end">12,130</text>
+<path d="M18.00 383.00 L382.00 383.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="407.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">Same means a flash loan on this position.</text>
+<text x="18.00" y="427.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">Other covers a different position or pool.</text>
+<text x="18.00" y="456.00" fill="var(--part)" font-size="13" font-weight="420" text-anchor="start">Stellar XDR / result_by_flash.csv</text>
+</svg>

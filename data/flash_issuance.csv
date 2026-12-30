@@ -1,0 +1,11 @@
+asset,debt_result,also_repay,prior_reduction,flash_events,position_actions,transactions,unique_positions,issued_tokens,same_asset_repay_events
+EURC,zero_zero,yes,no,544,544,544,3,15952.1354576,544
+USDC,increased,no,no,9,9,9,1,2.6492638,0
+USDC,opened,no,no,1,1,1,1,6.7045634,0
+USDC,partial,yes,yes,13,13,13,1,39.0407345,13
+USDC,zero_zero,yes,no,5509,5509,5509,16,461970.3806674,5509
+XLM,increased,no,no,104,104,104,1,460.1495562,0
+XLM,opened,no,no,1,1,1,1,64.9458357,0
+XLM,opened,yes,no,1,1,1,1,685.0000000,1
+XLM,partial,yes,yes,3,3,3,1,45.0579312,3
+XLM,zero_zero,yes,no,5678,5678,5678,27,1768195.0284383,5678

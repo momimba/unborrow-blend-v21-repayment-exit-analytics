@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="research" width="920" height="548" viewBox="0 0 920 548" role="img" aria-labelledby="name detail" lang="en">
+<title id="name">Collateral withdrawals</title><desc id="detail">Share of full closes followed by the withdrawal of existing collateral. 6 Oct – 29 Dec 2026 UTC</desc><style>svg.research{--bg:#111b2b;--ink:#eef5ff;--muted:#b3c5dc;--grid:#465d7a;--faint:#19263a;--full:#63deb2;--part:#91bcff}
+@media (prefers-color-scheme:light){svg.research:root{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}}
+:root[data-theme=light] svg.research{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}
+svg.research text{font-family:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+svg.research text.mono{font-family:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace}
+svg.research path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0.00" y="0.00" width="920.00" height="548.00" rx="16" fill="var(--bg)"/>
+<g transform="translate(31 22) scale(1.250)" fill="var(--part)"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></g>
+<text x="70.00" y="46.00" fill="var(--ink)" font-size="29" font-weight="650" text-anchor="start">Collateral withdrawals</text>
+<text x="886.00" y="45.00" fill="var(--part)" font-size="16" font-weight="580" text-anchor="end" class="mono" letter-spacing=".55">BLEND FIXED V2.1</text>
+<path d="M34.00 68.00 L886.00 68.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="34.00" y="97.00" width="13.00" height="13.00" rx="3" fill="var(--full)"/>
+<text x="54.00" y="109.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="start">Pool</text>
+<rect x="133.00" y="97.00" width="13.00" height="13.00" rx="3" fill="var(--part)"/>
+<text x="153.00" y="109.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="start">XLM / USDC accounts</text>
+<text x="886.00" y="109.00" fill="var(--muted)" font-size="17" font-weight="420" text-anchor="end">Matched / eligible</text>
+<text x="34.00" y="171.00" fill="var(--ink)" font-size="19" font-weight="550" text-anchor="start">Same transaction</text>
+<rect x="229.00" y="137.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<rect x="229.00" y="137.00" width="146.99" height="14.00" rx="3" fill="var(--full)"/>
+<text x="759.00" y="150.00" fill="var(--full)" font-size="18" font-weight="650" text-anchor="end">32.7%</text>
+<text x="886.00" y="150.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">55 / 168</text>
+<rect x="229.00" y="163.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<text x="759.00" y="176.00" fill="var(--part)" font-size="18" font-weight="650" text-anchor="end">0.0%</text>
+<text x="886.00" y="176.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">0 / 10</text>
+<text x="34.00" y="252.00" fill="var(--ink)" font-size="19" font-weight="550" text-anchor="start">Through 5 minutes</text>
+<rect x="229.00" y="218.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<rect x="229.00" y="218.00" width="232.52" height="14.00" rx="3" fill="var(--full)"/>
+<text x="759.00" y="231.00" fill="var(--full)" font-size="18" font-weight="650" text-anchor="end">51.8%</text>
+<text x="886.00" y="231.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">87 / 168</text>
+<rect x="229.00" y="244.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<rect x="229.00" y="244.00" width="404.10" height="14.00" rx="3" fill="var(--part)"/>
+<text x="759.00" y="257.00" fill="var(--part)" font-size="18" font-weight="650" text-anchor="end">90.0%</text>
+<text x="886.00" y="257.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">9 / 10</text>
+<text x="34.00" y="333.00" fill="var(--ink)" font-size="19" font-weight="550" text-anchor="start">Through 1 hour</text>
+<rect x="229.00" y="299.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<rect x="229.00" y="299.00" width="235.19" height="14.00" rx="3" fill="var(--full)"/>
+<text x="759.00" y="312.00" fill="var(--full)" font-size="18" font-weight="650" text-anchor="end">52.4%</text>
+<text x="886.00" y="312.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">88 / 168</text>
+<rect x="229.00" y="325.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<rect x="229.00" y="325.00" width="404.10" height="14.00" rx="3" fill="var(--part)"/>
+<text x="759.00" y="338.00" fill="var(--part)" font-size="18" font-weight="650" text-anchor="end">90.0%</text>
+<text x="886.00" y="338.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">9 / 10</text>
+<text x="34.00" y="414.00" fill="var(--ink)" font-size="19" font-weight="550" text-anchor="start">Through 24 hours</text>
+<rect x="229.00" y="380.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<rect x="229.00" y="380.00" width="308.31" height="14.00" rx="3" fill="var(--full)"/>
+<text x="759.00" y="393.00" fill="var(--full)" font-size="18" font-weight="650" text-anchor="end">68.7%</text>
+<text x="886.00" y="393.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">103 / 150</text>
+<rect x="229.00" y="406.00" width="449.00" height="14.00" rx="3" fill="var(--grid)"/>
+<rect x="229.00" y="406.00" width="404.10" height="14.00" rx="3" fill="var(--part)"/>
+<text x="759.00" y="419.00" fill="var(--part)" font-size="18" font-weight="650" text-anchor="end">90.0%</text>
+<text x="886.00" y="419.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="end">9 / 10</text>
+<path d="M34.00 471.00 L886.00 471.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="34.00" y="500.00" fill="var(--muted)" font-size="18" font-weight="420" text-anchor="start">Windows include the closing transaction. They overlap and exclude incomplete follow-up.</text>
+<text x="34.00" y="531.00" fill="var(--part)" font-size="15" font-weight="420" text-anchor="start">Stellar XDR / closure_windows.csv</text>
+<text x="886.00" y="531.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="end">6 Oct – 29 Dec 2026 UTC</text>
+</svg>

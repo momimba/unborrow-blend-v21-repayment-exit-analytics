@@ -1,0 +1,91 @@
+{
+  "asset_order": [
+    "XLM",
+    "USDC",
+    "EURC"
+  ],
+  "reserve_configs": [
+    {
+      "c_factor": 7500000,
+      "decimals": 7,
+      "enabled": true,
+      "index": 0,
+      "l_factor": 7500000,
+      "max_util": 7000000,
+      "r_base": 100000,
+      "r_one": 300000,
+      "r_three": 50000000,
+      "r_two": 3000000,
+      "reactivity": 50,
+      "supply_cap": "100000000000000000",
+      "util": 4000000
+    },
+    {
+      "c_factor": 9500000,
+      "decimals": 7,
+      "enabled": true,
+      "index": 1,
+      "l_factor": 9500000,
+      "max_util": 9000000,
+      "r_base": 300000,
+      "r_one": 400000,
+      "r_three": 50000000,
+      "r_two": 1200000,
+      "reactivity": 20,
+      "supply_cap": "10000000000000000",
+      "util": 8000000
+    },
+    {
+      "c_factor": 9500000,
+      "decimals": 7,
+      "enabled": true,
+      "index": 2,
+      "l_factor": 9500000,
+      "max_util": 9000000,
+      "r_base": 300000,
+      "r_one": 400000,
+      "r_three": 50000000,
+      "r_two": 1200000,
+      "reactivity": 20,
+      "supply_cap": "10000000000000000",
+      "util": 8000000
+    }
+  ],
+  "backstop_rate": 2000000,
+  "min_collateral": "50000000",
+  "checked_snapshots": [
+    {
+      "ledger": 66172327,
+      "open": 26,
+      "usdc": 23,
+      "single_pair": 10,
+      "shares": [
+        "6647266478839",
+        "232722438921834",
+        "401765900827"
+      ]
+    },
+    {
+      "ledger": 66197951,
+      "open": 27,
+      "usdc": 23,
+      "single_pair": 10,
+      "shares": [
+        "6734451029762",
+        "232724297639409",
+        "401765900827"
+      ]
+    },
+    {
+      "ledger": 66198175,
+      "open": 27,
+      "usdc": 23,
+      "single_pair": 10,
+      "shares": [
+        "6734451029762",
+        "232724297639409",
+        "401765900827"
+      ]
+    }
+  ]
+}

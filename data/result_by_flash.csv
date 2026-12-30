@@ -1,0 +1,9 @@
+debt_result,position_actions,transactions,unique_positions,actual_reductions,raw_repay_events,pool_same_position,pool_other_position,external_marker_only,no_marker,liquidation_participant
+full,168,168,34,168,168,0,0,0,168,0
+partial,219,219,36,219,254,16,0,0,203,0
+zero_zero,11740,11740,37,0,11742,11731,0,8,1,9
+opened,3,3,3,0,4,1,0,0,2,2
+unchanged,0,0,0,0,0,0,0,0,0,0
+increased,0,0,0,0,0,0,0,0,0,0
+rotation,0,0,0,0,0,0,0,0,0,0
+unclassified,0,0,0,0,0,0,0,0,0,0

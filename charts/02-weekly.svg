@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="research" width="920" height="513" viewBox="0 0 920 513" role="img" aria-labelledby="name detail" lang="en">
+<title id="name">Weekly repayments</title><desc id="detail">Weekly prior-debt reductions, full and partial, by Monday UTC. 6 Oct – 29 Dec 2026 UTC</desc><style>svg.research{--bg:#111b2b;--ink:#eef5ff;--muted:#b3c5dc;--grid:#465d7a;--faint:#19263a;--full:#63deb2;--part:#91bcff}
+@media (prefers-color-scheme:light){svg.research:root{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}}
+:root[data-theme=light] svg.research{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}
+svg.research text{font-family:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+svg.research text.mono{font-family:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace}
+svg.research path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0.00" y="0.00" width="920.00" height="513.00" rx="16" fill="var(--bg)"/>
+<g transform="translate(31 22) scale(1.250)" fill="var(--part)"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></g>
+<text x="70.00" y="46.00" fill="var(--ink)" font-size="29" font-weight="650" text-anchor="start">Weekly repayments</text>
+<text x="886.00" y="45.00" fill="var(--part)" font-size="16" font-weight="580" text-anchor="end" class="mono" letter-spacing=".55">BLEND FIXED V2.1</text>
+<path d="M34.00 68.00 L886.00 68.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<rect x="34.00" y="94.00" width="13.00" height="13.00" rx="3" fill="var(--full)"/>
+<text x="54.00" y="106.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="start">Full</text>
+<rect x="116.00" y="94.00" width="13.00" height="13.00" rx="3" fill="var(--part)"/>
+<text x="136.00" y="106.00" fill="var(--ink)" font-size="18" font-weight="420" text-anchor="start">Partial</text>
+<text x="886.00" y="106.00" fill="var(--muted)" font-size="18" font-weight="420" text-anchor="end">Position actions</text>
+<path d="M77.00 374.00 L886.00 374.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="68.00" y="380.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="end">0</text>
+<path d="M77.00 319.00 L886.00 319.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="68.00" y="325.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="end">20</text>
+<path d="M77.00 264.00 L886.00 264.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="68.00" y="270.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="end">40</text>
+<path d="M77.00 209.00 L886.00 209.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="68.00" y="215.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="end">60</text>
+<path d="M77.00 154.00 L886.00 154.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="68.00" y="160.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="end">80</text>
+<rect x="88.20" y="363.00" width="39.83" height="11.00" rx="0" fill="var(--full)"/>
+<rect x="88.20" y="330.00" width="39.83" height="33.00" rx="0" fill="var(--part)"/>
+<rect x="95.54" y="305.00" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="108.12" y="323.00" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">16</text>
+<text x="108.12" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">5 Oct</text>
+<rect x="150.43" y="371.25" width="39.83" height="2.75" rx="0" fill="var(--full)"/>
+<rect x="150.43" y="357.50" width="39.83" height="13.75" rx="0" fill="var(--part)"/>
+<rect x="157.77" y="332.50" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="170.35" y="350.50" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">6</text>
+<text x="170.35" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">12 Oct</text>
+<rect x="212.66" y="365.75" width="39.83" height="8.25" rx="0" fill="var(--full)"/>
+<rect x="212.66" y="321.75" width="39.83" height="44.00" rx="0" fill="var(--part)"/>
+<rect x="220.00" y="296.75" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="232.58" y="314.75" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">19</text>
+<text x="232.58" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">19 Oct</text>
+<rect x="274.89" y="357.50" width="39.83" height="16.50" rx="0" fill="var(--full)"/>
+<rect x="274.89" y="327.25" width="39.83" height="30.25" rx="0" fill="var(--part)"/>
+<rect x="282.23" y="302.25" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="294.81" y="320.25" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">17</text>
+<text x="294.81" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">26 Oct</text>
+<rect x="337.12" y="352.00" width="39.83" height="22.00" rx="0" fill="var(--full)"/>
+<rect x="337.12" y="280.50" width="39.83" height="71.50" rx="0" fill="var(--part)"/>
+<rect x="344.46" y="255.50" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="357.04" y="273.50" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">34</text>
+<text x="357.04" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">2 Nov</text>
+<rect x="399.36" y="368.50" width="39.83" height="5.50" rx="0" fill="var(--full)"/>
+<rect x="399.36" y="332.75" width="39.83" height="35.75" rx="0" fill="var(--part)"/>
+<rect x="406.69" y="307.75" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="419.27" y="325.75" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">15</text>
+<text x="419.27" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">9 Nov</text>
+<rect x="461.59" y="371.25" width="39.83" height="2.75" rx="0" fill="var(--full)"/>
+<rect x="461.59" y="357.50" width="39.83" height="13.75" rx="0" fill="var(--part)"/>
+<rect x="468.92" y="332.50" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="481.50" y="350.50" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">6</text>
+<text x="481.50" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">16 Nov</text>
+<rect x="523.82" y="363.00" width="39.83" height="11.00" rx="0" fill="var(--full)"/>
+<rect x="523.82" y="349.25" width="39.83" height="13.75" rx="0" fill="var(--part)"/>
+<rect x="531.15" y="324.25" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="543.73" y="342.25" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">9</text>
+<text x="543.73" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">23 Nov</text>
+<rect x="586.05" y="335.50" width="39.83" height="38.50" rx="0" fill="var(--full)"/>
+<rect x="586.05" y="236.50" width="39.83" height="99.00" rx="0" fill="var(--part)"/>
+<rect x="593.38" y="211.50" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="605.96" y="229.50" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">50</text>
+<text x="605.96" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">30 Nov</text>
+<rect x="648.28" y="319.00" width="39.83" height="55.00" rx="0" fill="var(--full)"/>
+<rect x="648.28" y="203.50" width="39.83" height="115.50" rx="0" fill="var(--part)"/>
+<rect x="655.61" y="178.50" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="668.19" y="196.50" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">62</text>
+<text x="668.19" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">7 Dec</text>
+<rect x="710.51" y="310.75" width="39.83" height="63.25" rx="0" fill="var(--full)"/>
+<rect x="710.51" y="222.75" width="39.83" height="88.00" rx="0" fill="var(--part)"/>
+<rect x="717.84" y="197.75" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="730.42" y="215.75" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">55</text>
+<text x="730.42" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">14 Dec</text>
+<rect x="772.74" y="247.50" width="39.83" height="126.50" rx="0" fill="var(--full)"/>
+<rect x="772.74" y="217.25" width="39.83" height="30.25" rx="0" fill="var(--part)"/>
+<rect x="780.07" y="192.25" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="792.65" y="210.25" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">57</text>
+<text x="792.65" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">21 Dec</text>
+<rect x="834.97" y="275.00" width="39.83" height="99.00" rx="0" fill="var(--full)"/>
+<rect x="834.97" y="261.25" width="39.83" height="13.75" rx="0" fill="var(--part)"/>
+<rect x="842.30" y="236.25" width="25.16" height="22.00" rx="2" fill="var(--bg)"/>
+<text x="854.88" y="254.25" fill="var(--ink)" font-size="17" font-weight="620" text-anchor="middle">41</text>
+<text x="854.88" y="406.00" fill="var(--muted)" font-size="16" font-weight="420" text-anchor="middle">28 Dec</text>
+<path d="M34.00 436.00 L886.00 436.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="34.00" y="465.00" fill="var(--muted)" font-size="18" font-weight="420" text-anchor="start">Totals by Monday UTC. The first and last weeks cover only part of the week.</text>
+<text x="34.00" y="496.00" fill="var(--part)" font-size="15" font-weight="420" text-anchor="start">Stellar XDR / series.csv</text>
+<text x="886.00" y="496.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="end">6 Oct – 29 Dec 2026 UTC</text>
+</svg>

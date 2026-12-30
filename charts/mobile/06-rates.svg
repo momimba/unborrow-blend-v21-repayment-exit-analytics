@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="research" width="400" height="704" viewBox="0 0 400 704" role="img" aria-labelledby="name detail" lang="en">
+<title id="name">USDC rates and utilization</title><desc id="detail">Lendwise daily means on separate linear scales. 6 Oct – 29 Dec 2026 UTC</desc><style>svg.research{--bg:#111b2b;--ink:#eef5ff;--muted:#b3c5dc;--grid:#465d7a;--faint:#19263a;--full:#63deb2;--part:#91bcff}
+@media (prefers-color-scheme:light){svg.research:root{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}}
+:root[data-theme=light] svg.research{--bg:#f5f8fe;--ink:#10233e;--muted:#445b79;--grid:#b8c9e2;--faint:#fff;--full:#047454;--part:#2155ca}
+svg.research text{font-family:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+svg.research text.mono{font-family:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace}
+svg.research path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0.00" y="0.00" width="400.00" height="704.00" rx="16" fill="var(--bg)"/>
+<g transform="translate(15 18) scale(0.917)" fill="var(--part)"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></g>
+<text x="46.00" y="35.00" fill="var(--ink)" font-size="20" font-weight="650" text-anchor="start">USDC rates and utilization</text>
+<text x="382.00" y="34.00" fill="var(--part)" font-size="14" font-weight="580" text-anchor="end" class="mono" letter-spacing=".55">06</text>
+<path d="M18.00 51.00 L382.00 51.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="86.00" fill="var(--full)" font-size="18" font-weight="630" text-anchor="start">Reserve utilization</text>
+<text x="18.00" y="112.00" fill="var(--ink)" font-size="14" font-weight="520" text-anchor="start">P25  69.06%     Median  85.71%     P75  87.80%</text>
+<path d="M78.00 280.00 L371.00 280.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="70.00" y="285.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="end">0%</text>
+<path d="M78.00 208.50 L371.00 208.50" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="70.00" y="213.50" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="end">50%</text>
+<path d="M78.00 137.00 L371.00 137.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="70.00" y="142.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="end">100%</text>
+<path d="M78.00 272.75 L81.49 255.61 L84.98 242.45 L88.46 242.44 L91.95 203.19 L95.44 201.01 L98.93 209.53 L102.42 211.92 L105.90 181.25 L109.39 188.18 L112.88 191.33 L116.37 190.81 L119.86 208.18 L123.35 202.39 L126.83 204.62 L130.32 199.45 L133.81 157.81 L137.30 191.25 L140.79 161.65 L144.27 160.64 L147.76 161.13 L151.25 160.89 L154.74 153.44 L158.23 170.03 L161.71 223.47 L165.20 215.47 L168.69 208.07 L172.18 153.82 L175.67 144.45 L179.15 146.74 L182.64 152.86 L186.13 152.14 L189.62 151.22 L193.11 151.72 L196.60 153.54 L200.08 151.81 L203.57 149.67 L207.06 159.27 L210.55 190.98 L214.04 163.50 L217.52 155.44 L221.01 155.35 L224.50 155.30 L227.99 155.30 L231.48 154.45 L234.96 149.53 L238.45 156.33 L241.94 157.44 L245.43 157.44 L248.92 157.43 L252.40 156.83 L255.89 153.12 L259.38 154.01 L262.87 154.75 L266.36 157.87 L269.85 150.74 L273.33 150.32 L276.82 152.65 L280.31 153.01 L283.80 162.07 L287.29 162.19 L290.77 174.97 L294.26 182.66 L297.75 170.89 L301.24 163.60 L304.73 165.16 L308.21 170.61 L311.70 155.63 L315.19 155.93 L318.68 156.52 L322.17 155.85 L325.65 153.65 L329.14 154.68 L332.63 155.34 L336.12 156.01 L339.61 156.31 L343.10 156.63 L346.58 155.55 L350.07 152.16 L353.56 164.03 L357.05 153.99 L360.54 155.64 L364.02 156.90 L367.51 157.41 L371.00 158.89" fill="none" stroke="var(--full)" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="18.00" y="347.00" fill="var(--part)" font-size="18" font-weight="630" text-anchor="start">Base borrow APY</text>
+<text x="18.00" y="373.00" fill="var(--ink)" font-size="14" font-weight="520" text-anchor="start">P25  2.96%     Median  4.32%     P75  7.37%</text>
+<path d="M78.00 541.00 L371.00 541.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="70.00" y="546.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="end">0%</text>
+<path d="M78.00 469.50 L371.00 469.50" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="70.00" y="474.50" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="end">1,500%</text>
+<path d="M78.00 398.00 L371.00 398.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="70.00" y="403.00" fill="var(--muted)" font-size="13" font-weight="420" text-anchor="end">3,000%</text>
+<text x="137.81" y="461.14" fill="var(--ink)" font-size="13" font-weight="600" text-anchor="start">22 Oct</text>
+<text x="176.18" y="408.78" fill="var(--ink)" font-size="13" font-weight="600" text-anchor="start">2 Nov</text>
+<text x="284.31" y="442.47" fill="var(--ink)" font-size="13" font-weight="600" text-anchor="start">3 Dec</text>
+<path d="M78.00 540.85 L81.49 540.84 L84.98 540.84 L88.46 540.86 L91.95 540.82 L95.44 540.83 L98.93 540.86 L102.42 540.87 L105.90 540.86 L109.39 540.87 L112.88 540.88 L116.37 540.89 L119.86 540.91 L123.35 540.92 L126.83 540.93 L130.32 540.94 L133.81 467.14 L137.30 540.95 L140.79 540.93 L144.27 540.92 L147.76 540.92 L151.25 540.92 L154.74 540.88 L158.23 540.69 L161.71 540.96 L165.20 540.97 L168.69 540.97 L172.18 414.78 L175.67 540.00 L179.15 524.95 L182.64 540.88 L186.13 540.87 L189.62 540.85 L193.11 540.84 L196.60 540.84 L200.08 501.00 L203.57 540.79 L207.06 540.76 L210.55 540.92 L214.04 540.90 L217.52 540.83 L221.01 540.83 L224.50 540.82 L227.99 540.81 L231.48 540.79 L234.96 540.74 L238.45 540.79 L241.94 540.80 L245.43 540.79 L248.92 540.78 L252.40 540.77 L255.89 540.72 L259.38 540.72 L262.87 540.72 L266.36 540.75 L269.85 540.66 L273.33 540.62 L276.82 540.65 L280.31 448.47 L283.80 540.77 L287.29 540.77 L290.77 526.53 L294.26 540.84 L297.75 540.84 L301.24 540.81 L304.73 540.83 L308.21 540.80 L311.70 540.70 L315.19 540.69 L318.68 540.70 L322.17 540.68 L325.65 540.64 L329.14 540.64 L332.63 540.65 L336.12 540.65 L339.61 540.65 L343.10 540.65 L346.58 540.62 L350.07 540.55 L353.56 540.60 L357.05 540.57 L360.54 540.59 L364.02 540.61 L367.51 540.61 L371.00 540.64" fill="none" stroke="var(--part)" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="78.00" y="577.00" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="middle">6 Oct</text>
+<text x="175.67" y="577.00" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="middle">3 Nov</text>
+<text x="273.33" y="577.00" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="middle">1 Dec</text>
+<text x="371.00" y="577.00" fill="var(--muted)" font-size="14" font-weight="420" text-anchor="end">29 Dec</text>
+<path d="M18.00 615.00 L382.00 615.00" stroke="var(--grid)" stroke-width="1.8" stroke-dasharray=".1 6" fill="none"/>
+<text x="18.00" y="639.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">Daily means. APY is an annualized rate.</text>
+<text x="18.00" y="659.00" fill="var(--muted)" font-size="15" font-weight="420" text-anchor="start">High utilization can raise it sharply.</text>
+<text x="18.00" y="688.00" fill="var(--part)" font-size="13" font-weight="420" text-anchor="start">Lendwise / lendwise_daily.csv, rate_spikes.csv</text>
+</svg>

@@ -1,0 +1,13 @@
+asset,side,active_from_utc,inactive_from_utc,source
+XLM,borrow,2026-10-09T19:05:00.831Z,2026-10-13T20:00:00.000Z,product-sync
+XLM,borrow,2026-10-13T23:05:00.790Z,,product-sync
+USDC,borrow,2026-10-09T19:05:00.831Z,2026-10-13T20:00:00.000Z,product-sync
+USDC,borrow,2026-10-13T23:05:00.790Z,,product-sync
+EURC,borrow,2026-10-09T19:05:00.831Z,2026-10-13T20:00:00.000Z,product-sync
+EURC,borrow,2026-10-13T23:05:00.790Z,,product-sync
+XLM,supply,2026-10-09T19:05:00.831Z,2026-10-13T20:00:00.000Z,product-sync
+XLM,supply,2026-10-13T23:05:00.790Z,,product-sync
+USDC,supply,2026-10-09T19:05:00.831Z,2026-10-13T20:00:00.000Z,product-sync
+USDC,supply,2026-10-13T23:05:00.790Z,,product-sync
+EURC,supply,2026-10-09T19:05:00.831Z,2026-10-13T20:00:00.000Z,product-sync
+EURC,supply,2026-10-13T23:05:00.790Z,,product-sync

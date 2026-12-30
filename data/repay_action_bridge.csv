@@ -1,0 +1,11 @@
+category,position_actions,transactions,unique_positions,raw_repay_events,logs_for_old_debt,logs_for_flash_leg,flash_same_position,flash_elsewhere,cleared_one_reserve_only
+all,12130,12130,87,12168,406,11748,11748,8,13
+full,168,168,34,168,168,0,0,0,0
+partial,219,219,36,254,238,16,16,0,13
+flash_no_reduction,11732,11732,33,11732,0,11732,11732,0,0
+liquidation,11,11,7,14,0,0,0,8,0
+other_zero_zero,0,0,0,0,0,0,0,0,0
+other_no_reduction,0,0,0,0,0,0,0,0,0
+rotation,0,0,0,0,0,0,0,0,0
+mixed_transfer,0,0,0,0,0,0,0,0,0
+unclassified,0,0,0,0,0,0,0,0,0

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Sources and verification limits</title>
+<link rel="icon" href="assets/icon.svg">
+<style>@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:block;size-adjust:94%}
+@font-face{font-family:'LT Superior Mono';src:url('assets/fonts/LTSuperiorMono-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;ascent-override:80%;descent-override:20%}
+/* Adapted for this research edition from Unborrow app/system.css,
+   app/layout.tsx and the two palettes in docs/assets/market-fit.svg. */
+:root{
+ --paper:#111b2b;--panel:#19263a;--line:#465d7a;--ink:#eef5ff;
+ --muted:#b3c5dc;--blue:#91bcff;--ok:#63deb2;color-scheme:dark;
+ --font-text:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --font-mono:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace;
+ --guide:radial-gradient(circle at center,var(--line) 1px,transparent 1.4px);
+ --full:var(--ok);--part:var(--blue);
+ --gutter:clamp(20px,6vw,104px);
+ --frame:min(1120px,100% - var(--gutter)*2);
+ --ease:cubic-bezier(.22,1,.36,1)
+}
+:root[data-theme=light]{
+ --paper:#f5f8fe;--panel:#fff;--line:#b8c9e2;--ink:#10233e;
+ --muted:#445b79;--blue:#2155ca;--ok:#047454;color-scheme:light
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scrollbar-gutter:stable;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:400 18px/1.42 var(--font-text);font-variant-numeric:tabular-nums lining-nums;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,figure,ol{margin:0}
+h1,h2,h3,b,strong,th{font-weight:500}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,3.8vw,48px);letter-spacing:-.036em}
+h2{font-size:clamp(25px,2.4vw,31px)}
+h3{font-size:22px}
+p{color:var(--muted);text-wrap:pretty}
+p strong{color:var(--ink)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:.2em}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button,select,td,dd,time{font-variant-numeric:lining-nums tabular-nums}
+svg{vertical-align:middle;flex-shrink:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:var(--blue);color:var(--paper)}
+code,pre,.micro{font-family:var(--font-mono);font-size:.84em}
+.micro{font-size:14px;letter-spacing:.055em;text-transform:uppercase;color:var(--blue);line-height:1.45}
+.frame{width:var(--frame);margin-inline:auto}
+.row,.spread,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.links{gap:4px 20px;font-size:17px}
+.links a{display:inline-flex;align-items:center;min-height:40px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.brand{font-size:26px;font-weight:500;letter-spacing:-.035em;color:var(--ink);display:flex;align-items:center;gap:6px;margin-left:-4px}
+.brand:hover{text-decoration:none}
+.brand svg{color:var(--blue)}
+.brandnav{display:flex;gap:24px;align-items:center;font-size:17px}
+.brandnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.brandnav a:hover{color:var(--blue)}
+#theme{width:44px;height:44px;display:grid;place-items:center;border-radius:100%;margin-inline:-8px;color:var(--blue)}
+#theme:hover{background:var(--panel)}
+:root[data-theme=dark] .moon,:root[data-theme=light] .sun{display:none}
+.rule{background:var(--guide) left bottom / 7px 3px repeat-x}
+.toprule{background:var(--guide) left top / 7px 3px repeat-x}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)}
+.green{color:var(--ok)}
+.skip{position:absolute;top:10px;left:8px;z-index:5;padding:10px;background:var(--panel)}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
+[hidden]{display:none!important}
+footer{padding-block:22px 40px;color:var(--muted);font-size:16px}
+footer .links{font-size:16px}
+@media(max-width:700px){
+ .mast{min-height:60px}.brand{font-size:23px;gap:4px}.brand svg{width:26px}
+ .brandnav{gap:14px;font-size:16px}.micro{font-size:12px}.brandnav .long{display:none}
+ .links a{min-height:44px}.links{column-gap:16px}
+}
+@media(max-width:460px){
+ :root{--gutter:18px}.brandnav .optional{display:none}
+ .brandnav{gap:10px}.brandnav a{font-size:15px}
+}
+@media(max-width:355px){:root{--gutter:14px}}
+.frame{width:min(980px,100% - var(--gutter)*2)}
+article{padding:42px 0 62px;overflow-wrap:anywhere;line-height:1.55}
+article>p,article>ul,article>ol,article>pre,article>h1,article>h2,article>h3,article>details{max-width:800px;margin-inline:auto}
+article>h1{margin-bottom:20px}
+article>p{margin-top:14px;color:var(--ink);font-size:19px}
+article>h2{font-size:31px;padding-top:33px;margin-block:36px 15px;background:var(--guide) left top/7px 3px repeat-x}
+article>h3{margin-block:28px 12px;color:var(--blue)}
+article>ol,article>ul{margin-top:18px;padding-left:23px}
+li{margin-block:10px}
+li::marker{color:var(--blue)}
+strong{font-weight:500;color:var(--ink)}
+code{color:var(--blue);font-size:.84em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+details{margin-top:22px;border-radius:12px;border:1px solid var(--line);padding:4px 16px}
+summary{cursor:pointer;line-height:44px;color:var(--blue);font-weight:500}
+details nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding:0 0 12px}
+details a{display:flex;align-items:center;font-size:17px;min-height:40px}
+.scroll{overflow:auto;margin-block:24px;padding:10px 20px 14px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:17px;line-height:1.32}
+tr:not(:last-child),thead{background:var(--guide) left bottom/7px 3px repeat-x}
+th,td{text-align:left;vertical-align:top;padding:13px 10px}
+th{color:var(--blue);font-weight:500;vertical-align:bottom;overflow-wrap:normal}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.number{text-align:right}td.number{white-space:nowrap}
+.words td:first-child{width:27%}
+figure{max-width:920px;margin:32px auto}
+figure a{display:block}
+figure span{display:block}
+figure .compact{display:none}
+figure svg.research{display:block;width:100%;height:auto}
+@media(max-width:800px){
+ article{padding:23px 0 40px;line-height:1.45;font-size:17px}
+ article>p{font-size:17px}
+ article>h2{font-size:25px;padding-top:22px;margin-top:22px}
+ article>h3{font-size:21px}
+ .scroll{padding:4px 14px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{padding:12px 0}
+ td{display:flex;align-items:baseline;gap:14px;justify-content:space-between;font-size:16px;padding:5px 0}
+ td::before{content:attr(data-label);color:var(--muted);font-size:15px;text-align:left;white-space:normal;flex:1}
+ td:first-child{font-size:17px;display:block;font-weight:500;color:var(--blue);text-align:left}
+ td:first-child::before,.words td::before{display:none}
+ .words td{display:block}.words td:first-child{width:100%}
+ details nav{display:block}details a{min-height:44px}
+}
+@media(max-width:700px){figure .wide{display:none}figure .compact{display:block}figure{max-width:465px;margin-block:25px}}
+</style>
+</head>
+<body>
+<header class="frame"><div class="mast rule"><a href="index.html" class="brand"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></svg>Unborrow</a>
+<div class="brandnav"><a href="index.html">Dashboard</a><button id="theme" type="button" aria-label="Switch to light theme">
+    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+   </button></div></div></header>
+<main class="frame"><article>
+<h1 id="s1">Sources and verification limits</h1>
+<p><a href="report.html">Report</a> / <a href="methodology.html">Methods</a> / <a href="README.md">Reproduction</a></p>
+<details><summary>Contents</summary><nav><a href="#s5">Data catalogues and access</a><a href="#s14">Primary evidence</a><a href="#s22">Rate comparisons</a><a href="#s27">Contract and serialization rules</a><a href="#dealer-economics">Dealer Economics</a><a href="#s45">Earlier Unborrow study</a></nav></details>
+<h2 id="s5">Data catalogues and access</h2>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">Source</th><th scope="col" class="text">Use</th><th scope="col" class="text">Verification boundary</th></tr></thead><tbody><tr><td data-label="Source" class="text"><a href="https://dune.com/docs/data-catalog/stellar/overview">Dune Stellar</a></td><td data-label="Use" class="text">Starting point. The <a href="https://docs.dune.com/data-catalog/stellar/history_contract_events">event</a> and <a href="https://docs.dune.com/data-catalog/stellar/contract_data">contract data</a> schemas informed the SQL.</td><td data-label="Verification boundary" class="text">No saved, submitted or published queries. Calculations ran locally. Live schema and coverage require separate checks before future use.</td></tr><tr><td data-label="Source" class="text"><a href="https://developers.stellar.org/docs/data/analytics/hubble">SDF Hubble</a></td><td data-label="Use" class="text">Fallback for auditing Stellar events.</td><td data-label="Verification boundary" class="text">Public BigQuery data can still incur charges. The <a href="sql/hubble_audit.sql">GoogleSQL control</a> was left unexecuted.</td></tr><tr><td data-label="Source" class="text"><a href="https://docs.allium.so/historical-data/supported-blockchains/other-ecosystems/stellar/lending/loans">Allium loans</a></td><td data-label="Use" class="text">Reviewed the schemas for loans, <a href="https://docs.allium.so/historical-data/supported-blockchains/other-ecosystems/stellar/lending/repayments">repayments</a>, <a href="https://docs.allium.so/historical-data/supported-blockchains/other-ecosystems/stellar/lending/flashloans">flash loans</a> and <a href="https://docs.allium.so/historical-data/supported-blockchains/other-ecosystems/stellar/lending/liquidations">liquidations</a>.</td><td data-label="Verification boundary" class="text">Event rows require additional state evidence to establish zero debt. Free execution for a specific account was unconfirmed. The <a href="sql/allium_fallback.sql">Snowflake fallback</a> was left unexecuted. No rows were added.</td></tr><tr><td data-label="Source" class="text"><a href="https://lendwise.fi/docs/api/graphql">Lendwise GraphQL</a></td><td data-label="Use" class="text">Anonymous <a href="https://lendwise.fi/docs/api/">API</a> reads limited to rates, supply, debt and utilization. See <a href="https://lendwise.fi/docs/guide/methodology">aggregation methods</a>.</td><td data-label="Verification boundary" class="text">An independent market data provider covering the same network. No contribution to repayment counts. Gap filling requested only missing observations.</td></tr></tbody></table></div>
+<h2 id="s14">Primary evidence</h2>
+<ol start="1"><li><a href="https://stellar.expert/explorer/public/contract/CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO">Fixed V2.1 contract</a> and <a href="https://github.com/blend-capital/blend-contracts-v2/discussions/64">Blend launch discussion 64</a>. Compare the community time with the pool and Backstop logs. Horizon gives timestamps and headers for the <a href="https://horizon.stellar.org/ledgers/64698893">first event</a>, <a href="https://horizon.stellar.org/ledgers/64792948">first Active status</a>, <a href="https://horizon.stellar.org/ledgers/64792975">first borrow</a> and <a href="https://horizon.stellar.org/ledgers/64793964">announced time</a>. <a href="checks/activation.json">XDR</a> verifies event content.</li><li><a href="https://docs.stellarindex.io/stellar-index.v1.yaml">Stellar Index OpenAPI</a> and <a href="https://github.com/Stellar-Index/StellarIndex">repository</a>. A secondary locator for pool ledgers and the oracle publication schedule. The v1 API uses cursor pagination and may change.</li><li><a href="https://stellar.org/blog/developers/rpc-now-with-infinite-scroll">Stellar Development Foundation archive description</a>. Anonymous public GETs from <code>aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/pubnet/</code> use ranges of 64,000 ledgers. See <a href="src/source.cjs">path construction</a> and <a href="src/extract.cjs">metadata checks</a>. No AWS login or infrastructure provisioning was needed.</li><li>Gateway.fm public Mainnet RPC. Check the actual window with <a href="https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getHealth">getHealth</a>, then use <a href="https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents">getEvents</a> and <a href="https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getLedgerEntries">getLedgerEntries</a>. After ledger 66248350, a stale index page prompted a switch to RPC for pool discovery. RPC price updates begin at 66248427. <a href="src/increment.cjs">Range assembly</a> checks boundaries and prevents overlap. The archive supplies execution evidence for every repayment. Midnight falls between <a href="https://horizon.stellar.org/ledgers/66259458">66259458</a> and <a href="https://horizon.stellar.org/ledgers/66259459">66259459</a>. We took pre-state from the first subsequent writes for <a href="https://horizon.stellar.org/ledgers/66259460">XLM at 66259460</a>, <a href="https://horizon.stellar.org/ledgers/66259459">USDC at 66259459</a> and <a href="https://horizon.stellar.org/ledgers/66262434">EURC at 66262434</a>. Control snapshots were taken on <a href="https://horizon.stellar.org/ledgers/66172327">24 December</a> and <a href="https://horizon.stellar.org/ledgers/66197951">26 December</a>.</li><li><a href="https://stellar.expert/explorer/public/contract/CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS">Oracle aggregator</a> and <a href="https://stellar.expert/explorer/public/contract/CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN">Reflector</a>. We checked the unchanged instance configuration and price-update events. The selected values precede their associated actions.</li></ol>
+<h2 id="s22">Rate comparisons</h2>
+<ul><li>Review of <a href="https://github.com/lendwise-fi/lendwise/blob/65072b13db1792eecf3ae5330cf4dbc8ec1cb4bd/src/lib/protocols/blend/common/apy-history.ts">Lendwise Blend calculations</a> and <a href="https://github.com/lendwise-fi/lendwise/blob/65072b13db1792eecf3ae5330cf4dbc8ec1cb4bd/src/lib/protocols/stellar/hubble-history.ts">time bounds</a>. Rates are compared using consistent compounding.</li><li>The <a href="https://github.com/lendwise-fi/lendwise/tree/65072b13db1792eecf3ae5330cf4dbc8ec1cb4bd/docs/data/stellar-history">hourly Hubble snapshots released by Lendwise</a> provide a separate launch check. The original V2.1 CSV has SHA-256 <a href="SOURCES.md"><code>00eeb9d3dbd7…</code></a>. It contains reserve metrics. No personal BigQuery run was necessary.</li></ul>
+<h2 id="s27">Contract and serialization rules</h2>
+<p>Transaction identifiers follow <a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0035.md">SEP-35</a> and the <a href="https://github.com/stellar/stellar-etl/blob/7e3fc9af95359dad6ba939fa88791f49cdf531ae/internal/transform/contract_events.go">Stellar ETL implementation</a>. <a href="https://docs.dune.com/data-catalog/stellar/history_contract_events">Dune</a> exposes a <code>bigint</code>. Query 00 checks its structure.</p>
+<ul><li>Blend V2 at revision <code>c19abee5b9be4f49e0cda9057e87d343e5dcc095</code>. See <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/events.rs">event topics and payloads</a>, <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/actions.rs">actions</a> and <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/submit.rs">net transfers</a>.</li><li><a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/pool.rs">Status rules</a>, <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/reserve.rs">reserves</a>, <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/interest.rs">interest accrual</a> and <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/health_factor.rs">health factor</a>.</li><li><a href="https://docs.blend.capital/tech-docs/core-contracts/lending-pool/liquidation-management">Liquidation mechanics</a> and <a href="https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/auctions/auction.rs">auction implementation</a>.</li><li><a href="https://github.com/blend-capital/oracle-aggregator/blob/b97e0a83283e585ca92016c9388320f210268cf1/src/price_data.rs">Price aggregation</a> and <a href="https://github.com/blend-capital/blend-sdk-js/blob/8d4d8799fc831096a28fd4dd76c33a764dfd086d/src/pool/reserve.ts">APY in the Blend SDK</a>.</li><li><a href="https://github.com/stellar/stellar-etl/blob/7e3fc9af95359dad6ba939fa88791f49cdf531ae/internal/transform/contract_events.go">Stellar ETL event encoding</a>, <a href="https://github.com/stellar/go-stellar-xdr-json">Stellar XDR JSON</a> and the <a href="src/xdr_check/src/main.rs">second decoder</a> explain the projection fields. Executed state changes establish the debt outcome.</li></ul>
+<h2 id="dealer-economics">Dealer Economics</h2>
+<p>The separate <strong>Unborrow Dealer Economics</strong> benchmark covered 10 snapshots from 29 December 2026 at 08:50 UTC to 30 December at 09:31 UTC. It priced six hypothetical debts of 50, 100, 500, 1,000, 5,000 and 10,000 USDC. The sizes share each snapshot. Its two-sale staging model starts at a health factor of 1.50. The <a href="strict/method.html">historical exit analysis</a> uses each position’s own state and prices, with three modeled sales per position. No benchmark quote enters the repayment tables or reprices a historical exit.</p>
+<p>In the separate archive, <code>data/scenarios.csv</code> (base case) and <code>data/summary.csv</code> give the direct Classic comparisons. The model assumes six hours of funding, 1 bp of rebalancing cost and a Testnet Guard fee proxy. Borrower premiums measure extra cost over staging in basis points of debt. Dealer profit deducts funding, rebalancing and hedge costs. In <code>data/delay.csv</code>, 234 of 240 scenarios met the 15-second timing tolerance. Each compares the dealer hedge and the borrower’s second sale on the same later bid book, including a zero-delay control.</p>
+<p>The benchmark is identified by <code>unborrow-dealer-liquidity-2026-12-29.zip</code>, SHA-256 <a href="SOURCES.md"><code>b2619ccc980c…</code></a>. Its own <code>python3 -B verify.py</code> reproduces the saved CSVs offline. Only the aggregate findings are quoted here.</p>
+<h2 id="s45">Earlier Unborrow study</h2>
+<p>The comparison uses local revision <code>2d80c667ca987d04a680eda055b18244e30f4e4e</code>, public aggregates and implemented criteria. The original study ran only the offline <code>node docs/market-fit/replay.mjs</code> check in the project working tree. It used no online scanner, quote requests, signing tests or private borrower files. The following SHA-256 values identify the original files. The files themselves are excluded.</p>
+<div class="scroll"><table class="words"><thead><tr><th scope="col" class="text">Repository path</th><th scope="col" class="text">SHA-256</th></tr></thead><tbody><tr><td data-label="Repository path" class="text"><code>docs/market-fit.md</code></td><td data-label="SHA-256" class="text"><a href="SOURCES.md"><code>7f77e7421f8c…</code></a></td></tr><tr><td data-label="Repository path" class="text"><code>docs/market-fit/method.md</code></td><td data-label="SHA-256" class="text"><a href="SOURCES.md"><code>011bad5b4caf…</code></a></td></tr><tr><td data-label="Repository path" class="text"><code>docs/market-fit/history.json</code></td><td data-label="SHA-256" class="text"><a href="SOURCES.md"><code>cc1528fb47f7…</code></a></td></tr><tr><td data-label="Repository path" class="text"><code>docs/market-fit/snapshot.json</code></td><td data-label="SHA-256" class="text"><a href="SOURCES.md"><code>cef2fcc769b4…</code></a></td></tr><tr><td data-label="Repository path" class="text"><code>docs/market-fit/model.mjs</code></td><td data-label="SHA-256" class="text"><a href="SOURCES.md"><code>696f40bfc6e8…</code></a></td></tr></tbody></table></div>
+<p>No position-level results, borrower addresses, borrower hashes or transaction IDs are included. Reproducible sources contain only public infrastructure identifiers for the pool, reserves, USDC issuer, oracle and Backstop.</p>
+</article></main>
+<footer class="frame toprule spread"><div class="links"><a href="report.html">Report</a><a href="methodology.html">Methods</a><a href="data.html">Data</a><a href="strict/method.html">Historical exit analysis</a></div><a href="SOURCES.md">Markdown</a></footer>
+<script>
+document.getElementById('theme').onclick=function(){
+ const root=document.documentElement;
+ const dark=root.dataset.theme==='dark';
+ root.dataset.theme=dark?'light':'dark';
+ this.setAttribute('aria-label',dark?'Switch to dark theme':'Switch to light theme');
+};
+</script>
+</body></html>

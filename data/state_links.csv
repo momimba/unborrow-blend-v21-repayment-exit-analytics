@@ -1,0 +1,5 @@
+entry_type,asset,indexed_writes,scope_writes,created,prestate_comparisons,direct_links,extra_links,same_ledger_pairs,additional_unchanged_writes,state_mismatches
+Positions,all,68116,68116,197,67919,67917,2,23413,9,0
+ResData,XLM,7001,7000,1,7000,6999,1,262,1,0
+ResData,USDC,60752,60751,1,60751,60750,1,23763,8,0
+ResData,EURC,885,884,1,884,884,0,1,0,0

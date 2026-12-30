@@ -1,0 +1,11 @@
+category,raw_repay_events,reserve_legs,position_actions,transactions,unique_positions,reserve_to_zero,position_to_zero,with_same_asset_flash_legs,in_tx_with_flash_actions
+all,12168,12149,12130,12130,87,181,168,11748,11756
+full,168,168,168,168,34,168,168,0,0
+partial,238,219,219,219,36,13,0,0,16
+flash_no_reduction,11748,11748,11748,11748,35,0,0,11748,11748
+liquidation,14,14,11,11,7,0,0,0,8
+other_zero_zero,0,0,0,0,0,0,0,0,0
+other_no_reduction,0,0,0,0,0,0,0,0,0
+rotation,0,0,0,0,0,0,0,0,0
+mixed_transfer,0,0,0,0,0,0,0,0,0
+unclassified,0,0,0,0,0,0,0,0,0
