@@ -6,6 +6,7 @@ import argparse, re, hashlib, csv, json, xml.etree.ElementTree as ET, tempfile
 from dataset import Study,ROOT,ASSETS,total,readjson
 from render import render
 from publication import ASSET_HASHES,baseline,views,PAGES
+from appendix_checks import check as check_funding
 from html import unescape
 
 # Public Stellar infrastructure keys allowed in reproducible scripts and notes.
@@ -17,6 +18,15 @@ CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS
 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75
 CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV
 GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN'''.split())
+# Only the public application contracts used to classify a prior operation.
+APPLICATIONS=set('''CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD
+CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS
+CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7
+CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T
+CCLWL5NYSV2WJQ3VBU44AMDHEVKEPA45N2QP2LL62O3JVKPGWWAQUVAG
+CAVDUEGLKNHTKDOBNOKRH3C4T75OBYGOBJO2GGG3MSLTOS4SO7SQ5ETT
+CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK
+CAAMRQZ5W24TKAJIIP6DZZE3OWRVKVW4MTD6ZMGERMDJRZALFUETZVGE'''.split())
 address=re.compile(r'(?<![A-Z2-7])(?:[GCSB][A-Z2-7]{55}|M[A-Z2-7]{68})(?![A-Z2-7])',re.I)
 rawhash=re.compile(r'\b[0-9a-f]{64}\b',re.I)
 def files(root):
@@ -247,6 +257,7 @@ def review(root,replayed=False):
             s=re.sub(r'data:(?:font/woff2|image/svg\+xml);base64,[A-Za-z0-9+/=]+','data:embedded',s)
         assert not any(v in s for v in ('/U'+'sers/','/pri'+'vate/tmp/','BEGIN'+' PRIVATE KEY')),path
         for match in address.findall(s):
+            if path.as_posix() in ('src/usdc_history.cjs','src/verify.py') and match in APPLICATIONS:continue
             assert match.upper() in ALLOW and p.suffix!='.csv','Unexpected Stellar identifier: '+str(path)
         if p.suffix in ('.svg','.html','.csv'):
             assert not rawhash.search(s),path
@@ -279,10 +290,11 @@ def review(root,replayed=False):
                 base=root if path.as_posix()=='src/dashboard.html' else p.parent
                 target=(base/link.split('#')[0]).resolve()
                 assert root in target.parents and target.exists(),(path,link)
-    for name in ('README.md','REPORT.md','DATA.md','SOURCES.md','DASHBOARD.md','METHODOLOGY.md','index.html'):
+    for name in ('README.md','REPORT.md','APPENDIX.md','DATA.md','SOURCES.md','DASHBOARD.md','METHODOLOGY.md','index.html'):
         assert (root/name).exists(),name
     glossary=(root/'DATA.md').read_text(encoding='utf-8')
     for f in (root/'data').glob('*.csv'):assert 'data/'+f.name in glossary,f.name
+    for f in (root/'appendix').glob('*.csv'):assert 'appendix/'+f.name in glossary,f.name
     assert len(list((root/'charts').glob('*.svg')))==7
 
 def verify(root=ROOT,preliminary=False,replayed=False):
@@ -302,7 +314,7 @@ def verify(root=ROOT,preliminary=False,replayed=False):
     if d.complete and not replayed:
         assert 'pool_entry_check' in d.cut and 'rpc_coverage' in d.tables
         assert int(d.tables['rpc_coverage'][-1]['end_exclusive'])==d.cut['next_ledger']
-    tables(d);review(root,replayed)
+    tables(d);check_funding(d);review(root,replayed)
     if d.complete:baseline(root,digest,replayed)
     views(root,d,replayed)
     if d.complete:
@@ -311,17 +323,17 @@ def verify(root=ROOT,preliminary=False,replayed=False):
     # Re-render in isolation, checking desktop, mobile and reader views.
     with tempfile.TemporaryDirectory(prefix='fixed-render-test-') as name:
         tmp=Path(name)
-        for folder in ('data','checks'):(tmp/folder).symlink_to(root/folder,target_is_directory=True)
+        for folder in ('data','checks','appendix'):(tmp/folder).symlink_to(root/folder,target_is_directory=True)
         for doc in PAGES:
-            if doc=='REPORT.md':continue
+            if doc in ('REPORT.md','APPENDIX.md'):continue
             (tmp/doc).parent.mkdir(exist_ok=True)
             (tmp/doc).write_bytes((root/doc).read_bytes())
         for name in ('metrics.json','scenarios.csv','dealer.csv'):
             (tmp/'strict'/name).write_bytes((root/'strict'/name).read_bytes())
         render(tmp)
-        for p in [tmp/'REPORT.md',tmp/'index.html',*(tmp/name for name in PAGES.values()),*(tmp/'charts').rglob('*.svg')]:
+        for p in [tmp/'REPORT.md',tmp/'APPENDIX.md',tmp/'index.html',*(tmp/name for name in PAGES.values()),*(tmp/'charts').rglob('*.svg')]:
             assert p.read_bytes()==(root/p.relative_to(tmp)).read_bytes(),p.name
-    print('OK',d.period,'|',len(d.tables),'CSV |',len(d.checks['sql']['queries']),'DuneSQL |',
+    print('OK',d.period,'|',len(d.tables),'CSV +',len(d.appendix),'Appendix A CSV |',len(d.checks['sql']['queries']),'DuneSQL |',
           len(list((root/'charts').rglob('*.svg'))),'SVG | manifest',release.exists())
 
 if __name__=='__main__':

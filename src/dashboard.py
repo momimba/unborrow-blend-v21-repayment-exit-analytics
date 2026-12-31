@@ -23,6 +23,8 @@ def render(D):
         db['daily_checks'][asset]=m
     db.update(period=D.period,stage=D.title,complete=D.complete,bands=BANDS,verified=D.audit['ledgers_checked'],mismatches=D.checks['sql']['classification_mismatches'])
     t=(ROOT/'src/dashboard.html').read_text(encoding='utf-8')
+    a=D.funding['all']
+    t=t.replace('__FUNDING__',f"{a['qualifying_repayments']} of {a['direct_repayments']} direct USDC repayments ({a['qualifying_share_pct']}%)")
     js=(ROOT/'src/dashboard.js').read_text(encoding='utf-8')
     css=(ROOT/'src/dashboard.css').read_text(encoding='utf-8')
     D.save('index.html',brand(t).replace('__DASHBOARD_CSS__',css).replace('__STUDY_JSON__',cleanjson(db)).replace('__DASHBOARD_JS__',js))

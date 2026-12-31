@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Appendix A — USDC funding before repayment</title>
+<link rel="icon" href="assets/icon.svg">
+<style>@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;size-adjust:94%}
+@font-face{font-family:'Overused Grotesk';src:url('assets/fonts/OverusedGrotesk-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:block;size-adjust:94%}
+@font-face{font-family:'LT Superior Mono';src:url('assets/fonts/LTSuperiorMono-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block;ascent-override:80%;descent-override:20%}
+/* Adapted for this research edition from Unborrow app/system.css,
+   app/layout.tsx and the two palettes in docs/assets/market-fit.svg. */
+:root{
+ --paper:#111b2b;--panel:#19263a;--line:#465d7a;--ink:#eef5ff;
+ --muted:#b3c5dc;--blue:#91bcff;--ok:#63deb2;color-scheme:dark;
+ --font-text:"Overused Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --font-mono:"LT Superior Mono",ui-monospace,Menlo,Consolas,monospace;
+ --guide:radial-gradient(circle at center,var(--line) 1px,transparent 1.4px);
+ --full:var(--ok);--part:var(--blue);
+ --gutter:clamp(20px,6vw,104px);
+ --frame:min(1120px,100% - var(--gutter)*2);
+ --ease:cubic-bezier(.22,1,.36,1)
+}
+:root[data-theme=light]{
+ --paper:#f5f8fe;--panel:#fff;--line:#b8c9e2;--ink:#10233e;
+ --muted:#445b79;--blue:#2155ca;--ok:#047454;color-scheme:light
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scrollbar-gutter:stable;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:400 18px/1.42 var(--font-text);font-variant-numeric:tabular-nums lining-nums;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,figure,ol{margin:0}
+h1,h2,h3,b,strong,th{font-weight:500}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,3.8vw,48px);letter-spacing:-.036em}
+h2{font-size:clamp(25px,2.4vw,31px)}
+h3{font-size:22px}
+p{color:var(--muted);text-wrap:pretty}
+p strong{color:var(--ink)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:.2em}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button,select,td,dd,time{font-variant-numeric:lining-nums tabular-nums}
+svg{vertical-align:middle;flex-shrink:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:var(--blue);color:var(--paper)}
+code,pre,.micro{font-family:var(--font-mono);font-size:.84em}
+.micro{font-size:14px;letter-spacing:.055em;text-transform:uppercase;color:var(--blue);line-height:1.45}
+.frame{width:var(--frame);margin-inline:auto}
+.row,.spread,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.links{gap:4px 20px;font-size:17px}
+.links a{display:inline-flex;align-items:center;min-height:40px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.brand{font-size:26px;font-weight:500;letter-spacing:-.035em;color:var(--ink);display:flex;align-items:center;gap:6px;margin-left:-4px}
+.brand:hover{text-decoration:none}
+.brand svg{color:var(--blue)}
+.brandnav{display:flex;gap:24px;align-items:center;font-size:17px}
+.brandnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.brandnav a:hover{color:var(--blue)}
+#theme{width:44px;height:44px;display:grid;place-items:center;border-radius:100%;margin-inline:-8px;color:var(--blue)}
+#theme:hover{background:var(--panel)}
+:root[data-theme=dark] .moon,:root[data-theme=light] .sun{display:none}
+.rule{background:var(--guide) left bottom / 7px 3px repeat-x}
+.toprule{background:var(--guide) left top / 7px 3px repeat-x}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)}
+.green{color:var(--ok)}
+.skip{position:absolute;top:10px;left:8px;z-index:5;padding:10px;background:var(--panel)}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
+[hidden]{display:none!important}
+footer{padding-block:22px 40px;color:var(--muted);font-size:16px}
+footer .links{font-size:16px}
+@media(max-width:700px){
+ .mast{min-height:60px}.brand{font-size:23px;gap:4px}.brand svg{width:26px}
+ .brandnav{gap:14px;font-size:16px}.micro{font-size:12px}.brandnav .long{display:none}
+ .links a{min-height:44px}.links{column-gap:16px}
+}
+@media(max-width:460px){
+ :root{--gutter:18px}.brandnav .optional{display:none}
+ .brandnav{gap:10px}.brandnav a{font-size:15px}
+}
+@media(max-width:355px){:root{--gutter:14px}}
+.frame{width:min(980px,100% - var(--gutter)*2)}
+article{padding:42px 0 62px;overflow-wrap:anywhere;line-height:1.55}
+article>p,article>ul,article>ol,article>pre,article>h1,article>h2,article>h3,article>details{max-width:800px;margin-inline:auto}
+article>h1{margin-bottom:20px}
+article>p{margin-top:14px;color:var(--ink);font-size:19px}
+article>h2{font-size:31px;padding-top:33px;margin-block:36px 15px;background:var(--guide) left top/7px 3px repeat-x}
+article>h3{margin-block:28px 12px;color:var(--blue)}
+article>ol,article>ul{margin-top:18px;padding-left:23px}
+li{margin-block:10px}
+li::marker{color:var(--blue)}
+strong{font-weight:500;color:var(--ink)}
+code{color:var(--blue);font-size:.84em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+details{margin-top:22px;border-radius:12px;border:1px solid var(--line);padding:4px 16px}
+summary{cursor:pointer;line-height:44px;color:var(--blue);font-weight:500}
+details nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding:0 0 12px}
+details a{display:flex;align-items:center;font-size:17px;min-height:40px}
+.scroll{overflow:auto;margin-block:24px;padding:10px 20px 14px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:17px;line-height:1.32}
+tr:not(:last-child),thead{background:var(--guide) left bottom/7px 3px repeat-x}
+th,td{text-align:left;vertical-align:top;padding:13px 10px}
+th{color:var(--blue);font-weight:500;vertical-align:bottom;overflow-wrap:normal}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.number{text-align:right}td.number{white-space:nowrap}
+.words td:first-child{width:27%}
+figure{max-width:920px;margin:32px auto}
+figure a{display:block}
+figure span{display:block}
+figure .compact{display:none}
+figure svg.research{display:block;width:100%;height:auto}
+@media(max-width:800px){
+ article{padding:23px 0 40px;line-height:1.45;font-size:17px}
+ article>p{font-size:17px}
+ article>h2{font-size:25px;padding-top:22px;margin-top:22px}
+ article>h3{font-size:21px}
+ .scroll{padding:4px 14px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{padding:12px 0}
+ td{display:flex;align-items:baseline;gap:14px;justify-content:space-between;font-size:16px;padding:5px 0}
+ td::before{content:attr(data-label);color:var(--muted);font-size:15px;text-align:left;white-space:normal;flex:1}
+ td:first-child{font-size:17px;display:block;font-weight:500;color:var(--blue);text-align:left}
+ td:first-child::before,.words td::before{display:none}
+ .words td{display:block}.words td:first-child{width:100%}
+ details nav{display:block}details a{min-height:44px}
+}
+@media(max-width:700px){figure .wide{display:none}figure .compact{display:block}figure{max-width:465px;margin-block:25px}}
+</style>
+</head>
+<body>
+<header class="frame"><div class="mast rule"><a href="index.html" class="brand"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5 H7.6 V15.9 H14.5 L10.9 20.5 H5.2 Q3 20.5 3 18.3 Z"/><path d="M16.4 3.5 H21 V18.3 Q21 20.5 18.8 20.5 H13.9 L16.4 17.3 Z"/></svg>Unborrow</a>
+<div class="brandnav"><a href="index.html">Dashboard</a><button id="theme" type="button" aria-label="Switch to light theme">
+    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+   </button></div></div></header>
+<main class="frame"><article>
+<h1 id="s1">Appendix A — USDC funding before repayment</h1>
+<p><a href="index.html">Dashboard</a> / <a href="report.html">Report</a> / <a href="methodology.html">Methods</a> / <a href="data.html">Data</a> / <a href="sources.html">Sources</a></p>
+<p><strong>Blend Fixed V2.1 on Stellar Mainnet</strong> / 6 Oct – 29 Dec 2026 UTC</p>
+<details><summary>Contents</summary><nav><a href="#a1">A.1 What happened before repayment?</a><a href="#a2">A.2 Scope</a><a href="#a3">A.3 Sample selection</a><a href="#a4">A.4 How the shortfall test works</a><a href="#a5">A.5 Results and exclusions</a><a href="#a6">A.6 Which operations increased the balance?</a><a href="#a7">A.7 Sensitivity to time, amount and repeated activity</a><a href="#a8">A.8 Sources and independent replay</a><a href="#a9">A.9 Limitations</a><a href="#a10">A.10 Implications for Unborrow</a></nav></details>
+<h2 id="a1">A.1 What happened before repayment?</h2>
+<p>In <strong>79 of 125 direct USDC repayments (63.2%)</strong>, the account&#x27;s USDC balance rose enough to cover a shortfall in the preceding five minutes. The median interval between the increase and repayment was <strong>50 seconds</strong>.</p>
+<p>Every account in this sample had enough USDC when the repayment transaction began. To learn how often that balance had just become sufficient, we examined the last operation that changed the account&#x27;s USDC trustline.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Position outcome</th><th scope="col" class="number">Direct repayments</th><th scope="col" class="number">Shortfall covered</th><th scope="col" class="number">Share</th></tr></thead><tbody><tr><td data-label="Position outcome" class="text">Partial</td><td data-label="Direct repayments" class="number">102</td><td data-label="Shortfall covered" class="number">64</td><td data-label="Share" class="number">62.7%</td></tr><tr><td data-label="Position outcome" class="text">Full</td><td data-label="Direct repayments" class="number">23</td><td data-label="Shortfall covered" class="number">15</td><td data-label="Share" class="number">65.2%</td></tr><tr><td data-label="Position outcome" class="text">All</td><td data-label="Direct repayments" class="number">125</td><td data-label="Shortfall covered" class="number">79</td><td data-label="Share" class="number">63.2%</td></tr></tbody></table></div>
+<p>The pattern appears in both partial repayments and full closes. It supports testing whether borrowers value a way to repay from collateral without separately obtaining USDC. All the observed repayments succeeded. The data cannot establish how many borrowers would choose or pay for an alternative.</p>
+<h2 id="a2">A.2 Scope</h2>
+<p>We used <a href="checks/coverage.json">the original study window</a>, from the first Active status at ledger <strong>64,792,948</strong> (2026-10-06T01:35:22Z) through ledger <strong>66,259,458</strong> (2026-12-29T23:59:56Z). We included every collateral configuration in the pool. The asset is Circle USDC, reserve index 1. The <a href="src/source.cjs">pool</a>, <a href="src/config.cjs">asset contract and issuer</a> are fixed in the source.</p>
+<h2 id="a3">A.3 Sample selection</h2>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Selection</th><th scope="col" class="number">Count</th></tr></thead><tbody><tr><td data-label="Selection" class="text">Raw pool <code>repay</code> events</td><td data-label="Count" class="number">12,168</td></tr><tr><td data-label="Selection" class="text">Distinct transaction and position pairs</td><td data-label="Count" class="number">12,130</td></tr><tr><td data-label="Selection" class="text">Less flash returns without a reduction in prior debt</td><td data-label="Count" class="number">11,732</td></tr><tr><td data-label="Selection" class="text">Less liquidation-related actions without a qualifying repayment</td><td data-label="Count" class="number">11</td></tr><tr><td data-label="Selection" class="text">Confirmed reductions of existing debt across all assets</td><td data-label="Count" class="number">387</td></tr><tr><td data-label="Selection" class="text">USDC legs that reduced existing debt</td><td data-label="Count" class="number">130</td></tr><tr><td data-label="Selection" class="text">USDC legs on Stellar account positions (<code>G</code>)</td><td data-label="Count" class="number">126</td></tr><tr><td data-label="Selection" class="text">Direct USDC payments from those accounts</td><td data-label="Count" class="number">125</td></tr></tbody></table></div>
+<p>We grouped events by transaction and position, then by reserve. Multiple USDC events on one position in one transaction contribute a single leg. <a href="src/classify.cjs">Debt classification</a> reconciles liability shares with borrowing, flash issuance, repayment and auction transfers. A full repayment clears every reserve. A partial repayment reduces prior debt without increasing debt elsewhere and leaves a liability open.</p>
+<p>We excluded 4 repayment legs on contract positions (<code>C</code>) because the same account trustline test does not apply. One account settled 631.1380685 USDC through a same-asset withdrawal offset, without a separate transfer into the pool.</p>
+<p>For the remaining 125 payments, the position account was the sole source of incoming USDC to the pool. No separate non-pool USDC inflow to the position appeared in the same transaction. The opening balance covered the transfer and the balance change agreed with transfer events.</p>
+<p>See the <a href="appendix/usdc_funding_funnel.csv">selection counts</a>, <a href="data/repay_action_bridge.csv">repayment actions</a>, <a href="data/amounts.csv">reserve amounts</a>, <a href="data/payment_routes.csv">transfer routes</a> and <a href="data/payment_balances.csv">opening balances</a>.</p>
+<h2 id="a4">A.4 How the shortfall test works</h2>
+<p>A trustline records an account&#x27;s balance of a specific issued asset. USDC committed to selling offers is unavailable for repayment. We calculate available USDC as the balance minus selling liabilities, using integer units of 0.0000001 USDC.</p>
+<ol start="1"><li>Read the USDC trustline immediately before repayment and follow its <code>lastModifiedLedgerSeq</code>.</li><li>In that ledger, scan successful transactions and their operations in reverse application order. Select the last write for the same account, asset code and issuer.</li><li>Recover both sides of that operation. Check authorization and reconcile the resulting balance and available amount with the repayment snapshot.</li><li>Subtract the preceding ledger&#x27;s close time from the repayment ledger&#x27;s close time. Test only that last write, even if an earlier inflow would have qualified.</li></ol>
+<p>Let <code>P</code> be the amount applied to existing USDC debt. The subscript 0 refers to the state before the preceding operation and 1 to the state after it. All conditions must hold.</p>
+<pre><code>0 &lt; elapsed_seconds &lt;= 300
+balance_1 &gt; balance_0
+available_0 &lt; P
+available_1 &gt;= P</code></pre>
+<p>All 126 trustline snapshots reconciled, including the offset excluded from the direct sample. Every preceding write was in an earlier ledger. Missing, inconsistent or unauthorized states stop this replay.</p>
+<p>The <a href="data/prefunding.csv">original prefunding screen</a> takes fixed snapshots for single-pair XLM/USDC accounts and tests full payoff. This appendix follows the last write across collateral types and uses the amount actually repaid.</p>
+<h2 id="a5">A.5 Results and exclusions</h2>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Measure</th><th scope="col" class="number">Direct repayments</th><th scope="col" class="number">Shortfall covered</th></tr></thead><tbody><tr><td data-label="Measure" class="text">Payments</td><td data-label="Direct repayments" class="number">125</td><td data-label="Shortfall covered" class="number">79</td></tr><tr><td data-label="Measure" class="text">Distinct accounts</td><td data-label="Direct repayments" class="number">32</td><td data-label="Shortfall covered" class="number">25</td></tr><tr><td data-label="Measure" class="text">UTC dates with repayments</td><td data-label="Direct repayments" class="number">47</td><td data-label="Shortfall covered" class="number">40</td></tr><tr><td data-label="Measure" class="text">Repaid, USDC</td><td data-label="Direct repayments" class="number">212,850.04</td><td data-label="Shortfall covered" class="number">210,033.51</td></tr><tr><td data-label="Measure" class="text">Median payment, USDC</td><td data-label="Direct repayments" class="number">100.05</td><td data-label="Shortfall covered" class="number">500.00</td></tr></tbody></table></div>
+<p>Of the 79 matches, <strong>37</strong> began with zero available USDC. The other <strong>42</strong> already held some available USDC. Each match had a distinct preceding transaction.</p>
+<p>The preceding write occurred within five minutes in 98 cases. The following categories account for every direct payment.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Last trustline write</th><th scope="col" class="number">Repayments</th></tr></thead><tbody><tr><td data-label="Last trustline write" class="text">Balance rose and covered a shortfall within five minutes</td><td data-label="Repayments" class="number">79</td></tr><tr><td data-label="Last trustline write" class="text">Write within five minutes, funds already sufficient</td><td data-label="Repayments" class="number">18</td></tr><tr><td data-label="Last trustline write" class="text">Write within five minutes, lower selling liabilities and unchanged balance</td><td data-label="Repayments" class="number">1</td></tr><tr><td data-label="Last trustline write" class="text">The last write was more than five minutes earlier</td><td data-label="Repayments" class="number">27</td></tr></tbody></table></div>
+<p><a href="appendix/usdc_funding.csv">Download results by repayment outcome</a></p>
+<h2 id="a6">A.6 Which operations increased the balance?</h2>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Last operation to update the USDC trustline</th><th scope="col" class="number">Matches</th></tr></thead><tbody><tr><td data-label="Last operation to update the USDC trustline" class="text">USDC collateral withdrawal from Fixed V2.1</td><td data-label="Matches" class="number">21</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">Borrow from Fixed V2.1</td><td data-label="Matches" class="number">5</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">USDC collateral withdrawal from another lending pool</td><td data-label="Matches" class="number">8</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">Borrow from another lending pool</td><td data-label="Matches" class="number">4</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">Classic payment</td><td data-label="Matches" class="number">17</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">Classic path payment or offer</td><td data-label="Matches" class="number">11</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">Soroban swap</td><td data-label="Matches" class="number">2</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">Claim</td><td data-label="Matches" class="number">6</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">CCTP mint and forward</td><td data-label="Matches" class="number">4</td></tr><tr><td data-label="Last operation to update the USDC trustline" class="text">HOT withdrawal</td><td data-label="Matches" class="number">1</td></tr></tbody></table></div>
+<p><strong>38 of 79</strong> qualifying payments followed a collateral withdrawal or borrow from a lending pool. Some borrowers already used lending operations to obtain liquidity. Counting every match as a potential collateral sale would overstate the opportunity.</p>
+<p>We identified Classic operations by their successful result and Soroban calls by their Mainnet contract and function. For a pool call containing several actions, we used the last pool event matching both the position account and USDC. We reconciled net USDC transfers in the operation with the balance increase for all 79 matches. These labels describe the immediate operation. They cannot establish who ultimately supplied the funds or trace individual tokens.</p>
+<p><a href="appendix/usdc_funding_sources.csv">Operation counts</a> / <a href="src/usdc_history.cjs">Classification code</a></p>
+<h2 id="a7">A.7 Sensitivity to time, amount and repeated activity</h2>
+<h3 id="s114">Time window</h3>
+<p>We kept the same 125 payments and changed only the maximum elapsed time. The windows are cumulative. Five minutes is a descriptive choice.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Maximum seconds</th><th scope="col" class="number">Writes in window</th><th scope="col" class="number">Shortfall covered</th><th scope="col" class="number">Share of all 125</th></tr></thead><tbody><tr><td data-label="Maximum seconds" class="text">60</td><td data-label="Writes in window" class="number">63</td><td data-label="Shortfall covered" class="number">50</td><td data-label="Share of all 125" class="number">40.0%</td></tr><tr><td data-label="Maximum seconds" class="text">180</td><td data-label="Writes in window" class="number">91</td><td data-label="Shortfall covered" class="number">73</td><td data-label="Share of all 125" class="number">58.4%</td></tr><tr><td data-label="Maximum seconds" class="text">300</td><td data-label="Writes in window" class="number">98</td><td data-label="Shortfall covered" class="number">79</td><td data-label="Share of all 125" class="number">63.2%</td></tr><tr><td data-label="Maximum seconds" class="text">600</td><td data-label="Writes in window" class="number">103</td><td data-label="Shortfall covered" class="number">82</td><td data-label="Share of all 125" class="number">65.6%</td></tr><tr><td data-label="Maximum seconds" class="text">3,600</td><td data-label="Writes in window" class="number">116</td><td data-label="Shortfall covered" class="number">88</td><td data-label="Share of all 125" class="number">70.4%</td></tr></tbody></table></div>
+<p><a href="appendix/usdc_funding_windows.csv">Window counts and outcome splits</a></p>
+<h3 id="s128">Amount threshold</h3>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Measure across the 79 matches</th><th scope="col" class="number">USDC</th></tr></thead><tbody><tr><td data-label="Measure across the 79 matches" class="text">Amount applied to existing debt</td><td data-label="USDC" class="number">210,033.51</td></tr><tr><td data-label="Measure across the 79 matches" class="text">Shortfall before the balance increase</td><td data-label="USDC" class="number">183,370.69</td></tr><tr><td data-label="Measure across the 79 matches" class="text">Net balance increases</td><td data-label="USDC" class="number">244,319.73</td></tr><tr><td data-label="Measure across the 79 matches" class="text">Gross transfers to the pool</td><td data-label="USDC" class="number">210,411.65</td></tr></tbody></table></div>
+<p>These amounts overlap and cannot be added together. In <strong>24 matches</strong>, the balance increase was smaller than the payment. In every match, the increase alone was at least as large as the shortfall.</p>
+<p>In 20 matches, the account transferred more than the amount applied to existing debt. Substituting gross transfers for <code>P</code> across all 125 payments gave the same 79 matches with zero changes in membership. Allowing a release of selling liabilities without a balance increase would raise the count to 80.</p>
+<h3 id="s141">Repeated activity</h3>
+<p>We grouped <strong>all 125 payments</strong> by account in execution order. Each new group starts when the gap from the previous payment exceeds the specified interval. The shortfall test always uses five minutes.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col" class="text">Maximum gap, minutes</th><th scope="col" class="number">Groups</th><th scope="col" class="number">Any payment matched</th><th scope="col" class="number">First payment matched</th></tr></thead><tbody><tr><td data-label="Maximum gap, minutes" class="text">5</td><td data-label="Groups" class="number">99</td><td data-label="Any payment matched" class="number">61</td><td data-label="First payment matched" class="number">60</td></tr><tr><td data-label="Maximum gap, minutes" class="text">15</td><td data-label="Groups" class="number">93</td><td data-label="Any payment matched" class="number">59</td><td data-label="First payment matched" class="number">56</td></tr><tr><td data-label="Maximum gap, minutes" class="text">60</td><td data-label="Groups" class="number">84</td><td data-label="Any payment matched" class="number">56</td><td data-label="First payment matched" class="number">51</td></tr></tbody></table></div>
+<p>A group can contain several repayments, including a withdrawal in one transaction that helps fund the next. Grouping cannot identify independent borrower decisions.</p>
+<p><a href="appendix/usdc_funding_groups.csv">Grouped results</a></p>
+<h2 id="a8">A.8 Sources and independent replay</h2>
+<p>The <a href="https://github.com/momimba/unborrow-blend-v21-repayment-exit-analytics/tree/37556c14a6daa8606d3f07ab5d463c5cf4a77320">base release</a> supplies the frozen boundaries and debt classification. The appendix uses <a href="https://github.com/Stellar-Index/StellarIndex">Stellar Index</a> to locate pool activity and the <a href="https://stellar.org/blog/developers/rpc-now-with-infinite-scroll">public Stellar ledger archive</a> to verify execution and trustline changes.</p>
+<p>The <a href="src/replay_usdc.cjs">replay</a> checks the ordered inventory of 43,827 pool event ledgers through the cutoff. It decodes all 11,461 ledgers containing repayments, verifies headers, transaction results and pool event commitments, then follows the preceding trustline writes. No price feed or preselected list of accounts, transactions or matches is required. One index page carried a stale flag. The historical inventory matched the original discovery data exactly. See the <a href="sources.html">source checks</a>.</p>
+<p>From a clean copy of this repository, use Node.js 22.18 or newer with Zstandard support. The output directory must be new and outside the project. Allow several GB of public downloads.</p>
+<pre><code>npm ci --ignore-scripts --no-audit --no-fund
+npm test
+node src/replay_usdc.cjs --network --out ../funding-replay
+diff -ru appendix ../funding-replay</code></pre>
+<p>A successful comparison prints no differences across the five CSVs and <a href="appendix/checks.json">verification record</a>. The original aggregate tables establish the denominator. Verifying the numerator requires the historical trustline changes.</p>
+<p>For offline release checks, run <code>python3 -B verify.py</code>. See the <a href="README.md">README</a> for private cache reuse and the <a href="data.html">data dictionary</a> for field definitions.</p>
+<h2 id="a9">A.9 Limitations</h2>
+<ul><li><strong>Successful payments only.</strong> Failed, abandoned and deferred attempts are outside the sample.</li><li><strong>Repeated accounts.</strong> One person or automated service may control several accounts. The 125 observations come from 32 accounts in one pool and one historical window.</li><li><strong>Timing and attribution.</strong> An intervening write can hide an earlier inflow. Ledger close times cannot establish intent or a causal link.</li><li><strong>Alternatives.</strong> Other wallets, collateral withdrawals and existing credit may have been available. Historical payment volume cannot estimate revenue or adoption.</li></ul>
+<h2 id="a10">A.10 Implications for Unborrow</h2>
+<p>The finding supports testing repayment from collateral for both partial repayments and full closes. A Mainnet pilot should offer a conventional alternative alongside an executable atomic quote with all costs disclosed. Measure borrower choice, quote acceptance, successful settlement and repeat use. Separately measure independent dealer participation and realized margins after execution costs.</p>
+</article></main>
+<footer class="frame toprule spread"><div class="links"><a href="report.html">Report</a><a href="methodology.html">Methods</a><a href="data.html">Data</a><a href="strict/method.html">Historical exit analysis</a><a href="sources.html">Sources</a></div><a href="APPENDIX.md">Markdown</a></footer>
+<script>
+document.getElementById('theme').onclick=function(){
+ const root=document.documentElement;
+ const dark=root.dataset.theme==='dark';
+ root.dataset.theme=dark?'light':'dark';
+ this.setAttribute('aria-label',dark?'Switch to dark theme':'Switch to light theme');
+};
+</script>
+</body></html>

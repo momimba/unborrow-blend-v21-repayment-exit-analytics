@@ -1,0 +1,15 @@
+stage,count
+raw_repay_events,12168
+position_actions,12130
+flash_returns_excluded,11732
+liquidations_excluded,11
+prior_debt_reductions,387
+usdc_reductions,130
+contract_legs_excluded,4
+account_legs,126
+withdrawal_offsets_excluded,1
+direct_repayments,125
+outside_window,27
+already_sufficient,18
+balance_neutral_release,1
+shortfall_covered,79

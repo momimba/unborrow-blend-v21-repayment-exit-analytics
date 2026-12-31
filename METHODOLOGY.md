@@ -66,6 +66,12 @@ Compare the starting spendable balance with the actual amount transferred from t
 
 A marker establishes co-occurrence only. Other financing agreements, cross-asset transfers, earlier top-ups and differently named events may be invisible. Absence of a marker cannot establish self-funding.
 
+### USDC before the repayment transaction
+
+[Appendix A](APPENDIX.md) extends the payment-route test across collateral types. It follows the last successful write to the account's Circle USDC trustline. A match requires an actual balance increase and a transition from insufficient to sufficient available USDC for the observed debt payment within 300 seconds. A change to selling liabilities alone is insufficient. Opening coverage and a recent funding step can both be true.
+
+The [separate replay](src/replay_usdc.cjs) uses transaction-boundary states to classify each repayment. It does not estimate prices, rebuild open positions or rerun the stricter single-pair tests in section 6. The original study supplies the cross-check on pool-wide coverage and repayment outcomes.
+
 ### Auctions
 
 Count each `fill_auction` execution. For `kind=0`, `data[2].bid` moves dTokens from debtor to filler and `lot` transfers collateral bTokens. Check both participants' `Positions` records. One auction can have several partial fills. Track `new_auction` and `delete_auction` separately. Bad debt (`kind=1`) and interest sales (`kind=2`) remain separate from user liquidations. [Transferred share notional](data/liquidation_amounts.csv) stays outside repayment volume. Acquired debt still outstanding at the transaction boundary can be repaid later. Count the later payment with its origin.

@@ -8,6 +8,7 @@ def n(r,k='position_actions'):
     return fmt(r[k])
 def render(D):
     A=D.audit;S,C,P,G,R=D.S,D.C,D.P,D.G,D.raw
+    funding=D.funding['all']
     p=D.select('summary',scope='pair_G',outcome='all')
     u=D.select('summary',scope='any_usdc',outcome='all')
     b=D.select('summary',scope='borrow_origin',outcome='all')
@@ -187,7 +188,7 @@ See the [historical exit analysis](strict/METHOD.md) for flash liquidity, break-
 
 {D.period}
 
-[Dashboard](index.html) / [Methods](METHODOLOGY.md) / [Data](DATA.md) / [Dune guide](DASHBOARD.md) / [Sources](SOURCES.md)
+[Dashboard](index.html) / [Appendix A](APPENDIX.md) / [Methods](METHODOLOGY.md) / [Data](DATA.md) / [Dune guide](DASHBOARD.md) / [Sources](SOURCES.md)
 
 ## What the history shows
 
@@ -240,6 +241,8 @@ Debt acquired in a liquidation and paid in a later transaction is prior debt at 
 {money_before}
 
 An inflow must be in the same asset and precede the position's first transfer to the pool. In {n(fp,'withdrawal_sender')} full closes, the sender also emitted `withdraw` outside Fixed V2.1. With an offset, repayment and withdrawal of the same asset enter the net transfer. Signals can overlap across assets and with flash loans. A sufficient opening balance says nothing about earlier funding. See [token flows](data/payment_balances.csv) and [action indicators](data/funding_indicators.csv).
+
+**Before the transaction.** In **{funding['qualifying_repayments']} of {funding['direct_repayments']} direct USDC repayments ({pc(funding['qualifying_share_pct'])})**, a balance increase covered a shortfall in the preceding five minutes. Of these, {D.funding['partial']['qualifying_repayments']} reduced debt without closing the position. [Appendix A](APPENDIX.md) examines the last trustline write across collateral types and tests alternative time windows. These successful payments show a recurring funding step. They cannot establish willingness to pay to remove it.
 
 ## Repayment volume and loan sizes
 

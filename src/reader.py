@@ -5,7 +5,7 @@ from dataset import ROOT, esc
 from identity import MARK, fonts
 
 PAGES={'REPORT.md':'report.html','DATA.md':'data.html','METHODOLOGY.md':'methodology.html',
-       'SOURCES.md':'sources.html','strict/METHOD.md':'strict/method.html'}
+       'SOURCES.md':'sources.html','strict/METHOD.md':'strict/method.html','APPENDIX.md':'appendix.html'}
 TOKEN=re.compile(r'`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)')
 
 def dest(link):
@@ -76,6 +76,8 @@ def markdown(body,base):
             title=line[level:].strip()
             # Keep the direct link from Exit feasibility stable across edits.
             tag='dealer-economics' if title=='Dealer Economics' else 's'+str(i)
+            if level==2 and (section:=re.match(r'^A\.(\d+) ',title)):
+                tag='a'+section[1]
             if level==2:nav.append(f'<a href="#{tag}">'+inline(title)+'</a>')
             out.append(f'<h{level} id="{tag}">'+inline(title)+f'</h{level}>')
         elif line.startswith('```'):
@@ -120,7 +122,7 @@ def render(d):
         title=esc(doc.splitlines()[0][2:])
         page=markdown(doc,d.out)
         links=''.join(f'<a href="{depth}{url}">{label}</a>' for label,url in [
-            ('Report','report.html'),('Methods','methodology.html'),('Data','data.html'),
+            ('Report','report.html'),('Appendix A','appendix.html'),('Methods','methodology.html'),('Data','data.html'),
             ('Historical exit analysis','strict/method.html'),('Sources','sources.html')] if url!=file)
         d.save(file,f"""<!doctype html>
 <html lang="en" data-theme="dark">

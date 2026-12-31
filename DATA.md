@@ -42,6 +42,19 @@ All CSVs are UTF-8 with commas between fields, decimal points and UTC times. Bla
 | [auction_types](data/auction_types.csv) | Types 0, 1 and 2 mean user liquidation, bad debt and interest. Creation, fills, cancellation and distinct targets and fillers are counted separately. |
 | [liquidation_amounts](data/liquidation_amounts.csv) | dToken and bToken transfers per asset. `face_at_fill` values debt at the fill-time index. This amount stays outside repayments. |
 
+## Appendix A — USDC funding before repayment
+
+The [appendix](APPENDIX.md) follows the **last USDC trustline write** for account positions across collateral types. The unit is a transaction-position USDC leg. Each time window includes its upper limit. Counts and token amounts for the `all` row overlap the partial and full rows.
+
+| File | Row and interpretation |
+|---|---|
+| [usdc_funding](appendix/usdc_funding.csv) | Per outcome. Direct and qualifying counts, percentage of direct payments, USDC applied to debt, distinct account keys, UTC payment dates, medians and counts with zero available before the write. |
+| [usdc_funding_funnel](appendix/usdc_funding_funnel.csv) | Selection stages and exclusions. Counts move from events to actions to USDC legs. The final four rows partition all direct payments. |
+| [usdc_funding_windows](appendix/usdc_funding_windows.csv) | Cumulative time thresholds. `modifications_in_window` counts any preceding write within the window. Qualifying rows additionally require a positive balance increase crossing the payment threshold. |
+| [usdc_funding_sources](appendix/usdc_funding_sources.csv) | Immediate operation type per match at five minutes. Each match contributes once. Source labels cannot identify ultimate ownership. |
+| [usdc_funding_groups](appendix/usdc_funding_groups.csv) | Rolling groups by account and adjacent payment gap. All direct payments participate. Any-match and first-payment counts use the same five-minute funding window. |
+| [Verification record](appendix/checks.json) | Scope, aggregate ledger fingerprints, reconciled snapshots, exact token amounts and sensitivity to a gross transfer threshold or a flat balance. |
+
 ## Sizes, repeats and timing
 
 | File | Row and interpretation |

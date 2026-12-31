@@ -1,0 +1,4 @@
+outcome,direct_repayments,qualifying_repayments,qualifying_share_pct,direct_payment_usdc,qualifying_payment_usdc,direct_accounts,qualifying_accounts,direct_utc_dates,qualifying_utc_dates,direct_median_usdc,qualifying_median_usdc,qualifying_median_seconds,zero_available_before
+all,125,79,63.2,212850.0405433,210033.5099578,32,25,47,40,100.0475493,500.0000000,50,37
+partial,102,64,62.7,158578.6732663,156042.0977352,24,20,41,36,113.4345994,500.0000000,50,31
+full,23,15,65.2,54271.3672770,53991.4122226,18,12,17,11,45.1542248,254.1217509,45,6

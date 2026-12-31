@@ -24,6 +24,9 @@ class Study:
     def __init__(self,out=ROOT):
         self.out=Path(out)
         self.tables={p.stem:readcsv(p) for p in (self.out/'data').glob('*.csv')}
+        self.appendix={p.stem:readcsv(p) for p in (self.out/'appendix').glob('*.csv')}
+        self.funding={r['outcome']:r for r in self.appendix['usdc_funding']}
+        self.funding_checks=readjson(self.out/'appendix/checks.json')
         self.checks={k:readjson(self.out/'checks'/(k+'.json')) for k in ['coverage','sql','oracle','reserves']}
         self.audit=self.checks['coverage']
         self.cut=self.audit['cut']

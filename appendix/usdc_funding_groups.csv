@@ -1,0 +1,4 @@
+group_gap_seconds,funding_window_seconds,groups,groups_with_match,groups_starting_with_match
+300,300,99,61,60
+900,300,93,59,56
+3600,300,84,56,51

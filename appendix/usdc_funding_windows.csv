@@ -1,0 +1,6 @@
+window_seconds,direct_repayments,modifications_in_window,qualifying_repayments,qualifying_partial,qualifying_full,qualifying_share_pct
+60,125,63,50,39,11,40
+180,125,91,73,60,13,58.4
+300,125,98,79,64,15,63.2
+600,125,103,82,66,16,65.6
+3600,125,116,88,70,18,70.4

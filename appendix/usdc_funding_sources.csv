@@ -1,0 +1,11 @@
+source,repayments
+cctp_mint_and_forward,4
+claim,6
+classic_path_payment_or_offer,11
+classic_payment,17
+hot_withdrawal,1
+other_pool_borrow,4
+other_pool_collateral_withdrawal,8
+same_pool_borrow,5
+same_pool_collateral_withdrawal,21
+soroban_swap,2

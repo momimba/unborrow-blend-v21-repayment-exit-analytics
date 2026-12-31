@@ -9,7 +9,7 @@ const output=process.argv[2]&&fs.realpathSync(process.argv[2]);
 if(output)assert(!output.startsWith(root+path.sep)&&output!==root,'Save screenshots outside the release');
 const prefix='/unborrow-blend-v21-repayment-exit-analytics/';
 const local=pathToFileURL(root+path.sep).href;
-const reader=['report.html','strict/method.html','methodology.html','data.html','sources.html'];
+const reader=['report.html','appendix.html','strict/method.html','methodology.html','data.html','sources.html'];
 const tabs={overview:'Overview',size:'Loan sizes',exit:'Collateral',product:'Exit feasibility',rates:'Rates',checks:'Checks'};
 const problems=[],links=new Set();
 const formats={'.html':'text/html','.svg':'image/svg+xml','.md':'text/plain','.txt':'text/plain',
@@ -134,6 +134,8 @@ async function views(page,base,width,theme){
    assert.equal(await page.locator('#'+id+' details[open]').count(),summaries.length);
    await scan(page,tag+' expanded');
    if(id==='overview'){
+     assert.match(await txt('funding-window'),/79 of 125 direct USDC repayments \(63\.2%\)/);
+     assert.equal(await page.locator('#funding-window a').getAttribute('href'),'appendix.html');
      assert.equal(await txt('total'),'387');assert.equal(await txt('position-count'),'50');
      assert.equal(await page.locator('#volume').textContent(),'$842,004.48');
      assert.match(await txt('concentration'),/One position.*58\.5%.*full repayment volume in USD/);
@@ -261,6 +263,13 @@ async function run(){
        for(const theme of ['dark','light']){
          if(theme==='light')await page.locator('#theme').click();
          await scan(page,doc+' '+theme);await checkCharts(page,doc+' '+theme);
+         if(doc==='appendix.html'){
+           assert.equal(await page.locator('article h2').count(),10);
+           assert.match(await page.locator('article').innerText(),/79 of 125 direct USDC repayments \(63\.2%\)/);
+           assert.equal(await page.locator('article a[href^="appendix/"][href$=".csv"]').count(),5);
+           if(output&&[390,1360].includes(width))
+             await page.screenshot({path:path.join(output,width+'-'+theme+'-appendix.png')});
+         }
          if(doc==='report.html'){
            assert.equal(await page.locator('figure svg:visible').count(),7);
            if(output&&[390,1360].includes(width))await page.locator('figure').nth(3).screenshot({path:path.join(output,width+'-'+theme+'-withdrawals.png')});
@@ -287,6 +296,14 @@ async function run(){
    }
    for(const baseUrl of [base,local]){
      const page=await openPage(browser,baseUrl,390);
+     await page.goto(baseUrl+'index.html#overview');await ready(page);
+     await page.locator('#funding-window a').tap();
+     await page.waitForURL(baseUrl+'appendix.html');await ready(page);
+     assert.match(await page.locator('h1').innerText(),/Appendix A/);
+     await page.locator('summary').tap();
+     await page.locator('details nav a').filter({hasText:'A.8 Sources'}).tap();
+     await page.waitForURL(baseUrl+'appendix.html#a8');
+     assert.match(await page.locator('h2#a8').innerText(),/Sources and independent replay/);
      await page.goto(baseUrl+'index.html#product');
      for(const dest of ['report','sources']){
        const href=dest+'.html#dealer-economics';

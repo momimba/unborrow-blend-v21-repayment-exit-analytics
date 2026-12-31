@@ -4,7 +4,7 @@
 
 6 Oct – 29 Dec 2026 UTC
 
-[Dashboard](index.html) / [Methods](METHODOLOGY.md) / [Data](DATA.md) / [Dune guide](DASHBOARD.md) / [Sources](SOURCES.md)
+[Dashboard](index.html) / [Appendix A](APPENDIX.md) / [Methods](METHODOLOGY.md) / [Data](DATA.md) / [Dune guide](DASHBOARD.md) / [Sources](SOURCES.md)
 
 ## What the history shows
 
@@ -66,6 +66,8 @@ Debt acquired in a liquidation and paid in a later transaction is prior debt at 
 | Partial | 219 | 167 | 50 | 1 | 1 | 0 |
 
 An inflow must be in the same asset and precede the position's first transfer to the pool. In 69 full closes, the sender also emitted `withdraw` outside Fixed V2.1. With an offset, repayment and withdrawal of the same asset enter the net transfer. Signals can overlap across assets and with flash loans. A sufficient opening balance says nothing about earlier funding. See [token flows](data/payment_balances.csv) and [action indicators](data/funding_indicators.csv).
+
+**Before the transaction.** In **79 of 125 direct USDC repayments (63.2%)**, a balance increase covered a shortfall in the preceding five minutes. Of these, 64 reduced debt without closing the position. [Appendix A](APPENDIX.md) examines the last trustline write across collateral types and tests alternative time windows. These successful payments show a recurring funding step. They cannot establish willingness to pay to remove it.
 
 ## Repayment volume and loan sizes
 

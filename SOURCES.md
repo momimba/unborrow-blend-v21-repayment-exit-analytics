@@ -19,6 +19,24 @@
 4. Gateway.fm public Mainnet RPC. Check the actual window with [getHealth](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getHealth), then use [getEvents](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents) and [getLedgerEntries](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getLedgerEntries). After ledger 66248350, a stale index page prompted a switch to RPC for pool discovery. RPC price updates begin at 66248427. [Range assembly](src/increment.cjs) checks boundaries and prevents overlap. The archive supplies execution evidence for every repayment. Midnight falls between [66259458](https://horizon.stellar.org/ledgers/66259458) and [66259459](https://horizon.stellar.org/ledgers/66259459). We took pre-state from the first subsequent writes for [XLM at 66259460](https://horizon.stellar.org/ledgers/66259460), [USDC at 66259459](https://horizon.stellar.org/ledgers/66259459) and [EURC at 66262434](https://horizon.stellar.org/ledgers/66262434). Control snapshots were taken on [24 December](https://horizon.stellar.org/ledgers/66172327) and [26 December](https://horizon.stellar.org/ledgers/66197951).
 5. [Oracle aggregator](https://stellar.expert/explorer/public/contract/CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS) and [Reflector](https://stellar.expert/explorer/public/contract/CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN). We checked the unchanged instance configuration and price-update events. The selected values precede their associated actions.
 
+## Appendix A evidence
+
+[USDC funding before repayment](APPENDIX.md) uses the [original research revision](https://github.com/momimba/unborrow-blend-v21-repayment-exit-analytics/tree/37556c14a6daa8606d3f07ab5d463c5cf4a77320) and the pool discovery and XDR sources above. [Selection and aggregation](src/usdc_funding.cjs) are separate from [trustline reconstruction](src/usdc_history.cjs).
+
+The new index run flagged one stale page. All 43,827 historical ledger entries through the cutoff matched the retained study inventory, including event counts and topic digests. The replay accepts only this exact fingerprint. Later events are outside the observation period. An unindexed event absent from both inventories remains a coverage risk.
+
+The [verification record](appendix/checks.json) includes five aggregate SHA-256 digests. Each input is a sequence of UTF-8 lines in ascending ledger order with no trailing newline.
+
+1. The locator covers every pool event ledger from initialization through the cutoff. Each line is a compact JSON array of ledger number, close time in seconds, sorted event count pairs and the transaction/topic digest.
+2. The repayment proof covers every ledger containing a repayment during the study. Each line contains its number, header hash and transaction/topic digest separated by colons.
+3. The preceding ledger proof covers distinct ledgers reached through account trustlines. Each line contains its number and header hash separated by a colon.
+4. The repayment metadata digest covers each transaction containing a repayment once, in application order. Each line contains the ledger number, zero-based transaction ordinal and SHA-256 of the binary `TransactionResultMetaV1`, separated by colons.
+5. The preceding XDR digest uses the ledger number and SHA-256 of the uncompressed `LedgerCloseMetaBatch`, separated by a colon. It covers the actual trustline changes.
+
+The metadata digests allow byte comparisons against the archive used here. Replaying a private cache still depends on how that cache was obtained. Use a fresh network replay for independent verification.
+
+Classic labels use the successful operation result. Soroban labels use the outer Mainnet envelope, function and relevant events. See [Circle's Stellar contracts](https://developers.circle.com/cctp/references/stellar-contracts) for the CCTP forwarder and the [HOT Stellar client](https://github.com/hot-dao/omni-sdk/blob/ead5c13236a03a911f77a6c7b383482872b88ce7/src/bridge-stellar/index.ts) for the withdrawal contract. An unknown operation label cannot remove an otherwise qualifying balance change.
+
 ## Rate comparisons
 
 - Review of [Lendwise Blend calculations](https://github.com/lendwise-fi/lendwise/blob/65072b13db1792eecf3ae5330cf4dbc8ec1cb4bd/src/lib/protocols/blend/common/apy-history.ts) and [time bounds](https://github.com/lendwise-fi/lendwise/blob/65072b13db1792eecf3ae5330cf4dbc8ec1cb4bd/src/lib/protocols/stellar/hubble-history.ts). Rates are compared using consistent compounding.
